@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>역전영수증 · 한·일 AI 쇼핑 & 공항 리펀드 판정기</title>
-<meta name="description" content="한국·일본 AI 추천 브랜드(GenRank.com API v2 응답 스냅샷) 157개 카테고리와 2026-11-01 일본 리펀드제, 한국 관세청고시 제2026-16호를 묶어 한국에서 살지 일본에서 사 올지, 공항에서 환급을 놓치지 않는지 계산하는 정적 웹앱. AI 모델 추천 순위이며 판매량·품질 순위가 아닙니다.">
-<meta property="og:title" content="역전영수증 (Yeokjeon Receipt) · KO↔JP AI Shopping & Airport Refund Check">
-<meta property="og:description" content="한·일 AI 추천 교차 도감 157개 카테고리 + 2026-11-01 일본 리펀드제·한국 휴대품 면세 계산기.">
+<title>역전영수증 · 계산대 앞 10초 구매판정 — 일본 현지가 vs 한국가 · 공항 리펀드</title>
+<meta name="description" content="일본 계산대 앞 10초 구매판정. 일본 현지가(¥)와 한국 구매가(₩)를 넣으면 2026-11-01 일본 리펀드제와 한국 관세청고시 제2026-16호(휴대품 면세 $800)로 사라·말아라와 손익분기 ¥을 즉시 판정합니다. GenRank.com API v2 응답 스냅샷의 한국·일본 AI 추천 157개 카테고리가 일본 단독 대체 후보와 역수입 역전 팩트를 보여 줍니다. AI 모델 추천 순위이며 판매량·품질 순위가 아닙니다.">
+<meta property="og:title" content="역전영수증 · 계산대 앞 10초 구매판정 (일본 현지가 vs 한국가 · 공항 리펀드)">
+<meta property="og:description" content="일본에서만 뜨는 물건인지, 지금 살지 — 계산대 앞 10초 판정 영수증. 2026-11-01 일본 리펀드제·한국 면세 $800 반영.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://berserksts787-pixel.github.io/yeokjeon-receipt/">
 <meta property="og:site_name" content="역전영수증 (Yeokjeon Receipt)">
@@ -14,20 +14,21 @@
 <meta property="og:image" content="https://berserksts787-pixel.github.io/yeokjeon-receipt/assets/og-yeokjeon-receipt.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="역전영수증 — 한·일 AI 추천 157개 × 2026-11-01 리펀드제·관세청고시 제2026-16호">
+<meta property="og:image:alt" content="역전영수증 — 계산대 앞 10초 구매판정 영수증">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="역전영수증 (Yeokjeon Receipt) · KO↔JP AI Shopping &amp; Airport Refund Check">
-<meta name="twitter:description" content="한·일 AI 추천 교차 도감 157개 카테고리 + 2026-11-01 일본 리펀드제·한국 휴대품 면세 계산기.">
+<meta name="twitter:title" content="역전영수증 · 계산대 앞 10초 구매판정 (일본 현지가 vs 한국가 · 공항 리펀드)">
+<meta name="twitter:description" content="일본에서만 뜨는 물건인지, 지금 살지 — 계산대 앞 10초 판정 영수증. 2026-11-01 일본 리펀드제·한국 면세 $800 반영.">
 <meta name="twitter:image" content="https://berserksts787-pixel.github.io/yeokjeon-receipt/assets/og-yeokjeon-receipt.png">
-<meta name="twitter:image:alt" content="역전영수증 — 한·일 AI 추천 157개 × 2026-11-01 리펀드제·관세청고시 제2026-16호">
+<meta name="twitter:image:alt" content="역전영수증 — 계산대 앞 10초 구매판정 영수증">
 <link rel="canonical" href="https://berserksts787-pixel.github.io/yeokjeon-receipt/">
+<script src="app.js" defer></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "WebApplication",
   "name": "역전영수증",
-  "alternateName": ["Yeokjeon Receipt", "역전영수증 · 한·일 AI 쇼핑 & 공항 리펀드 판정기"],
-  "description": "한국·일본 AI 추천 브랜드(GenRank.com API v2 응답 스냅샷, 실시간 API 호출 아님) 157개 카테고리의 TOP 10을 나란히 비교하고, 2026-11-01 일본 리펀드제와 한국 관세청고시 제2026-16호(휴대품 면세 $800)를 묶어 한국에서 살지 일본에서 사 올지, 공항에서 환급을 놓치지 않는지 계산하는 무료 정적 웹앱. AI 모델 추천 순위이며 판매량·품질 순위가 아닙니다.",
+  "alternateName": ["Yeokjeon Receipt", "역전영수증 · 계산대 앞 10초 구매판정"],
+  "description": "일본 현지가(¥)와 한국 구매가(₩)를 넣어 2026-11-01 일본 소비세 리펀드제와 한국 관세청고시 제2026-16호(휴대품 면세 $800)를 반영한 사라·말아라와 손익분기 ¥을 즉시 판정하고, GenRank.com API v2 응답 스냅샷(실시간 API 호출 아님)의 한국·일본 AI 추천 157개 카테고리에서 일본 단독 대체 후보와 역수입 역전 팩트를 보여 주는 무료 정적 웹앱. AI 모델 추천 순위이며 판매량·품질 순위가 아닙니다.",
   "url": "https://berserksts787-pixel.github.io/yeokjeon-receipt/",
   "image": "https://berserksts787-pixel.github.io/yeokjeon-receipt/assets/og-yeokjeon-receipt.png",
   "applicationCategory": "TravelApplication",
@@ -50,6 +51,7 @@
 <meta name="theme-color" content="#F4EFE4">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23F4EFE4'/%3E%3Crect x='10' y='6' width='44' height='52' fill='%23FFFDF7' stroke='%23161513' stroke-width='4'/%3E%3Cpath d='M18 18h28M18 28h28M18 38h18' stroke='%23161513' stroke-width='4'/%3E%3Crect x='34' y='40' width='16' height='12' fill='%230E6944'/%3E%3C/svg%3E">
 <style>
+
   :root {
     --paper: #F4EFE4;
     --sheet: #FFFDF7;
@@ -490,6 +492,164 @@
   .checklist label { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; cursor: pointer; }
   .checklist input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--ink); }
   .check-progress { font-family: var(--mono); font-size: 11px; color: var(--muted); }
+
+
+  /* ================= v3: 계산대 앞 10초 구매판정 영수증 ================= */
+  .wrap { max-width: 860px; padding: 10px 10px 22px; }
+  .hero { padding: 10px 16px 8px; border-bottom: 1.5px dashed var(--ink); }
+  .hero-top { margin-bottom: 2px; padding-bottom: 4px; border-bottom: none; font-size: 10.5px; }
+  h1 { font-size: 26px; margin: 0; letter-spacing: -0.04em; line-height: 1.1; display: inline-block; }
+  .hero .lead { display: inline; margin: 0 0 0 10px; padding-left: 9px; border-left: 1px solid var(--line); font-size: 13px; font-weight: 700; color: var(--ink); }
+  .hero-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+  .hero-chips a { display: inline-flex; align-items: center; gap: 3px; min-height: 30px; padding: 3px 8px; border: 1px solid var(--ink); background: var(--paper); font-family: var(--mono); font-size: 10.5px; font-weight: 700; text-decoration: none; }
+  .hero-chips a:active { background: var(--soft); }
+  .hero-chips a span { margin-left: 2px; }
+
+  .status-banner { margin: 0; padding: 4px 16px; font-size: 10.5px; border-bottom: 1px dashed var(--line); border-left: none !important; background: var(--paper); display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+  .status-banner[data-state="error"] { background: var(--red-bg); color: var(--red); }
+  .status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); display: inline-block; flex: none; }
+  .status-dot.ok { background: var(--green); }
+  .status-dot.err { background: var(--red); }
+  .status-banner .status-link, .status-banner .link-btn { font-family: var(--mono); font-size: 10.5px; font-weight: 700; color: var(--ink); background: none; border: none; padding: 0; text-decoration: underline; cursor: pointer; }
+  .status-fx { color: var(--red); font-weight: 700; }
+
+  .receipt { padding: 12px 14px 12px; border-bottom: 1.5px solid var(--ink); }
+  .rc-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 7px; }
+  .rc-title { font-family: var(--mono); font-size: 11.5px; font-weight: 800; letter-spacing: 0.01em; }
+  .rc-meta { font-family: var(--mono); font-size: 10.5px; color: var(--muted); }
+
+  .pick-row { position: relative; }
+  .pick-row input { width: 100%; min-height: 44px; padding: 7px 11px; border: 1.5px solid var(--ink); background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 14px; font-weight: 700; border-radius: 0; appearance: none; }
+  .pick-row input:focus { outline: 2px solid var(--ink); outline-offset: 1px; background: #FFF; }
+  .quick-list { position: absolute; left: 0; right: 0; top: 46px; z-index: 30; background: var(--sheet); border: 1.5px solid var(--ink); max-height: 270px; overflow-y: auto; box-shadow: 4px 4px 0 rgba(22,21,19,.16); }
+  .quick-list[hidden] { display: none; }
+  .qp-item { display: block; width: 100%; text-align: left; border: none; border-bottom: 1px dashed var(--line); background: var(--sheet); padding: 7px 10px; min-height: 44px; cursor: pointer; }
+  .qp-item:last-child { border-bottom: none; }
+  .qp-item strong { display: block; font-size: 13px; }
+  .qp-item span { display: block; font-family: var(--mono); font-size: 9.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  .presets { margin-top: 5px; display: flex; flex-wrap: nowrap; gap: 5px; overflow-x: auto; align-items: center; padding-bottom: 1px; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+  .presets::-webkit-scrollbar { display: none; }
+  .preset-label { flex: none; width: auto !important; font-family: var(--mono); font-size: 10px; color: var(--muted); }
+  .preset-btn { flex: none; min-height: 32px; padding: 4px 9px; border: 1px solid var(--line); background: var(--paper); font-size: 11.5px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+  .preset-btn:active { background: var(--soft); }
+
+  .rc-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; margin-top: 9px; }
+  @media (min-width: 720px) { .rc-grid { grid-template-columns: minmax(0, .84fr) minmax(0, 1.16fr); align-items: start; gap: 12px; } }
+  .rc-inputs .grid2 { gap: 7px; }
+  .rc-inputs .field-wrap label { margin-bottom: 2px; font-size: 11px; }
+  .rc-inputs .field-wrap input { min-height: 44px; padding: 6px 8px; font-size: 14.5px; }
+
+  .seg-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; margin-top: 7px; }
+  .seg-4 .seg-btn { min-height: 44px; padding: 3px 2px; font-size: 11.5px; }
+  .more-cond { margin-top: 7px; border: 1px dashed var(--line); background: var(--paper); }
+  .more-cond > summary { list-style: none; cursor: pointer; padding: 7px 9px; font-family: var(--mono); font-size: 10.5px; font-weight: 700; display: flex; flex-wrap: wrap; gap: 2px 8px; align-items: baseline; }
+  .more-cond > summary::-webkit-details-marker { display: none; }
+  .more-cond > summary::before { content: "\25B8 "; }
+  .more-cond[open] > summary::before { content: "\25BE "; }
+  .more-cond > summary span { font-weight: 400; color: var(--muted); }
+  .more-cond-body { padding: 8px 9px 9px; border-top: 1px dashed var(--line); }
+  .more-cond .fx-edit { margin-top: 8px; }
+  .fx-fallback { margin: 6px 0 0; padding: 5px 8px; border: 1px solid var(--red); background: var(--red-bg); color: var(--red); font-family: var(--mono); font-size: 10.5px; line-height: 1.5; }
+  .fx-fallback[hidden] { display: none; }
+
+  .rc-verdict .stamp { padding: 10px 12px; border-width: 2px; }
+  .rc-verdict .stamp .big { font-size: 19px; }
+  .stamp-kicker { font-family: var(--mono); font-size: 9.5px; font-weight: 700; letter-spacing: 0.03em; margin-bottom: 1px; opacity: .8; }
+  .rc-verdict .stamp .detail { font-size: 10.5px; line-height: 1.48; margin-top: 2px; }
+  .stamp .detail .be { font-size: 12px; }
+  .reversal-fact { margin: 7px 0 0; padding: 6px 0 5px; border-top: 1px dashed currentColor; border-bottom: 1px dashed currentColor; }
+  .rf-k { display: inline-block; font-family: var(--mono); font-size: 9.5px; font-weight: 800; border: 1px solid currentColor; padding: 0 5px; margin-bottom: 3px; }
+  .rf-main { margin: 0; font-size: 13.5px; font-weight: 800; line-height: 1.4; letter-spacing: -0.01em; word-break: keep-all; color: var(--ink); }
+  .rf-main a { text-decoration: underline; }
+  .rf-fine { margin: 3px 0 0; font-family: var(--mono); font-size: 8.5px; line-height: 1.42; opacity: .72; word-break: keep-all; }
+  .sub-inline { margin: 6px 0 0; font-size: 11.5px; line-height: 1.48; word-break: keep-all; color: var(--ink); }
+  .sub-inline a { font-weight: 800; }
+  .stamp-actions { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 7px; }
+  .sa-link { display: inline-flex; align-items: center; justify-content: center; min-height: 38px; padding: 4px 8px; border: 1px solid var(--ink); background: var(--sheet); color: var(--ink); font-family: var(--mono); font-size: 10.5px; font-weight: 700; text-decoration: none; cursor: pointer; }
+  .sa-btn { background: var(--ink); color: var(--sheet); }
+  .sa-link:active { transform: scale(.985); }
+  .evidence-line { margin: 6px 0 0; padding-top: 5px; border-top: 1px dashed currentColor; font-family: var(--mono); font-size: 9.5px; line-height: 1.5; word-break: keep-all; color: var(--ink); }
+  .evidence-line a { font-weight: 700; }
+  .src-chip { display: inline-block; font-family: var(--mono); font-size: 9.5px; font-weight: 700; border: 1px solid var(--line); background: var(--paper); padding: 0 4px; color: var(--ink); text-decoration: none; white-space: nowrap; line-height: 1.5; }
+  .src-chip:hover { border-color: var(--ink); }
+  .rule-wrap { margin-top: 7px; }
+  .rule-wrap .rule-box { padding: 8px 10px; font-size: 11px; line-height: 1.42; }
+  .rule-wrap .rule-box strong { font-size: 10.5px; margin-bottom: 1px; }
+
+  .revisit-bar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-top: 9px; }
+  @media (min-width: 640px) { .revisit-bar { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .revisit-btn { display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-height: 44px; padding: 5px 7px; border: 1.5px solid var(--ink); background: var(--sheet); color: var(--ink); font-size: 12px; font-weight: 800; text-decoration: none; cursor: pointer; text-align: center; }
+  .revisit-btn.primary { background: var(--ink); color: var(--sheet); }
+  .revisit-btn span { font-family: var(--mono); font-size: 10.5px; }
+  .week-change { margin: 6px 0 0; padding: 6px 8px; border: 1px dashed var(--ink); background: var(--paper); font-family: var(--mono); font-size: 10.5px; line-height: 1.5; }
+  .week-change[hidden] { display: none; }
+
+  .share-fold { border-top: 1.5px dashed var(--ink); background: var(--sheet); }
+  .share-fold > summary { list-style: none; cursor: pointer; padding: 9px 16px; font-size: 12.5px; font-weight: 800; display: flex; justify-content: space-between; align-items: center; }
+  .share-fold > summary::-webkit-details-marker { display: none; }
+  .share-fold > summary::after { content: "펼치기 +"; font-family: var(--mono); font-size: 10.5px; color: var(--muted); font-weight: 700; }
+  .share-fold[open] > summary::after { content: "접기 −"; }
+  .share-body { padding: 0 14px 12px; }
+  .receipt-preview { margin: 0; padding: 9px 10px; border: 1px solid var(--line); background: var(--paper); font-family: var(--mono); font-size: 10px; line-height: 1.5; white-space: pre-wrap; word-break: break-word; max-height: 210px; overflow: auto; }
+  .share-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-top: 8px; }
+  .share-actions .cta { min-height: 42px; font-size: 12.5px; }
+
+  details.fold { margin-top: 12px; }
+  details.fold > summary { padding: 11px 14px; font-size: 14px; }
+  .fold-body { padding: 10px 14px 12px; }
+  .fold-body .static-summary { margin-top: 0; }
+  .fold-body .fx-row { margin-top: 10px; }
+  .dev-links { margin: 8px 0 0; font-family: var(--mono); font-size: 10px; color: var(--muted); line-height: 1.7; }
+  .dev-links a { margin-right: 5px; }
+  .wow-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; margin-top: 12px; }
+  @media (min-width: 760px) { .wow-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .wow-card { border: 1.5px solid var(--ink); background: var(--sheet); padding: 10px 12px; }
+  .wow-k { display: inline-block; font-family: var(--mono); font-size: 9.5px; font-weight: 800; border: 1px solid var(--ink); padding: 1px 5px; margin-bottom: 4px; }
+  .wow-card h3 { margin: 0 0 4px; font-size: 13.5px; line-height: 1.35; word-break: keep-all; }
+  .wow-list { margin: 0; padding-left: 16px; font-size: 11.5px; line-height: 1.5; }
+  .wow-list li { margin: 2px 0; word-break: keep-all; }
+  .wow-brand { font-family: var(--mono); font-weight: 800; }
+  .wow-sub { margin: 0; font-size: 11px; color: var(--muted); line-height: 1.5; word-break: keep-all; }
+  .wow-vs { font-family: var(--mono); color: var(--muted); }
+  .dir-lead { font-size: 11.5px; }
+  .catalog, .directory { margin-top: 0; }
+  details.fold .list-head { margin-top: 4px; }
+  details.fold > .catalog, details.fold > .directory { padding: 0 14px 12px; }
+  .cart-sheet { margin-top: 12px; }
+  .cart-inner { padding: 12px 14px 14px; }
+  .next-actions, .alt-compare { padding: 12px 14px 14px; }
+  .cross-box { margin: 0; padding: 12px 14px; border: none; border-bottom: 1.5px dashed var(--ink); background: var(--paper); }
+  .cross-head select { flex: 1 1 220px; }
+  footer { margin-top: 14px; }
+
+  @media (max-width: 460px) {
+    .wrap { padding: 6px 6px 18px; }
+    .hero { padding: 8px 12px 7px; }
+    .hero-top { font-size: 9.5px; }
+    h1 { font-size: 23px; }
+    .hero .lead { display: block; margin: 2px 0 0; padding-left: 0; border-left: none; font-size: 12.5px; }
+    .hero-chips { margin-top: 4px; }
+    .status-banner { padding: 3px 12px; font-size: 10px; }
+    .receipt { padding: 9px 11px 10px; }
+    .rc-inputs .grid2, .more-cond .grid2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .rc-inputs .field-wrap label { font-size: 10px; }
+    .rc-inputs .field-wrap input { font-size: 13.5px; padding: 5px 7px; }
+    .seg-4 .seg-btn { font-size: 10.5px; }
+    .rc-verdict .stamp { padding: 8px 10px; }
+    .rc-verdict .stamp .big { font-size: 17.5px; }
+    .rc-verdict .stamp .detail { font-size: 10px; line-height: 1.42; }
+    .rf-main { font-size: 12.5px; }
+    .reversal-fact { margin-top: 5px; padding: 5px 0 4px; }
+    .sub-inline { margin-top: 4px; font-size: 11px; }
+    .stamp-actions { margin-top: 5px; }
+    .evidence-line { margin-top: 4px; padding-top: 4px; font-size: 9px; }
+    .stamp-actions { gap: 3px; }
+    .sa-link { min-height: 40px; font-size: 9.5px; padding: 3px 5px; letter-spacing: -0.02em; flex: 1 1 auto; }
+    .revisit-btn { font-size: 11px; }
+    .share-fold > summary { padding: 8px 12px; }
+  }
+
 </style>
 </head>
 <body>
@@ -497,84 +657,107 @@
   <div class="sheet">
     <header class="hero">
       <div class="hero-top">
-        <span>KO ↔ JP AIRPORT REFUND CHECK</span>
-        <span>JP 2026-11-01 · KR 2026-04-01</span>
+        <span>역전영수증</span>
+        <span>JP 2026-11-01 리펀드 · KR $800 면세</span>
       </div>
       <h1>역전영수증</h1>
-      <p class="roman">YEOKJEON RECEIPT</p>
-      <p class="lead">한국·일본 AI 인덱스가 각각 추천한 브랜드와 <strong>2026-11-01 개정 일본 리펀드제·한국 휴대품 면세 규정</strong>을 붙여, 한국에서 살지 일본서 사 올지 바로 판정합니다.</p>
-      <span class="notice">일본 면세: 2026-11-01부터 매장 즉시 면세 → 출국 시 공항 환급(리펀드) 방식</span>
-      <p class="static-summary" id="staticSummary">정적 요약 — 한국·일본 AI 추천 <strong>157개 카테고리</strong> TOP 10 비교와 공항 리펀드·세관 판정 계산기. 기준일: ko 2026-12-20 주간 v7.2 · ja 2026-11-29 월간 v6.1 캐시(실시간 API 호출이 아닌 GenRank.com API v2 응답 스냅샷). ※ 예시 가격은 시뮬레이션입니다 · AI 모델 추천 순위이며 판매량·품질 순위가 아닙니다 · 데이터 출처: <a href="https://www.genrank.com" target="_blank" rel="noopener noreferrer">GenRank.com</a> · <a href="#staticDirectory">전체 카테고리 색인 157</a></p>
-      <p class="hero-evidence" id="heroEvidence"><strong>실측 근거</strong> · 157개 쇼핑 카테고리 중 KO/JA 1위 표기 불일치 <strong>144개(91.7%)</strong> · KO↔JA TOP10 평균 브랜드 일치 <strong>1.45/10</strong> · TOP10 겹침 0건(별개 시장 후보) <strong>74개(47.1%)</strong> · ko 2026-12-20 / ja 2026-11-29 · <a href="#staticInsights">157개 교차 분석 보기 ↓</a></p>
-      <div class="hero-quick">
-        <a href="#cartSection" id="heroCartSummary">내 장바구니 $0 / $800 면세 한도</a>
-        <a href="#cartSection">출국·환급 체크 알림(.ics)</a>
-        <a href="#staticInsights">실측 발견 · 대체품 비교 ↓</a>
-      </div>
-      <div class="fx-row">
-        <div class="fx-item"><span class="k">100 JPY</span><span class="v" id="fxHero">—</span></div>
-        <div class="fx-item"><span class="k">1 USD</span><span class="v" id="usdHero">—</span></div>
-        <div class="fx-item"><span class="k">KO×JA 매칭</span><span class="v" id="matchHero">157 / 622</span></div>
+      <p class="lead">계산대 앞 10초 판정 — 일본에서만 뜨는 물건인지, 지금 살지.</p>
+      <div class="hero-chips">
+        <a href="#revisitBar">캐리어 <span id="heroCartSummary">$0 / $800</span></a>
+        <a href="#icsBox">출국 .ics</a>
+        <a href="#detailsInsights">실측 발견 ↓</a>
       </div>
     </header>
 
     <div id="dataStatusBanner" class="status-banner" role="status" aria-live="polite" data-state="ready">
-      <strong>정적 HTML 준비됨</strong> — 첫 HTML에 기본 판정·실측 발견·157개 카테고리 색인이 포함되어 있습니다. 실시간 카탈로그(검색·필터) 로딩 상태가 여기에 표시됩니다 · 느린 응답 안내 5초 / 타임아웃 15초.
+      <span class="status-dot ok"></span><strong>정적 HTML 준비됨</strong> — 첫 HTML에 기본 판정·실측 발견·157개 색인 포함 · <a class="status-link" href="#detailsData">상태 확인</a>
     </div>
 
-    <section class="calc" aria-labelledby="calcTitle">
-      <div class="sec-label">
-        <span id="calcTitle">01 · 실구매·리펀드 계산기</span>
-        <span class="sub" id="presetName">직접 입력 · 예시 프리셋</span>
+    <section class="receipt" id="receiptCard" aria-labelledby="calcTitle">
+      <div class="rc-head">
+        <span class="rc-title" id="calcTitle">계산대 앞 10초 구매판정 · 내 캐리어 영수증</span>
+        <span class="rc-meta" id="presetName">직접 입력</span>
       </div>
-      <div class="grid2">
-        <div class="field-wrap">
-          <label for="jpPrice">일본 매장가 (세전 ¥)</label>
-          <input id="jpPrice" type="number" inputmode="numeric" min="0" step="1" value="2700">
-        </div>
-        <div class="field-wrap">
-          <label for="krPrice">한국 구매가 (세일가 ₩)</label>
-          <input id="krPrice" type="number" inputmode="numeric" min="0" step="100" value="21900">
-        </div>
-        <div class="field-wrap">
-          <label for="bagTotal">같은 매장·같은 날 합계 (세전 ¥)</label>
-          <input id="bagTotal" type="number" inputmode="numeric" min="0" step="100" value="5400">
-        </div>
-        <div class="field-wrap">
-          <label for="tripUsd">총 입국 구매액 (USD · 기본 면세 $800)</label>
-          <input id="tripUsd" type="number" inputmode="decimal" min="0" step="10" value="320">
-        </div>
+
+      <div class="pick-row">
+        <label class="sr-only" for="quickPick">품목·브랜드 검색</label>
+        <input id="quickPick" type="search" placeholder="품목·브랜드 검색 (예: 쿠션, TIRTIR, 토너)" autocomplete="off" aria-autocomplete="list" aria-controls="quickPickList">
+        <div class="quick-list" id="quickPickList" role="listbox" aria-label="품목 검색 결과" hidden></div>
       </div>
-      <div class="seg-row" role="group" aria-label="일본 소비세율">
-        <button type="button" class="seg-btn active" id="tax10" data-tax="0.10" aria-pressed="true">일반·화장품 10%</button>
-        <button type="button" class="seg-btn" id="tax8" data-tax="0.08" aria-pressed="false">식품·음료 8%</button>
-      </div>
-      <div class="seg-row" role="group" aria-label="개봉 여부">
-        <button type="button" class="seg-btn active" id="open0" data-open="0" aria-pressed="true">출국 전 미개봉 유지</button>
-        <button type="button" class="seg-btn" id="open1" data-open="1" aria-pressed="false">여행 중 개봉·사용 예정</button>
-      </div>
-      <div class="fx-edit">
-        <label for="fxRate">환율 100 JPY = ₩</label>
-        <input id="fxRate" type="number" inputmode="decimal" min="0" step="0.01" value="824.16">
-        <button type="button" class="mini-btn" id="fxReset">ECB 기본값</button>
-        <span class="fx-note" id="fxNote">ECB · 2026-12-24</span>
-      </div>
+
       <div class="presets" aria-label="시뮬레이션 예시 프리셋">
-        <span class="preset-label">예시 프리셋 4종 (시뮬레이션용 가격 · 실제 매장가 아님)</span>
-        <button type="button" class="preset-btn" data-preset="0">TIRTIR 쿠션 (역수입 예시)</button>
-        <button type="button" class="preset-btn" data-preset="1">피노 헤어오일 (현지 예시)</button>
-        <button type="button" class="preset-btn" data-preset="2">Canon EOS R50 ($800 초과 예시)</button>
-        <button type="button" class="preset-btn" data-preset="3">스낵 (소비세 8% 예시)</button>
+        <span class="preset-label">예시</span>
+        <button type="button" class="preset-btn" data-preset="0">TIRTIR 쿠션</button>
+        <button type="button" class="preset-btn" data-preset="1">피노 헤어오일</button>
+        <button type="button" class="preset-btn" data-preset="2">Canon EOS R50</button>
+        <button type="button" class="preset-btn" data-preset="3">스낵 8%</button>
       </div>
-      <div class="verdict-grid" aria-live="polite">
-        <!-- STATIC_VERDICT:START -->
+
+      <div class="rc-grid">
+        <div class="rc-inputs">
+          <div class="grid2">
+            <div class="field-wrap">
+              <label for="jpPrice">일본 현지가 (세전 ¥)</label>
+              <input id="jpPrice" type="number" inputmode="numeric" min="0" step="1" value="2700">
+            </div>
+            <div class="field-wrap">
+              <label for="krPrice">한국 구매가 (세일가 ₩)</label>
+              <input id="krPrice" type="number" inputmode="numeric" min="0" step="100" value="21900">
+            </div>
+          </div>
+          <div class="seg-4" role="group" aria-label="소비세율 및 개봉 여부">
+            <button type="button" class="seg-btn active" id="tax10" data-tax="0.10" aria-pressed="true">일반 10%</button>
+            <button type="button" class="seg-btn" id="tax8" data-tax="0.08" aria-pressed="false">식품 8%</button>
+            <button type="button" class="seg-btn active" id="open0" data-open="0" aria-pressed="true">미개봉 유지</button>
+            <button type="button" class="seg-btn" id="open1" data-open="1" aria-pressed="false">개봉·사용</button>
+          </div>
+          <details class="more-cond" id="moreCond">
+            <summary>세관·리펀드 조건 <span id="condSummary">합계 ¥5,400 · $320 · 10% · 미개봉</span></summary>
+            <div class="more-cond-body">
+              <div class="grid2">
+                <div class="field-wrap">
+                  <label for="bagTotal">같은 매장·같은 날 합계 (세전 ¥)</label>
+                  <input id="bagTotal" type="number" inputmode="numeric" min="0" step="100" value="5400">
+                </div>
+                <div class="field-wrap">
+                  <label for="tripUsd">총 입국 구매액 (USD · 면세 $800)</label>
+                  <input id="tripUsd" type="number" inputmode="decimal" min="0" step="10" value="320">
+                </div>
+              </div>
+              <div class="fx-edit">
+                <label for="fxRate">환율 100 JPY = ₩</label>
+                <input id="fxRate" type="number" inputmode="decimal" min="0" step="0.01" value="824.16">
+                <button type="button" class="mini-btn" id="fxReset">ECB 기본값</button>
+                <span class="fx-note" id="fxNote">ECB · 2026-12-24</span>
+              </div>
+              <p class="fx-fallback" id="fxFallbackNote" role="status" hidden></p>
+            </div>
+          </details>
+        </div>
+
+        <div class="rc-verdict" aria-live="polite">
+          <!-- STATIC_VERDICT:START -->
 <div class="stamp warn" id="stampBox">
+          <div class="stamp-kicker">계산대 앞 10초 판정 · 2026-11-01 리펀드 반영</div>
           <div class="big" id="verdictTitle">한국 구매 유리 (+₩352)</div>
-          <div class="detail" id="verdictDetail">일본 실부담 ₩22,252 (리펀드 후 세전가)<br>선결제 ¥2,970 (₩24,478) · 예상 환급 ¥270 (₩2,225)<br>손익분기 일본 세전가 ¥2,657 (리펀드 조건 충족 기준)<br><span class="vd-disc">※ 예시 가격은 시뮬레이션 · 기준일: ko 2026-12-20 주간 v7.2 · ja 2026-11-29 월간 v6.1 캐시 · AI 모델 추천 순위이며 판매량·품질 순위가 아님</span></div>
-          <p class="evidence-line" id="evidenceLine"><strong>실측 근거</strong> · 157개 쇼핑 카테고리 중 KO/JA 1위 표기 불일치 <strong>144개(91.7%)</strong> · 이 카테고리(베이스 메이크업) TOP10 브랜드 일치 <strong>0/10</strong> · ko 2026-12-20 / ja 2026-11-29 · <a href="#staticInsights">157개 교차 분석 보기 ↓</a></p>
-          <div class="frame-line" id="crossFrame" data-label="순위로는 갈리지 않음 · 표기 매칭 확인 필요"><span class="frame-badge">순위로는 갈리지 않음 · 표기 매칭 확인 필요</span> 일본 TOP10에만 관측: TIRTIR マスク フィット レッド クッション (JA 1위) — 한국 TOP10에 동일 표기 없음(매칭 확인) · 현재 가격은 한국 +₩352 유리 → 손익분기 ¥2,657 이하이면 &#x27;일본에서 살 후보&#x27;로 전환</div>
+          <div class="detail" id="verdictDetail">일본 실부담 ₩22,252 (리펀드 후 세전가)<br>선결제 ¥2,970 · 예상 환급 ¥270 (₩2,225)<br><strong class="be">손익분기 일본 세전가 ¥2,657</strong><br><span class="vd-disc">※ 예시 가격 · ko 2026-12-20 주간 v7.2 / ja 2026-11-29 월간 v6.1 · AI 추천 순위(판매량·품질 순위 아님)</span></div>
+          <div class="reversal-fact" id="reversalFact"><span class="rf-k">역수입 역전 팩트</span><p class="rf-main" id="reversalMain">AI가 일본에서 1위로 민 쿠션이 사실 한국 브랜드(<a href="https://www.genrank.com/ja-jp/e/tirtir-%E3%83%9E%E3%82%B9%E3%82%AF-%E3%83%95%E3%82%A3%E3%83%83%E3%83%88-%E3%83%AC%E3%83%83%E3%83%89-%E3%82%AF%E3%83%83%E3%82%B7%E3%83%A7%E3%83%B3" target="_blank" rel="noopener noreferrer">TIRTIR</a>) · 지금 일본가 ¥2,657 이하면 역수입 이득!</p><p class="rf-fine" id="reversalFine">※ ko 2026-12-20 주간 v7.2 / ja 2026-11-29 월간 v6.1 측정 주·버전 차이 · 표기 매칭 기준 참고 비교 · 예시 가격</p></div>
+          <div class="sub-inline" id="altInline">일본 단독 대체 후보 <strong><a href="https://www.genrank.com/ja-jp/e/tirtir-%E3%83%9E%E3%82%B9%E3%82%AF-%E3%83%95%E3%82%A3%E3%83%83%E3%83%88-%E3%83%AC%E3%83%83%E3%83%89-%E3%82%AF%E3%83%83%E3%82%B7%E3%83%A7%E3%83%B3" target="_blank" rel="noopener noreferrer">TIRTIR マスク フィット レッド クッション</a></strong> · JA 1위 <a class="src-chip" href="https://www.genrank.com/ja-jp/e/tirtir-%E3%83%9E%E3%82%B9%E3%82%AF-%E3%83%95%E3%82%A3%E3%83%83%E3%83%88-%E3%83%AC%E3%83%83%E3%83%89-%E3%82%AF%E3%83%83%E3%82%B7%E3%83%A7%E3%83%B3" target="_blank" rel="noopener noreferrer">GenRank ↗</a> · <strong>¥2,657</strong> 이하이면 일본 구매 유리</div>
+          <div class="stamp-actions" id="stampActions"><a class="sa-link" id="saDonki" href="https://www.donki.com/search/?q=TIRTIR+%E3%83%9E%E3%82%B9%E3%82%AF+%E3%83%95%E3%82%A3%E3%83%83%E3%83%88+%E3%83%AC%E3%83%83%E3%83%89+%E3%82%AF%E3%83%83%E3%82%B7%E3%83%A7%E3%83%B3" target="_blank" rel="noopener noreferrer">돈키호테 ↗</a><a class="sa-link" id="saRakuten" href="https://search.rakuten.co.jp/search/mall/TIRTIR%20%E3%83%9E%E3%82%B9%E3%82%AF%20%E3%83%95%E3%82%A3%E3%83%83%E3%83%88%20%E3%83%AC%E3%83%83%E3%83%89%20%E3%82%AF%E3%83%83%E3%82%B7%E3%83%A7%E3%83%B3/" target="_blank" rel="noopener noreferrer">라쿠텐 ↗</a><a class="sa-link" id="saNaver" href="https://search.shopping.naver.com/search/all?query=%EC%A0%95%EC%83%98%EB%AC%BC+%EC%97%90%EC%84%BC%EC%85%9C+%EC%8A%A4%ED%82%A8+%EB%88%84%EB%8D%94+%EC%BF%A0%EC%85%98" target="_blank" rel="noopener noreferrer">네이버쇼핑 ↗</a><a class="sa-link" id="saCoupang" href="https://www.coupang.com/np/search?q=%EC%A0%95%EC%83%98%EB%AC%BC+%EC%97%90%EC%84%BC%EC%85%9C+%EC%8A%A4%ED%82%A8+%EB%88%84%EB%8D%94+%EC%BF%A0%EC%85%98" target="_blank" rel="noopener noreferrer">쿠팡 ↗</a><button type="button" class="sa-link sa-btn js-cart-add" id="stampCartBtn">캐리어에 담기</button></div>
+          <p class="evidence-line" id="evidenceLine"><strong>실측 근거</strong> · 1위 불일치 <strong>144/157(91.7%)</strong> · TOP10 일치 <strong>0/10</strong> <a class="src-chip" href="https://www.genrank.com/ko-kr/c/products-beauty-base-makeup" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a> <a class="src-chip" href="https://www.genrank.com/ja-jp/c/products-beauty-base-makeup" target="_blank" rel="noopener noreferrer">GenRank JA ↗</a> · ko 12-20 / ja 11-29 · <a href="#detailsInsights">실측 ↓</a></p>
         </div>
   <!-- STATIC_VERDICT:END -->
+        </div>
+      </div>
+
+      <div class="revisit-bar" id="revisitBar" aria-label="재방문 도구">
+        <button type="button" class="revisit-btn primary" id="revisitCart">내 캐리어에 담기 <span id="revisitCartTotal">$0 / $800</span></button>
+        <a class="revisit-btn" id="revisitIcs" href="#icsBox">출국 .ics 알림</a>
+        <button type="button" class="revisit-btn" id="revisitWeek">이번 주 변동 체크</button>
+        <button type="button" class="revisit-btn" id="revisitShare">공유 카드</button>
+      </div>
+      <p class="week-change" id="weekChangeBox" role="status" hidden></p>
+      <div class="rule-wrap">
         <!-- STATIC_RULE:START -->
 <div class="rule-box ok" id="ruleBox">
           <strong id="ruleTitle">GREEN · 리펀드·면세 통과</strong>
@@ -582,32 +765,55 @@
         </div>
   <!-- STATIC_RULE:END -->
       </div>
-      <p class="receipt-disc" id="receiptDisc">※ 예시 가격은 시뮬레이션입니다. · 기준일: ko 2026-12-20 주간 v7.2 · ja 2026-11-29 월간 v6.1 캐시 · AI 모델 추천 순위이며 판매량·품질 순위가 아닙니다. · 데이터 출처: GenRank.com</p>
-      <p class="fineprint">* 예상 환급액은 세전가 × 소비세율(10% 또는 주류 제외 식품·음료 8%)의 단순 추정치입니다. 실제 환급액·수수료·환율·세관 판정에 따라 달라집니다. · 손익분기 일본 세전가 = 한국 구매가 ÷ 적용 환율(리펀드 조건 세전 ¥5,000 이상·미개봉 시).</p>
+    </section>
 
-      <div class="cross-box" id="crossBox" aria-labelledby="crossTitle">
-        <div class="sec-label" style="margin-bottom:8px"><span id="crossTitle">교차 순위 근거 — 한·일 TOP 10 관측 비교</span><span class="sub">실측 catalog.json · 표기 매칭 기준</span></div>
-        <!-- STATIC_CROSS:START -->
-<div class="cross-head"><label for="catSelect">교차 비교 카테고리</label><select id="catSelect" aria-label="교차 비교 카테고리 선택"><option value="products-beauty-base-makeup" selected>베이스 메이크업 (ベースメイク)</option><option value="products-beauty-nails">네일 케어 (ネイル)</option><option value="products-beauty-toner">토너 및 패드 (化粧水・トナーパッド)</option><option value="products-beauty-haircare">헤어케어 (ヘアケア)</option><option value="products-beauty-serum">세럼 및 앰플 (美容液)</option><option value="products-beauty-lip">립 메이크업 (リップメイク)</option><option value="products-beauty-suncare">선케어 및 자외선 차단제 (日焼け止め)</option><option value="products-beauty-fragrance">향수 (香水・フレグランス)</option><option value="products-electronics-cameras">카메라 및 사진 (カメラ)</option><option value="products-fashion-bags">핸드백 및 지갑 (バッグ・財布)</option><option value="products-food-snacks">스낵 및 과자 (スナック・お菓子)</option><option value="products-food-coffee">커피 (コーヒー)</option><option value="products-health-vitamins">비타민 및 영양제 (サプリメント・ビタミン剤)</option><option value="products-baby-dolls">인형 및 피규어 (人形・ぬいぐるみ・フィギュア)</option><option value="products-baby-educational-toys">교육용 및 STEM 완구 (知育玩具・STEM玩具)</option><option value="products-baby-diapering">기저귀 및 물티슈 (おむつ・おしりふき)</option><option value="products-beauty-oral">구강 케어 (オーラルケア)</option><option value="products-beauty-mens">남성 화장품 (メンズスキンケア)</option><option value="products-beauty-derma">더마 및 트러블 케어 (ドクターズコスメ・肌荒れケア)</option><option value="products-beauty-scalp">두피 및 탈모 케어 (頭皮・薄毛ケア)</option><option value="products-beauty-masks">마스크팩 (シートマスク・パック)</option><option value="products-beauty-makeup">메이크업 (メイクアップ)</option><option value="products-beauty-grooming">면도 및 그루밍 (シェービング・ムダ毛ケア)</option><option value="products-beauty-bath">배스 및 바디케어 (ボディケア・入浴剤)</option><option value="products-beauty-devices">뷰티 디바이스 및 스타일링 기기 (美容家電・美顔器)</option><option value="products-beauty">뷰티 및 퍼스널케어 (コスメ・美容)</option><option value="products-beauty-feminine">생리대 및 여성용품 (生理用品・フェムケア)</option><option value="products-beauty-skincare">스킨케어 (スキンケア)</option><option value="products-beauty-eye-makeup">아이 메이크업 (アイメイク)</option><option value="products-beauty-inner">이너뷰티 (インナービューティー（美容サプリ・ドリンク）)</option><option value="products-beauty-moisturizer">크림 및 로션 (乳液・クリーム)</option><option value="products-beauty-cleansing">클렌징 (クレンジング・洗顔)</option><option value="products-fashion-golfwear">골프웨어 (ゴルフウェア)</option><option value="products-fashion-eyewear">선글라스 및 안경 (メガネ・サングラス)</option><option value="products-fashion-watches">시계 (腕時計)</option><option value="products-fashion-shoes">신발 및 스니커즈 (靴・スニーカー)</option><option value="products-fashion-outerwear">아우터 및 재킷 (アウター・ジャケット)</option><option value="products-fashion-activewear">애슬레저 및 운동복 (スポーツウェア・アスレジャー)</option><option value="products-fashion-underwear">언더웨어 및 베이직 (下着・インナー)</option><option value="products-fashion-suits">정장 및 와이셔츠 (スーツ・ワイシャツ)</option><option value="products-fashion-jewelry">주얼리 (ジュエリー)</option><option value="products-fashion-denim">청바지 및 데님 (ジーンズ・デニム)</option><option value="products-fashion-luggage">캐리어 및 여행가방 (スーツケース・旅行かばん)</option><option value="products-fashion-casual">캐주얼 의류 (カジュアルウェア)</option><option value="products-fashion">패션 및 의류 (ファッション・アパレル)</option><option value="products-fashion-accessories">패션 잡화 (ファッション小物)</option><option value="products-electronics-tvs">TV 및 디스플레이 (テレビ・モニター)</option><option value="products-electronics-gaming">게이밍 하드웨어 (ゲーム機・ゲーミング機器)</option><option value="products-electronics-networking">공유기 및 네트워크 기기 (Wi-Fiルーター・ネットワーク機器)</option><option value="products-electronics-drones">드론 및 액션캠 (ドローン・アクションカメラ)</option><option value="products-electronics-phones">스마트폰 및 태블릿 (スマートフォン・タブレット)</option><option value="products-electronics-smarthome">스마트홈 기기 (スマートホーム機器)</option><option value="products-electronics-speakers">스피커 및 홈오디오 (スピーカー・ホームオーディオ)</option><option value="products-electronics-audio">오디오 및 헤드폰 (イヤホン・ヘッドホン)</option><option value="products-electronics-wearables">웨어러블 및 스마트워치 (スマートウォッチ・ウェアラブル)</option><option value="products-electronics-storage">저장장치 및 메모리 (ストレージ・メモリー)</option><option value="products-electronics">전자기기 및 가젯 (デジタル機器・ガジェット)</option><option value="products-electronics-ereaders">전자책 리더기 (電子書籍リーダー)</option><option value="products-electronics-power">충전기 및 보조배터리 (充電器・モバイルバッテリー)</option><option value="products-electronics-computers">컴퓨터 및 노트북 (パソコン・ノートPC)</option><option value="products-electronics-peripherals">키보드, 마우스 및 주변기기 (キーボード・マウス・PC周辺機器)</option><option value="products-electronics-projectors">프로젝터 및 홈시어터 (プロジェクター・ホームシアター)</option><option value="products-electronics-printers">프린터 및 스캐너 (プリンター・スキャナー)</option><option value="products-electronics-phone-accessories">휴대폰 케이스 및 액세서리 (スマホケース・アクセサリー)</option><option value="products-food-instant">라면 및 간편식 (即席麺・レトルト・冷凍食品)</option><option value="products-food-beer">맥주 (ビール)</option><option value="products-food-water">생수 (ミネラルウォーター)</option><option value="products-food-condiments">소스 및 조미료 (調味料・ソース)</option><option value="products-food-breakfast">시리얼 및 아침식사 식품 (シリアル・朝食)</option><option value="products-food">식품 및 음료 (食品・飲料)</option><option value="products-food-frozen">아이스크림 및 빙과 (アイスクリーム)</option><option value="products-food-energy-drinks">에너지 및 스포츠 음료 (エナジードリンク・栄養ドリンク・スポーツドリンク)</option><option value="products-food-wine">와인 (ワイン)</option><option value="products-food-spirits">위스키 및 증류주 (ウイスキー・スピリッツ)</option><option value="products-food-dairy">유제품 및 대체유 (乳製品・植物性ミルク)</option><option value="products-food-tea">차(티) (お茶・紅茶)</option><option value="products-food-chocolate">초콜릿 및 캔디 (チョコレート・キャンディ)</option><option value="products-food-softdrinks">탄산음료 및 주스 (炭酸飲料・ジュース)</option><option value="products-home-furniture">가구 (家具)</option><option value="products-health-monitors">가정용 건강 측정기기 (家庭用健康機器)</option><option value="products-health">건강 및 웰빙 제품 (ヘルスケア・健康用品)</option><option value="products-sports-golf">골프 장비 (ゴルフ用品)</option><option value="products-home-tools">공구 및 DIY 장비 (工具・DIY用品)</option><option value="products-home-air">공기청정기 및 냉난방 가전 (空気清浄機・空調家電)</option><option value="products-sports-team">구기 및 팀 스포츠 장비 (球技・チームスポーツ用品)</option><option value="products-home-grills">그릴 및 야외 조리기구 (バーベキューコンロ・グリル)</option><option value="products-sports-fishing">낚시 장비 (釣り具)</option><option value="products-health-vision">눈 및 시력 관리 용품 (アイケア用品)</option><option value="products-home-appliances-major">대형 가전 (大型家電（白物家電）)</option><option value="products-sports-racquet">라켓 스포츠 장비 (ラケットスポーツ用品)</option><option value="products-sports-running">러닝화 및 러닝 장비 (ランニングシューズ・ランニング用品)</option><option value="products-health-massage">마사지 및 리커버리 기기 (マッサージ機器)</option><option value="products-home-mattresses">매트리스 (マットレス)</option><option value="products-health-hearing">보청기 (補聴器・集音器)</option><option value="products-home-bidets">비데 (温水洗浄便座)</option><option value="products-home-cleaning">세제 및 청소용품 (洗剤・掃除用品)</option><option value="products-home-appliances-small">소형 주방가전 (キッチン家電)</option><option value="products-home-storage">수납 및 정리용품 (収納・整理用品)</option><option value="products-health-sleep">수면 용품 (睡眠グッズ)</option><option value="products-sports-water">수상 스포츠 장비 (マリンスポーツ・水泳用品)</option><option value="products-health-hangover">숙취해소제 (二日酔い対策)</option><option value="products-sports-winter">스키 및 스노보드 장비 (スキー・スノーボード用品)</option><option value="products-sports">스포츠 및 아웃도어 장비 (スポーツ・アウトドア用品)</option><option value="products-health-sports-nutrition">스포츠 영양 보충제 (プロテイン・スポーツサプリ)</option><option value="products-home-tableware">식기 및 드링크웨어 (食器・水筒・弁当箱)</option><option value="products-home-bath-fixtures">욕실 수전 및 샤워기 (水栓・シャワーヘッド)</option><option value="products-health-otc">일반의약품 및 상비약 (市販薬・常備薬)</option><option value="products-sports-cycling">자전거 및 사이클링 장비 (自転車・サイクル用品)</option><option value="products-home-water-purifiers">정수기 (浄水器・ウォーターサーバー)</option><option value="products-home-garden">정원 및 원예용품 (ガーデニング・園芸用品)</option><option value="products-home-cookware">조리도구 및 베이킹용품 (調理器具（鍋・フライパン・包丁）)</option><option value="products-home-lighting">조명 (照明)</option><option value="products-home-vacuums">청소기 및 로봇청소기 (掃除機・ロボット掃除機)</option><option value="products-home-bedding">침구 및 타월 (寝具・タオル)</option><option value="products-sports-camping">캠핑 및 등산 장비 (キャンプ・登山用品)</option><option value="products-home-coffee-machines">커피머신 (コーヒーメーカー・エスプレッソマシン)</option><option value="products-health-contacts">콘택트렌즈 (コンタクトレンズ)</option><option value="products-home-decor">홈 데코 및 인테리어 소품 (インテリア雑貨・ホームデコ)</option><option value="products-home">홈 및 리빙 (住まい・暮らし)</option><option value="products-sports-fitness">홈트레이닝 및 피트니스 기구 (ホームジム・フィットネス器具)</option><option value="products-home-paper">화장지 및 키친타월 (トイレットペーパー・ティッシュ)</option><option value="products-pets-dog-food">강아지 사료 및 간식 (ドッグフード・犬用おやつ)</option><option value="products-pets-cat-food">고양이 사료 및 간식 (キャットフード・猫用おやつ)</option><option value="products-pets-health">반려동물 건강 및 영양제 (ペットの健康・サプリメント)</option><option value="products-pets-grooming">반려동물 미용용품 (ペットのお手入れ用品)</option><option value="products-pets">반려동물 용품 (ペット用品)</option><option value="products-pets-toys">반려동물 장난감 (ペット用おもちゃ)</option><option value="products-pets-beds">반려동물 하우스, 이동장 및 배변용품 (ペットベッド・キャリー・トイレ用品)</option><option value="products-baby-safety">베이비 모니터 및 안전용품 (ベビーモニター・安全グッズ)</option><option value="products-baby">베이비 및 키즈 (ベビー・キッズ)</option><option value="products-baby-care">베이비 스킨케어 및 목욕용품 (ベビースキンケア・お風呂用品)</option><option value="products-baby-boardgames">보드게임 및 퍼즐 (ボードゲーム・パズル)</option><option value="products-baby-formula">분유 (粉ミルク)</option><option value="products-pets-walking">산책용품 및 반려견 의류 (犬の散歩用品・ペット服)</option><option value="products-baby-feeding">수유 및 이유 용품 (授乳・離乳食用品)</option><option value="products-baby-carriers">아기띠 및 힙시트 (抱っこひも)</option><option value="products-baby-strollers">유모차 및 카시트 (ベビーカー・チャイルドシート)</option><option value="products-baby-nursery">유아 가구 및 아기침대 (ベビーベッド・子ども家具)</option><option value="products-baby-clothing">유아동 의류 (ベビー服・子ども服)</option><option value="products-baby-food">이유식 및 유아식 (ベビーフード・幼児食)</option><option value="products-baby-toys">장난감 (おもちゃ)</option><option value="products-pets-small-pets">조류, 어류 및 소동물 용품 (小動物・鳥・観賞魚用品)</option><option value="products-pets-tech">펫테크 기기 (ペットテック・見守り機器)</option><option value="products-vehicles-suvs">SUV 및 크로스오버 (SUV・クロスオーバー)</option><option value="products-office-notebooks">노트 및 다이어리 (ノート・手帳)</option><option value="products-office-desk">데스크 정리용품 (デスク周り用品)</option><option value="products-office-art">미술용품 (画材)</option><option value="products-office">사무 및 학용품 (文房具・オフィス用品)</option><option value="products-vehicles-cars">승용차 및 세단 (乗用車（コンパクトカー・セダン）)</option><option value="products-music">악기 (楽器)</option><option value="products-vehicles-motorcycles">오토바이 및 스쿠터 (バイク・スクーター)</option><option value="products-vehicles-micromobility">전기자전거 및 전동킥보드 (電動アシスト自転車・電動キックボード)</option><option value="products-vehicles-ev">전기차 (電気自動車（EV）)</option><option value="products-vehicles">차량 및 교통 (自動車・乗り物)</option><option value="products-vehicles-accessories">차량용품 및 블랙박스 (カー用品・ドライブレコーダー)</option><option value="products-vehicles-tires">타이어 및 휠 (タイヤ・ホイール)</option><option value="products-office-pens">펜 및 필기구 (ペン・筆記具)</option></select></div>
-      <div id="crossEvidence" class="cross-evidence"><div class="cross-line"><strong>베이스 메이크업</strong> · TOP10 브랜드 표기 일치 <strong>0/10</strong> · 1위 불일치 · ko 2026-12-20 주간 v7.2 / ja 2026-11-29 월간 v6.1</div><div>한국 1위 <a href="https://www.genrank.com/ko-kr/e/%EC%A0%95%EC%83%98%EB%AC%BC-%EC%97%90%EC%84%BC%EC%85%9C-%EC%8A%A4%ED%82%A8-%EB%88%84%EB%8D%94-%EC%BF%A0%EC%85%98" target="_blank" rel="noopener noreferrer">정샘물 에센셜 스킨 누더 쿠션</a> (KO 점수 83.1 · 전주 대비 유지)</div><div>일본 1위 <a href="https://www.genrank.com/ja-jp/e/tirtir-%E3%83%9E%E3%82%B9%E3%82%AF-%E3%83%95%E3%82%A3%E3%83%83%E3%83%88-%E3%83%AC%E3%83%83%E3%83%89-%E3%82%AF%E3%83%83%E3%82%B7%E3%83%A7%E3%83%B3" target="_blank" rel="noopener noreferrer">TIRTIR マスク フィット レッド クッション</a> (JA 점수 61.6)</div><div class="cross-note">일본 TOP10에만 관측 후보: TIRTIR マスク フィット レッド クッション (JA 1위 · 점수 61.6) — 한국 TOP10에 동일 영문 표기·한글 별칭 없음(표기 매칭 확인)</div><div class="cross-links"><a href="c/products-beauty-base-makeup.html">카테고리 시트 →</a> · <a href="https://www.genrank.com/ko-kr/c/products-beauty-base-makeup" target="_blank" rel="noopener noreferrer">GenRank KO 원본 ↗</a> · <a href="https://www.genrank.com/ja-jp/c/products-beauty-base-makeup" target="_blank" rel="noopener noreferrer">GenRank JA 원본 ↗</a> · <a href="#staticInsights">157개 교차 분석 ↓</a></div></div>
-  <!-- STATIC_CROSS:END -->
-      </div>
-
-      <section class="alt-compare" id="altCompare" aria-labelledby="altTitle">
-        <div class="alt-head">
-          <h2 id="altTitle">대체품 발견 — 같은 카테고리의 일본 강세 대체 후보</h2>
-          <span id="altHeadMeta">카테고리: 베이스 메이크업</span>
+    <details class="share-fold" id="shareFold">
+      <summary>공유용 영수증 카드 미리보기 · 복사</summary>
+      <div class="share-body">
+        <pre id="receiptPreview" class="receipt-preview">=== 역전영수증 · 계산대 앞 10초 구매판정 ===
+품목: 베이스 메이크업 (ベースメイク)
+판정: 한국 구매 유리 (+₩352)
+역수입 역전 팩트: AI가 일본에서 1위로 민 쿠션이 사실 한국 브랜드(TIRTIR) · 지금 일본가 ¥2,657 이하면 역수입 이득!
+대체 후보: 일본 단독 대체 후보 TIRTIR マスク フィット レッド クッション · JA 1위 GenRank ↗ · ¥2,657 이하이면 일본 구매 유리
+입력: 일본 세전가 ¥2,700 · 한국 구매가 ₩21,900 · 같은 매장 합계 ¥5,400 · 총 입국 구매액 $320
+조건: 소비세 10% · 출국 전 미개봉 유지
+환율: 100 JPY = 824.16원 (ECB 2026-12-24 기준)
+손익분기 일본 세전가 ¥2,657
+데이터: GenRank.com API v2 응답 스냅샷 (ko 2026-12-20 주간 v7.2 / ja 2026-11-29 월간 v6.1)
+※ 예시 가격은 시뮬레이션입니다 · AI 모델 추천 순위이며 판매량·품질 순위가 아닙니다 · 데이터 출처: GenRank.com</pre>
+        <div class="share-actions">
+          <button type="button" class="cta solid" id="copyVerdict">영수증 판정 복사</button>
+          <button type="button" class="cta ghost" id="copyLink">공유 링크 복사</button>
         </div>
-        <!-- STATIC_ALT:START -->
+      </div>
+    </details>
+  </div>
+
+  <details class="fold" id="detailsResearch">
+    <summary><span>교차 순위 근거 · 대체품 비교 · 구매처 검색</span><span class="mark"></span></summary>
+    <section class="cross-box" id="crossBox" aria-labelledby="crossTitle">
+      <div class="sec-label" style="margin-bottom:8px"><span id="crossTitle">교차 순위 근거 — 한·일 TOP 10 관측 비교</span><span class="sub">실측 catalog.json · 표기 매칭 기준</span></div>
+      <!-- STATIC_CROSS:START -->
+<div class="cross-head"><label for="catSelect">교차 비교 카테고리</label><select id="catSelect" aria-label="교차 비교 카테고리 선택"><option value="products-beauty-base-makeup" selected>베이스 메이크업 (ベースメイク)</option></select></div>
+      <div id="crossEvidence" class="cross-evidence"><div class="frame-line" id="crossFrame" data-label="순위로는 갈리지 않음 · 표기 매칭 확인 필요"><span class="frame-badge">순위로는 갈리지 않음 · 표기 매칭 확인 필요</span> 일본 TOP10에만 관측: TIRTIR マスク フィット レッド クッション (JA 1위) — 한국 TOP10에 동일 표기 없음(매칭 확인) · 현재 가격은 한국 +₩352 유리 → 손익분기 ¥2,657 이하이면 &#x27;일본에서 살 후보&#x27;로 전환</div><div class="cross-line"><strong>베이스 메이크업</strong> · TOP10 브랜드 표기 일치 <strong>0/10</strong> · 1위 불일치 <a class="src-chip" href="https://www.genrank.com/ko-kr/c/products-beauty-base-makeup" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a> <a class="src-chip" href="https://www.genrank.com/ja-jp/c/products-beauty-base-makeup" target="_blank" rel="noopener noreferrer">GenRank JA ↗</a> · ko 2026-12-20 주간 v7.2 / ja 2026-11-29 월간 v6.1</div><div>한국 1위 <a href="https://www.genrank.com/ko-kr/e/%EC%A0%95%EC%83%98%EB%AC%BC-%EC%97%90%EC%84%BC%EC%85%9C-%EC%8A%A4%ED%82%A8-%EB%88%84%EB%8D%94-%EC%BF%A0%EC%85%98" target="_blank" rel="noopener noreferrer">정샘물 에센셜 스킨 누더 쿠션</a> (KO 점수 83.1 · 전주 대비 유지) <a class="src-chip" href="https://www.genrank.com/ko-kr/e/%EC%A0%95%EC%83%98%EB%AC%BC-%EC%97%90%EC%84%BC%EC%85%9C-%EC%8A%A4%ED%82%A8-%EB%88%84%EB%8D%94-%EC%BF%A0%EC%85%98" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a></div><div>일본 1위 <a href="https://www.genrank.com/ja-jp/e/tirtir-%E3%83%9E%E3%82%B9%E3%82%AF-%E3%83%95%E3%82%A3%E3%83%83%E3%83%88-%E3%83%AC%E3%83%83%E3%83%89-%E3%82%AF%E3%83%83%E3%82%B7%E3%83%A7%E3%83%B3" target="_blank" rel="noopener noreferrer">TIRTIR マスク フィット レッド クッション</a> (JA 점수 61.6) <a class="src-chip" href="https://www.genrank.com/ja-jp/e/tirtir-%E3%83%9E%E3%82%B9%E3%82%AF-%E3%83%95%E3%82%A3%E3%83%83%E3%83%88-%E3%83%AC%E3%83%83%E3%83%89-%E3%82%AF%E3%83%83%E3%82%B7%E3%83%A7%E3%83%B3" target="_blank" rel="noopener noreferrer">GenRank JA ↗</a></div><div class="cross-note">일본 TOP10에만 관측 후보: TIRTIR マスク フィット レッド クッション (JA 1위 · 점수 61.6) — 한국 TOP10에 동일 영문 표기·한글 별칭 없음(표기 매칭 확인)</div><div class="cross-links"><a href="c/products-beauty-base-makeup.html">카테고리 시트 →</a> · <a href="https://www.genrank.com/ko-kr/c/products-beauty-base-makeup" target="_blank" rel="noopener noreferrer">GenRank KO 원본 ↗</a> · <a href="https://www.genrank.com/ja-jp/c/products-beauty-base-makeup" target="_blank" rel="noopener noreferrer">GenRank JA 원본 ↗</a> · <a href="#detailsInsights">실측 발견 ↓</a></div></div>
+  <!-- STATIC_CROSS:END -->
+    </section>
+
+    <section class="alt-compare" id="altCompare" aria-labelledby="altTitle">
+      <div class="alt-head">
+        <h2 id="altTitle">대체품 발견 — 같은 카테고리의 일본 강세 대체 후보</h2>
+        <span id="altHeadMeta">카테고리: 베이스 메이크업</span>
+      </div>
+      <!-- STATIC_ALT:START -->
 <div id="altBody"><div class="alt-grid">
   <article class="alt-card" id="altOriginal">
-    <div class="alt-tag">원래 후보 · 한국 AI TOP10 | 1위 (KO 83.1)</div>
+    <div class="alt-tag">원래 후보 · 한국 AI TOP10 | 1위 (KO 83.1) <a class="src-chip" href="https://www.genrank.com/ko-kr/e/%EC%A0%95%EC%83%98%EB%AC%BC-%EC%97%90%EC%84%BC%EC%85%9C-%EC%8A%A4%ED%82%A8-%EB%88%84%EB%8D%94-%EC%BF%A0%EC%85%98" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a></div>
     <h3><a href="https://www.genrank.com/ko-kr/e/%EC%A0%95%EC%83%98%EB%AC%BC-%EC%97%90%EC%84%BC%EC%85%9C-%EC%8A%A4%ED%82%A8-%EB%88%84%EB%8D%94-%EC%BF%A0%EC%85%98" target="_blank" rel="noopener noreferrer">정샘물 에센셜 스킨 누더 쿠션</a></h3>
     <p class="alt-sub">KO 전주 대비: 유지 · 입력가 ¥2,700 / ₩21,900 기준</p>
     <div class="alt-receipt">일본 실부담 ₩22,252 → <strong>한국 구매 유리 (+₩352)</strong></div>
   </article>
   <article class="alt-card" id="altSubstitute">
-    <div class="alt-tag">대체 후보 · 일본 TOP10에만 관측 (한국 TOP10에 동일 표기 없음 · 매칭 확인) | JA 1위 (JA 61.6)</div>
+    <div class="alt-tag">대체 후보 · 일본 TOP10에만 관측 (한국 TOP10에 동일 표기 없음 · 매칭 확인) | JA 1위 (JA 61.6) <a class="src-chip" href="https://www.genrank.com/ja-jp/e/tirtir-%E3%83%9E%E3%82%B9%E3%82%AF-%E3%83%95%E3%82%A3%E3%83%83%E3%83%88-%E3%83%AC%E3%83%83%E3%83%89-%E3%82%AF%E3%83%83%E3%82%B7%E3%83%A7%E3%83%B3" target="_blank" rel="noopener noreferrer">GenRank JA ↗</a></div>
     <h3><a href="https://www.genrank.com/ja-jp/e/tirtir-%E3%83%9E%E3%82%B9%E3%82%AF-%E3%83%95%E3%82%A3%E3%83%83%E3%83%88-%E3%83%AC%E3%83%83%E3%83%89-%E3%82%AF%E3%83%83%E3%82%B7%E3%83%A7%E3%83%B3" target="_blank" rel="noopener noreferrer">TIRTIR マスク フィット レッド クッション</a></h3>
     <p class="alt-sub">같은 입력가를 적용한 시뮬레이션 · 손익분기 일본 세전가 ¥2,657 이하이면 일본 구매 유리</p>
     <div class="alt-receipt">현재 ¥2,700 → 일본 실부담 ₩22,252 · 한국가 ₩21,900 대비 한국 +₩352</div>
@@ -616,16 +822,11 @@
 <p class="alt-breakeven" id="altBreakeven"><strong>손익분기 일본 세전가 ¥2,657</strong> — 리펀드 조건(같은 매장·같은 날 세전 ¥5,000 이상 · 미개봉) 충족 시 이 가격 이하이면 일본 구매 유리. 환급 불가(합계 미달·개봉) 시 손익분기 ¥2,416. 현재 입력 ¥2,700는 한국 구매 유리 (+₩352).</p>
 <p class="alt-meta" id="altMeta">가격은 입력값을 두 후보에 똑같이 적용한 시뮬레이션이며 실제 매장가가 아닙니다. 손익분기 = 한국 구매가 ÷ 적용 환율(100 JPY = ₩824.16). 측정 주·버전 차이(ko 2026-12-20 주간 v7.2 / ja 2026-11-29 월간 v6.1)로 <strong>TOP10 관측 여부 참고 비교</strong>이며 순위 차 단정이 아닙니다. TOP10 밖이라도 추천하지 않거나 품질이 낮다는 뜻이 아닙니다. <a href="https://www.genrank.com/ko-kr/c/products-beauty-base-makeup" target="_blank" rel="noopener noreferrer">GenRank KO 카테고리 ↗</a> · <a href="https://www.genrank.com/ja-jp/c/products-beauty-base-makeup" target="_blank" rel="noopener noreferrer">GenRank JA 카테고리 ↗</a></p></div>
   <!-- STATIC_ALT:END -->
-      </section>
+    </section>
 
-      <div class="calc-actions">
-        <button type="button" class="cta solid" id="copyVerdict">영수증 판정 복사</button>
-        <button type="button" class="cta ghost" id="copyLink">공유 링크 복사</button>
-      </div>
-
-      <section class="next-actions" id="nextActions" aria-labelledby="naTitle">
-        <div class="na-title" id="naTitle">다음 행동 — 판정 뒤 바로 이어서</div>
-        <!-- STATIC_ACTIONS:START -->
+    <section class="next-actions" id="nextActions" aria-labelledby="naTitle">
+      <div class="na-title" id="naTitle">다음 행동 — 판정 뒤 바로 이어서</div>
+      <!-- STATIC_ACTIONS:START -->
 <div id="naBody"><div class="na-query">일본 검색어: <strong>TIRTIR マスク フィット レッド クッション</strong> · 한국 검색어: <strong>정샘물 에센셜 스킨 누더 쿠션</strong></div>
 <div class="na-grid">
   <div class="na-group"><div class="na-label">일본 구매처 검색 (새 창)</div><div class="na-links"><a class="na-link" href="https://www.donki.com/search/?q=TIRTIR+%E3%83%9E%E3%82%B9%E3%82%AF+%E3%83%95%E3%82%A3%E3%83%83%E3%83%88+%E3%83%AC%E3%83%83%E3%83%89+%E3%82%AF%E3%83%83%E3%82%B7%E3%83%A7%E3%83%B3" target="_blank" rel="noopener noreferrer">돈키호테 ↗</a><a class="na-link" href="https://search.rakuten.co.jp/search/mall/TIRTIR%20%E3%83%9E%E3%82%B9%E3%82%AF%20%E3%83%95%E3%82%A3%E3%83%83%E3%83%88%20%E3%83%AC%E3%83%83%E3%83%89%20%E3%82%AF%E3%83%83%E3%82%B7%E3%83%A7%E3%83%B3/" target="_blank" rel="noopener noreferrer">라쿠텐 ↗</a><a class="na-link" href="https://www.amazon.co.jp/s?k=TIRTIR+%E3%83%9E%E3%82%B9%E3%82%AF+%E3%83%95%E3%82%A3%E3%83%83%E3%83%88+%E3%83%AC%E3%83%83%E3%83%89+%E3%82%AF%E3%83%83%E3%82%B7%E3%83%A7%E3%83%B3" target="_blank" rel="noopener noreferrer">아마존JP ↗</a><a class="na-link" href="https://www.google.com/search?tbm=shop&amp;q=TIRTIR+%E3%83%9E%E3%82%B9%E3%82%AF+%E3%83%95%E3%82%A3%E3%83%83%E3%83%88+%E3%83%AC%E3%83%83%E3%83%89+%E3%82%AF%E3%83%83%E3%82%B7%E3%83%A7%E3%83%B3" target="_blank" rel="noopener noreferrer">Google 쇼핑 ↗</a></div></div>
@@ -633,15 +834,37 @@
   <div class="na-group"><div class="na-label">이 영수증 이어가기</div><div class="na-links"><button type="button" class="na-link na-btn" id="cartAddBtn">내 장바구니에 담기 ($800 누적)</button><a class="na-link" href="#cartSection">공항 리펀드 체크리스트 &amp; .ics 알림</a></div></div>
 </div></div>
   <!-- STATIC_ACTIONS:END -->
-      </section>
     </section>
-  </div>
+  </details>
 
-  <!-- STATIC_INSIGHTS:START -->
+  <details class="fold" id="detailsData">
+    <summary><span>데이터·기준 안내 · 상태 확인</span><span class="mark"></span></summary>
+    <div class="fold-body">
+      <p class="static-summary" id="staticSummary">정적 요약 — 한국·일본 AI 추천 <strong>157개 카테고리</strong> TOP 10 비교와 공항 리펀드·세관 판정 계산기. 기준일: ko 2026-12-20 주간 v7.2 · ja 2026-11-29 월간 v6.1 캐시(실시간 API 호출이 아닌 GenRank.com API v2 응답 스냅샷). ※ 예시 가격은 시뮬레이션입니다 · AI 모델 추천 순위이며 판매량·품질 순위가 아닙니다 · 데이터 출처: <a href="https://www.genrank.com" target="_blank" rel="noopener noreferrer">GenRank.com</a> · <a href="#detailsDirectory">전체 카테고리 색인 157</a></p>
+      <p class="hero-evidence" id="heroEvidence"><strong>실측 근거</strong> · 157개 쇼핑 카테고리 중 KO/JA 1위 표기 불일치 <strong>144개(91.7%)</strong> · KO↔JA TOP10 평균 브랜드 일치 <strong>1.45/10</strong> · TOP10 겹침 0건(별개 시장 후보) <strong>74개(47.1%)</strong> · ko 2026-12-20 / ja 2026-11-29 · <a href="#detailsInsights">실측 발견 보기 ↓</a></p>
+      <p class="receipt-disc" id="receiptDisc">※ 예시 가격은 시뮬레이션입니다. · 기준일: ko 2026-12-20 주간 v7.2 · ja 2026-11-29 월간 v6.1 캐시 · AI 모델 추천 순위이며 판매량·품질 순위가 아닙니다. · 데이터 출처: GenRank.com</p>
+      <p class="fineprint">* 예상 환급액은 세전가 × 소비세율(10% 또는 주류 제외 식품·음료 8%)의 단순 추정치입니다. 실제 환급액·수수료·환율·세관 판정에 따라 달라집니다. · 손익분기 일본 세전가 = 한국 구매가 ÷ 적용 환율(리펀드 조건 세전 ¥5,000 이상·미개봉 시).</p>
+      <div class="fx-row">
+        <div class="fx-item"><span class="k">100 JPY</span><span class="v" id="fxHero">—</span></div>
+        <div class="fx-item"><span class="k">1 USD</span><span class="v" id="usdHero">—</span></div>
+        <div class="fx-item"><span class="k">KO×JA 매칭</span><span class="v" id="matchHero">157 / 622</span></div>
+      </div>
+      <p class="dev-links">상태 확인(개발자용):
+        <a href="?debug_state=error">?debug_state=error 오류 재현</a> ·
+        <a href="?debug_state=empty">?debug_state=empty 빈 결과 재현</a> ·
+        <a href="?debug_state=fx_error">?debug_state=fx_error 환율 폴백 재현</a>
+      </p>
+    </div>
+  </details>
+
+  <details class="fold" id="detailsInsights">
+    <summary><span>02 · 실측 발견 — 한·일 AI가 엇갈린 지점 (157개 카테고리)</span><span class="mark"></span></summary>
+    <div class="fold-body" style="padding:0 0 8px">
+      <!-- STATIC_INSIGHTS:START -->
   <section id="staticInsights" class="insights" aria-labelledby="insightsTitle">
     <div class="list-head">
       <h2 id="insightsTitle">02 · 157개 카테고리 실측 발견 — 한·일 AI가 엇갈린 지점</h2>
-      <span>catalog.json 157개 × 3,140행 전수 집계 · GenRank.com API v2 스냅샷</span>
+      <span>catalog.json 157개 × 3,140행 전수 집계 · <a href="https://www.genrank.com" target="_blank" rel="noopener noreferrer">GenRank.com API v2 ↗</a> 스냅샷</span>
     </div>
     <p class="dir-lead">키워드 추측이 아니라 <strong>실제 API 응답 3,140행을 전수 집계</strong>한 값입니다. 표기 매칭은 영문·숫자 토큰과 한글·가나·한자 별칭 사전으로 확인하고, 확인되지 않으면 ‘표기 매칭 미확인’으로 남깁니다. 측정 주·버전이 다른 두 인덱스(ko 2026-12-20 주간 v7.2 / ja 2026-11-29 월간 v6.1)라 <strong>TOP10 관측 여부 참고 비교</strong>이며 순위 차 단정이 아닙니다. TOP10 밖이라도 추천하지 않거나 품질이 낮다는 뜻이 아닙니다.</p>
     <div class="stat-row">
@@ -650,14 +873,19 @@
       <div class="stat"><span class="k">TOP10 완전 별개 카테고리</span><span class="v">74개</span><span class="d">47.1% · 표기 매칭 기준</span></div>
       <div class="stat"><span class="k">일본 TOP10에만 관측 후보 있는 카테고리</span><span class="v">150 / 157</span><span class="d">표기 매칭 확인 150개 · 미확인 7개</span></div>
     </div>
+    <div class="wow-grid">
+      <article class="wow-card"><span class="wow-k">① 역수입 역전</span><h3>한국 브랜드인데 일본 AI TOP3에 뜬 3곳</h3><ul class="wow-list"><li><strong>베이스 메이크업</strong> JA 1위 TIRTIR マスク フィット レッド クッション · <span class="wow-brand">TIRTIR</span> <a class="src-chip" href="https://www.genrank.com/ja-jp/e/tirtir-%E3%83%9E%E3%82%B9%E3%82%AF-%E3%83%95%E3%82%A3%E3%83%83%E3%83%88-%E3%83%AC%E3%83%83%E3%83%89-%E3%82%AF%E3%83%83%E3%82%B7%E3%83%A7%E3%83%B3" target="_blank" rel="noopener noreferrer">GenRank ↗</a> <a href="c/products-beauty-base-makeup.html">시트 →</a></li><li><strong>네일 케어</strong> JA 1위 ohora · <span class="wow-brand">OHORA</span> <a class="src-chip" href="https://www.genrank.com/ja-jp/e/ohora-2" target="_blank" rel="noopener noreferrer">GenRank ↗</a> <a href="c/products-beauty-nails.html">시트 →</a></li><li><strong>마스크팩</strong> JA 2위 innisfree スーパーヴォルカニック ポア クレイマスク · <span class="wow-brand">INNISFREE</span> <a class="src-chip" href="https://www.genrank.com/ja-jp/e/innisfree-%E3%82%B9%E3%83%BC%E3%83%91%E3%83%BC%E3%83%B4%E3%82%A9%E3%83%AB%E3%82%AB%E3%83%8B%E3%83%83%E3%82%AF-%E3%83%9D%E3%82%A2-%E3%82%AF%E3%83%AC%E3%82%A4%E3%83%9E%E3%82%B9%E3%82%AF" target="_blank" rel="noopener noreferrer">GenRank ↗</a> <a href="c/products-beauty-masks.html">시트 →</a></li></ul></article>
+      <article class="wow-card"><span class="wow-k">② 한국 주간 급상승 1위</span><h3>아디다스 아디제로 드롭셋 프로 132위 → 9위 <span class="gain-num">▲123</span></h3><p class="wow-sub">러닝화 및 러닝 장비 · 점수 61.9 · ko 주간 v7.2 <a class="src-chip" href="https://www.genrank.com/ko-kr/e/%EC%95%84%EB%94%94%EB%8B%A4%EC%8A%A4-%EC%95%84%EB%94%94%EC%A0%9C%EB%A1%9C-%EB%93%9C%EB%A1%AD%EC%85%8B-%ED%94%84%EB%A1%9C" target="_blank" rel="noopener noreferrer">GenRank 브랜드 ↗</a> <a class="src-chip" href="https://www.genrank.com/ko-kr/c/products-sports-running" target="_blank" rel="noopener noreferrer">GenRank 카테고리 ↗</a> <a href="https://berserksts787-pixel.github.io/yeokjeon-receipt/c/products-sports-running.html">카테고리 시트 →</a></p></article>
+      <article class="wow-card"><span class="wow-k">③ 한쪽 AI만 미는 브랜드</span><h3>일본 AI: Panasonic <strong>16개</strong> · MUJI (無印良品) <strong>11개</strong> <span class="wow-vs">vs</span> 한국 AI: 다이소 <strong>9개</strong> · Round Lab <strong>8개</strong></h3><p class="wow-sub">카테고리 관측 수 기준 · GenRank.com API v2 스냅샷 · <a href="#dirTitle">157개 카테고리 색인 ↓</a></p></article>
+    </div>
     <div class="insight-block">
       <h3>① TOP10 겹침 0/10 ‘별개 시장’ 후보 TOP 5 <small>별칭 사전 기준 일치 0/10 · 브랜드 풀 합계 큰 순</small></h3>
       <div class="insight-cards">
-        <article class="ins-card"><div class="ins-badge">일치 0/10 · 1위 불일치</div><h4>뷰티 및 퍼스널케어</h4><div class="ins-vs"><span class="ins-side">KO 1위 <strong>Aestura</strong> (315.8)</span><span class="ins-side">JA 1위 <strong>キャンメイク</strong> (334.4)</span></div><div class="ins-meta">브랜드 수 KO 7,425 · JA 1,688 · <a href="c/products-beauty.html">카테고리 시트 →</a> · <a href="https://www.genrank.com/ko-kr/c/products-beauty" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a> · <a href="https://www.genrank.com/ja-jp/c/products-beauty" target="_blank" rel="noopener noreferrer">GenRank JA ↗</a></div></article>
-        <article class="ins-card"><div class="ins-badge">일치 0/10 · 1위 불일치</div><h4>베이비 및 키즈</h4><div class="ins-vs"><span class="ins-side">KO 1위 <strong>탑텐키즈</strong> (283.1)</span><span class="ins-side">JA 1위 <strong>UNIQLO</strong> (248.3)</span></div><div class="ins-meta">브랜드 수 KO 5,491 · JA 1,063 · <a href="c/products-baby.html">카테고리 시트 →</a> · <a href="https://www.genrank.com/ko-kr/c/products-baby" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a> · <a href="https://www.genrank.com/ja-jp/c/products-baby" target="_blank" rel="noopener noreferrer">GenRank JA ↗</a></div></article>
-        <article class="ins-card"><div class="ins-badge">일치 0/10 · 1위 불일치</div><h4>건강 및 웰빙 제품</h4><div class="ins-vs"><span class="ins-side">KO 1위 <strong>상쾌환</strong> (156.9)</span><span class="ins-side">JA 1위 <strong>DHC</strong> (136.4)</span></div><div class="ins-meta">브랜드 수 KO 2,614 · JA 694 · <a href="c/products-health.html">카테고리 시트 →</a> · <a href="https://www.genrank.com/ko-kr/c/products-health" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a> · <a href="https://www.genrank.com/ja-jp/c/products-health" target="_blank" rel="noopener noreferrer">GenRank JA ↗</a></div></article>
-        <article class="ins-card"><div class="ins-badge">일치 0/10 · 1위 불일치</div><h4>스낵 및 과자</h4><div class="ins-vs"><span class="ins-side">KO 1위 <strong>빈츠</strong> (73.9)</span><span class="ins-side">JA 1위 <strong>亀田製菓 ハッピーターン</strong> (67.1)</span></div><div class="ins-meta">브랜드 수 KO 721 · JA 118 · <a href="c/products-food-snacks.html">카테고리 시트 →</a> · <a href="https://www.genrank.com/ko-kr/c/products-food-snacks" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a> · <a href="https://www.genrank.com/ja-jp/c/products-food-snacks" target="_blank" rel="noopener noreferrer">GenRank JA ↗</a></div></article>
-        <article class="ins-card"><div class="ins-badge">일치 0/10 · 1위 불일치</div><h4>배스 및 바디케어</h4><div class="ins-vs"><span class="ins-side">KO 1위 <strong>일리윤 세라마이드 아토 로션</strong> (124.9)</span><span class="ins-side">JA 1위 <strong>ロクシタン</strong> (73.1)</span></div><div class="ins-meta">브랜드 수 KO 562 · JA 136 · <a href="c/products-beauty-bath.html">카테고리 시트 →</a> · <a href="https://www.genrank.com/ko-kr/c/products-beauty-bath" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a> · <a href="https://www.genrank.com/ja-jp/c/products-beauty-bath" target="_blank" rel="noopener noreferrer">GenRank JA ↗</a></div></article>
+        <article class="ins-card"><div class="ins-badge">일치 0/10 · 1위 불일치</div><h4>뷰티 및 퍼스널케어</h4><div class="ins-vs"><span class="ins-side">KO 1위 <strong>Aestura</strong> (315.8) <a class="src-chip" href="https://www.genrank.com/ko-kr/e/aestura-2" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a></span><span class="ins-side">JA 1위 <strong>キャンメイク</strong> (334.4) <a class="src-chip" href="https://www.genrank.com/ja-jp/e/%E3%82%AD%E3%83%A3%E3%83%B3%E3%83%A1%E3%82%A4%E3%82%AF" target="_blank" rel="noopener noreferrer">GenRank JA ↗</a></span></div><div class="ins-meta">브랜드 수 KO 7,425 · JA 1,688 · <a href="c/products-beauty.html">카테고리 시트 →</a> · <a href="https://www.genrank.com/ko-kr/c/products-beauty" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a> · <a href="https://www.genrank.com/ja-jp/c/products-beauty" target="_blank" rel="noopener noreferrer">GenRank JA ↗</a></div></article>
+        <article class="ins-card"><div class="ins-badge">일치 0/10 · 1위 불일치</div><h4>베이비 및 키즈</h4><div class="ins-vs"><span class="ins-side">KO 1위 <strong>탑텐키즈</strong> (283.1) <a class="src-chip" href="https://www.genrank.com/ko-kr/e/%ED%83%91%ED%85%90%ED%82%A4%EC%A6%88" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a></span><span class="ins-side">JA 1위 <strong>UNIQLO</strong> (248.3) <a class="src-chip" href="https://www.genrank.com/ja-jp/e/uniqlo-2" target="_blank" rel="noopener noreferrer">GenRank JA ↗</a></span></div><div class="ins-meta">브랜드 수 KO 5,491 · JA 1,063 · <a href="c/products-baby.html">카테고리 시트 →</a> · <a href="https://www.genrank.com/ko-kr/c/products-baby" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a> · <a href="https://www.genrank.com/ja-jp/c/products-baby" target="_blank" rel="noopener noreferrer">GenRank JA ↗</a></div></article>
+        <article class="ins-card"><div class="ins-badge">일치 0/10 · 1위 불일치</div><h4>건강 및 웰빙 제품</h4><div class="ins-vs"><span class="ins-side">KO 1위 <strong>상쾌환</strong> (156.9) <a class="src-chip" href="https://www.genrank.com/ko-kr/e/%EC%83%81%EC%BE%8C%ED%99%98" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a></span><span class="ins-side">JA 1위 <strong>DHC</strong> (136.4) <a class="src-chip" href="https://www.genrank.com/ja-jp/e/dhc-2" target="_blank" rel="noopener noreferrer">GenRank JA ↗</a></span></div><div class="ins-meta">브랜드 수 KO 2,614 · JA 694 · <a href="c/products-health.html">카테고리 시트 →</a> · <a href="https://www.genrank.com/ko-kr/c/products-health" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a> · <a href="https://www.genrank.com/ja-jp/c/products-health" target="_blank" rel="noopener noreferrer">GenRank JA ↗</a></div></article>
+        <article class="ins-card"><div class="ins-badge">일치 0/10 · 1위 불일치</div><h4>스낵 및 과자</h4><div class="ins-vs"><span class="ins-side">KO 1위 <strong>빈츠</strong> (73.9) <a class="src-chip" href="https://www.genrank.com/ko-kr/e/%EB%B9%88%EC%B8%A0" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a></span><span class="ins-side">JA 1위 <strong>亀田製菓 ハッピーターン</strong> (67.1) <a class="src-chip" href="https://www.genrank.com/ja-jp/e/%E4%BA%80%E7%94%B0%E8%A3%BD%E8%8F%93-%E3%83%8F%E3%83%83%E3%83%94%E3%83%BC%E3%82%BF%E3%83%BC%E3%83%B3" target="_blank" rel="noopener noreferrer">GenRank JA ↗</a></span></div><div class="ins-meta">브랜드 수 KO 721 · JA 118 · <a href="c/products-food-snacks.html">카테고리 시트 →</a> · <a href="https://www.genrank.com/ko-kr/c/products-food-snacks" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a> · <a href="https://www.genrank.com/ja-jp/c/products-food-snacks" target="_blank" rel="noopener noreferrer">GenRank JA ↗</a></div></article>
+        <article class="ins-card"><div class="ins-badge">일치 0/10 · 1위 불일치</div><h4>배스 및 바디케어</h4><div class="ins-vs"><span class="ins-side">KO 1위 <strong>일리윤 세라마이드 아토 로션</strong> (124.9) <a class="src-chip" href="https://www.genrank.com/ko-kr/e/%EC%9D%BC%EB%A6%AC%EC%9C%A4-%EC%84%B8%EB%9D%BC%EB%A7%88%EC%9D%B4%EB%93%9C-%EC%95%84%ED%86%A0-%EB%A1%9C%EC%85%98" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a></span><span class="ins-side">JA 1위 <strong>ロクシタン</strong> (73.1) <a class="src-chip" href="https://www.genrank.com/ja-jp/e/%E3%83%AD%E3%82%AF%E3%82%B7%E3%82%BF%E3%83%B3" target="_blank" rel="noopener noreferrer">GenRank JA ↗</a></span></div><div class="ins-meta">브랜드 수 KO 562 · JA 136 · <a href="c/products-beauty-bath.html">카테고리 시트 →</a> · <a href="https://www.genrank.com/ko-kr/c/products-beauty-bath" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a> · <a href="https://www.genrank.com/ja-jp/c/products-beauty-bath" target="_blank" rel="noopener noreferrer">GenRank JA ↗</a></div></article>
       </div>
     </div>
     <div class="insight-block">
@@ -682,16 +910,18 @@
     <div class="insight-block">
       <h3>③ 한국 주간 순위 급상승 TOP 5 <small>previous_rank → rank · ko 주간 v7.2</small></h3>
       <ol class="gain-list">
-<li><div class="gain-top"><strong>아디다스 아디제로 드롭셋 프로</strong> — 러닝화 및 러닝 장비 <span class="gain-num">▲123</span> (132위 → 9위 · 점수 61.9)</div><div class="ins-meta"><a href="https://www.genrank.com/ko-kr/e/%EC%95%84%EB%94%94%EB%8B%A4%EC%8A%A4-%EC%95%84%EB%94%94%EC%A0%9C%EB%A1%9C-%EB%93%9C%EB%A1%AD%EC%85%8B-%ED%94%84%EB%A1%9C" target="_blank" rel="noopener noreferrer">GenRank 브랜드 페이지 ↗</a> · <a href="https://www.genrank.com/ko-kr/c/products-sports-running" target="_blank" rel="noopener noreferrer">GenRank 카테고리 ↗</a> · <a href="https://berserksts787-pixel.github.io/yeokjeon-receipt/c/products-sports-running.html">카테고리 시트 →</a></div></li>
-<li><div class="gain-top"><strong>메디힐 마데카소사이드 에센셜 마스크</strong> — 마스크팩 <span class="gain-num">▲31</span> (41위 → 10위 · 점수 24.1)</div><div class="ins-meta"><a href="https://www.genrank.com/ko-kr/e/%EB%A9%94%EB%94%94%ED%9E%90-%EB%A7%88%EB%8D%B0%EC%B9%B4%EC%86%8C%EC%82%AC%EC%9D%B4%EB%93%9C-%EC%97%90%EC%84%BC%EC%85%9C-%EB%A7%88%EC%8A%A4%ED%81%AC" target="_blank" rel="noopener noreferrer">GenRank 브랜드 페이지 ↗</a> · <a href="https://www.genrank.com/ko-kr/c/products-beauty-masks" target="_blank" rel="noopener noreferrer">GenRank 카테고리 ↗</a> · <a href="https://berserksts787-pixel.github.io/yeokjeon-receipt/c/products-beauty-masks.html">카테고리 시트 →</a></div></li>
-<li><div class="gain-top"><strong>QQ 아쿠아 BC-800</strong> — 조류, 어류 및 소동물 용품 <span class="gain-num">▲30</span> (39위 → 9위 · 점수 26.7)</div><div class="ins-meta"><a href="https://www.genrank.com/ko-kr/e/qq-%EC%95%84%EC%BF%A0%EC%95%84-bc-800" target="_blank" rel="noopener noreferrer">GenRank 브랜드 페이지 ↗</a> · <a href="https://www.genrank.com/ko-kr/c/products-pets-small-pets" target="_blank" rel="noopener noreferrer">GenRank 카테고리 ↗</a> · <a href="https://berserksts787-pixel.github.io/yeokjeon-receipt/c/products-pets-small-pets.html">카테고리 시트 →</a></div></li>
-<li><div class="gain-top"><strong>리스테린</strong> — 구강 케어 <span class="gain-num">▲25</span> (35위 → 10위 · 점수 27.3)</div><div class="ins-meta"><a href="https://www.genrank.com/ko-kr/e/%EB%A6%AC%EC%8A%A4%ED%85%8C%EB%A6%B0" target="_blank" rel="noopener noreferrer">GenRank 브랜드 페이지 ↗</a> · <a href="https://www.genrank.com/ko-kr/c/products-beauty-oral" target="_blank" rel="noopener noreferrer">GenRank 카테고리 ↗</a> · <a href="https://berserksts787-pixel.github.io/yeokjeon-receipt/c/products-beauty-oral.html">카테고리 시트 →</a></div></li>
-<li><div class="gain-top"><strong>Dell UltraSharp U2725QE</strong> — TV 및 디스플레이 <span class="gain-num">▲25</span> (32위 → 7위 · 점수 19.7)</div><div class="ins-meta"><a href="https://www.genrank.com/ko-kr/e/dell-ultrasharp-u2725qe" target="_blank" rel="noopener noreferrer">GenRank 브랜드 페이지 ↗</a> · <a href="https://www.genrank.com/ko-kr/c/products-electronics-tvs" target="_blank" rel="noopener noreferrer">GenRank 카테고리 ↗</a> · <a href="https://berserksts787-pixel.github.io/yeokjeon-receipt/c/products-electronics-tvs.html">카테고리 시트 →</a></div></li>
+<li><div class="gain-top"><strong>아디다스 아디제로 드롭셋 프로</strong> — 러닝화 및 러닝 장비 <span class="gain-num">▲123</span> (132위 → 9위 · 점수 61.9) <a class="src-chip" href="https://www.genrank.com/ko-kr/e/%EC%95%84%EB%94%94%EB%8B%A4%EC%8A%A4-%EC%95%84%EB%94%94%EC%A0%9C%EB%A1%9C-%EB%93%9C%EB%A1%AD%EC%85%8B-%ED%94%84%EB%A1%9C" target="_blank" rel="noopener noreferrer">GenRank ↗</a></div><div class="ins-meta"><a href="https://www.genrank.com/ko-kr/e/%EC%95%84%EB%94%94%EB%8B%A4%EC%8A%A4-%EC%95%84%EB%94%94%EC%A0%9C%EB%A1%9C-%EB%93%9C%EB%A1%AD%EC%85%8B-%ED%94%84%EB%A1%9C" target="_blank" rel="noopener noreferrer">GenRank 브랜드 페이지 ↗</a> · <a href="https://www.genrank.com/ko-kr/c/products-sports-running" target="_blank" rel="noopener noreferrer">GenRank 카테고리 ↗</a> · <a href="https://berserksts787-pixel.github.io/yeokjeon-receipt/c/products-sports-running.html">카테고리 시트 →</a></div></li>
+<li><div class="gain-top"><strong>메디힐 마데카소사이드 에센셜 마스크</strong> — 마스크팩 <span class="gain-num">▲31</span> (41위 → 10위 · 점수 24.1) <a class="src-chip" href="https://www.genrank.com/ko-kr/e/%EB%A9%94%EB%94%94%ED%9E%90-%EB%A7%88%EB%8D%B0%EC%B9%B4%EC%86%8C%EC%82%AC%EC%9D%B4%EB%93%9C-%EC%97%90%EC%84%BC%EC%85%9C-%EB%A7%88%EC%8A%A4%ED%81%AC" target="_blank" rel="noopener noreferrer">GenRank ↗</a></div><div class="ins-meta"><a href="https://www.genrank.com/ko-kr/e/%EB%A9%94%EB%94%94%ED%9E%90-%EB%A7%88%EB%8D%B0%EC%B9%B4%EC%86%8C%EC%82%AC%EC%9D%B4%EB%93%9C-%EC%97%90%EC%84%BC%EC%85%9C-%EB%A7%88%EC%8A%A4%ED%81%AC" target="_blank" rel="noopener noreferrer">GenRank 브랜드 페이지 ↗</a> · <a href="https://www.genrank.com/ko-kr/c/products-beauty-masks" target="_blank" rel="noopener noreferrer">GenRank 카테고리 ↗</a> · <a href="https://berserksts787-pixel.github.io/yeokjeon-receipt/c/products-beauty-masks.html">카테고리 시트 →</a></div></li>
+<li><div class="gain-top"><strong>QQ 아쿠아 BC-800</strong> — 조류, 어류 및 소동물 용품 <span class="gain-num">▲30</span> (39위 → 9위 · 점수 26.7) <a class="src-chip" href="https://www.genrank.com/ko-kr/e/qq-%EC%95%84%EC%BF%A0%EC%95%84-bc-800" target="_blank" rel="noopener noreferrer">GenRank ↗</a></div><div class="ins-meta"><a href="https://www.genrank.com/ko-kr/e/qq-%EC%95%84%EC%BF%A0%EC%95%84-bc-800" target="_blank" rel="noopener noreferrer">GenRank 브랜드 페이지 ↗</a> · <a href="https://www.genrank.com/ko-kr/c/products-pets-small-pets" target="_blank" rel="noopener noreferrer">GenRank 카테고리 ↗</a> · <a href="https://berserksts787-pixel.github.io/yeokjeon-receipt/c/products-pets-small-pets.html">카테고리 시트 →</a></div></li>
+<li><div class="gain-top"><strong>리스테린</strong> — 구강 케어 <span class="gain-num">▲25</span> (35위 → 10위 · 점수 27.3) <a class="src-chip" href="https://www.genrank.com/ko-kr/e/%EB%A6%AC%EC%8A%A4%ED%85%8C%EB%A6%B0" target="_blank" rel="noopener noreferrer">GenRank ↗</a></div><div class="ins-meta"><a href="https://www.genrank.com/ko-kr/e/%EB%A6%AC%EC%8A%A4%ED%85%8C%EB%A6%B0" target="_blank" rel="noopener noreferrer">GenRank 브랜드 페이지 ↗</a> · <a href="https://www.genrank.com/ko-kr/c/products-beauty-oral" target="_blank" rel="noopener noreferrer">GenRank 카테고리 ↗</a> · <a href="https://berserksts787-pixel.github.io/yeokjeon-receipt/c/products-beauty-oral.html">카테고리 시트 →</a></div></li>
+<li><div class="gain-top"><strong>Dell UltraSharp U2725QE</strong> — TV 및 디스플레이 <span class="gain-num">▲25</span> (32위 → 7위 · 점수 19.7) <a class="src-chip" href="https://www.genrank.com/ko-kr/e/dell-ultrasharp-u2725qe" target="_blank" rel="noopener noreferrer">GenRank ↗</a></div><div class="ins-meta"><a href="https://www.genrank.com/ko-kr/e/dell-ultrasharp-u2725qe" target="_blank" rel="noopener noreferrer">GenRank 브랜드 페이지 ↗</a> · <a href="https://www.genrank.com/ko-kr/c/products-electronics-tvs" target="_blank" rel="noopener noreferrer">GenRank 카테고리 ↗</a> · <a href="https://berserksts787-pixel.github.io/yeokjeon-receipt/c/products-electronics-tvs.html">카테고리 시트 →</a></div></li>
       </ol>
     </div>
     <p class="fine">집계 정의: ① “일치”는 KO TOP10 항목 이름과 JA TOP10 항목 이름 사이에 같은 영문·숫자 토큰(3자 이상) 또는 별칭(한글·가나·한자)이 있을 때만 셉니다. 두 언어 표기 특성상 실제 같은 브랜드라도 표기가 다르면 일치로 잡히지 않을 수 있어 <strong>보수적</strong>이며, ‘0/10’은 “별칭 사전 기준으로 겹침이 확인된 브랜드가 없다”는 뜻으로 완전한 시장 분리를 증명하지 않습니다. ② “한쪽 TOP10에만 관측”은 그 카테고리 TOP10 안에서만의 관측이며 다른 카테고리나 TOP10 밖에서 그 브랜드를 추천하지 않는다는 뜻이 아닙니다. ③ 급상승은 한국 주간 인덱스가 제공하는 previous_rank 값 그대로이며 일본 월간 인덱스는 전월 순위를 제공하지 않아 비교하지 않습니다. 데이터 출처: <a href="https://www.genrank.com" target="_blank" rel="noopener noreferrer">GenRank.com</a> · AI 모델 추천 순위이며 판매량·품질 순위가 아닙니다. · 데이터 출처: GenRank.com</p>
   </section>
   <!-- STATIC_INSIGHTS:END -->
+    </div>
+  </details>
 
   <section class="sheet cart-sheet" id="cartSection" aria-labelledby="cartTitle">
     <div class="cart-inner">
@@ -706,10 +936,10 @@
         <button type="button" class="mini-btn" id="cartClearBtn">전체 비우기</button>
       </div>
       <div class="cart-list" id="cartList">
-        <div class="cart-empty" id="cartEmpty">아직 담긴 품목이 없습니다 — 위 계산기에서 <strong>내 장바구니에 담기 ($800 누적)</strong>를 누르면 이곳에 저장됩니다. 품목마다 개봉/미개봉 체크, 개별 삭제, 새 주 데이터 갱신 시 순위 변동 배지가 표시됩니다.</div>
+        <div class="cart-empty" id="cartEmpty">아직 담긴 품목이 없습니다 — 위 영수증에서 <strong>캐리어에 담기</strong>를 누르면 이곳에 저장됩니다. 품목마다 개봉/미개봉 체크, 개별 삭제, 새 주 데이터 갱신 시 순위 변동 배지가 표시됩니다.</div>
       </div>
       <div class="ics-box" id="icsBox">
-        <h3>출국·환급 체크 알림(.ics) 저장</h3>
+        <h3>출국·환급 체크 알림(.ics) 저장 · 공항 세관 리펀드 1장 체크리스트</h3>
         <div class="ics-row">
           <label for="icsDate">출국일</label>
           <input type="date" id="icsDate" value="2027-01-03">
@@ -727,38 +957,41 @@
     </div>
   </section>
 
-  <section class="catalog" aria-labelledby="catTitle">
-    <div class="list-head">
-      <h2 id="catTitle">04 · 한·일 AI 추천 교차 도감</h2>
-      <span id="catalogMeta">GenRank.com API v2 · 157개 카테고리</span>
-    </div>
-    <div id="errorRetryState" class="state-panel error" role="alert" hidden>
-      <strong>카탈로그 데이터를 불러오지 못했습니다</strong>
-      <p>data/catalog.json 요청이 실패했거나 15초 안에 응답이 없었습니다. 위 정적 판정·실측 발견·아래 정적 색인은 계속 사용할 수 있습니다.</p>
-      <button type="button" class="cta solid" id="retryLoad">다시 불러오기</button>
-      <span class="state-detail" id="errorDetail"></span>
-    </div>
-    <div id="emptySearchState" class="state-panel" role="status" hidden>
-      <strong>검색 결과가 없습니다</strong>
-      <p>검색어나 필터를 바꾸거나 초기화해 보세요. (<span id="emptyDetail">조건에 맞는 카테고리 0개</span>)</p>
-      <button type="button" class="mini-btn" id="emptyReset">필터 초기화</button>
-    </div>
-    <div class="search-wrap">
-      <label class="sr-only" for="searchInput">카테고리·브랜드 검색</label>
-      <input id="searchInput" type="search" placeholder="카테고리·브랜드 검색 (한국어 / 日本語 / English)" autocomplete="off">
-      <button type="button" class="mini-btn" id="resetFilters">초기화</button>
-    </div>
-    <div class="chips" id="chips" role="tablist" aria-label="대분류 필터"></div>
-    <div class="toggles">
-      <button type="button" class="toggle" id="tgSignal" aria-pressed="false">공통·역전 신호 있는 것만</button>
-      <button type="button" class="toggle" id="tgTax8" aria-pressed="false">소비세 8%만</button>
-      <button type="button" class="toggle" id="tgTop10" aria-pressed="false">TOP 10 상세 있는 것만</button>
-      <span class="toggle-note" id="top10Note" aria-live="polite"></span>
-    </div>
-    <div class="legend">순위·브랜드 수는 GenRank.com 실측값(API v2 응답 스냅샷). 역전·공통 배지는 <strong>보조 참고 표시</strong>(양쪽 TOP 3 이름 토큰 겹침 · 키워드 사전 기반 이름 표기)이며 브랜드 국적 전수 판정이나 품질·판매 순위가 아닙니다. 주 분석은 위 02 섹션의 실측 교차 통계(표기 매칭 기준)를 봅니다.</div>
-    <div id="catList"></div>
-    <div id="listFoot"></div>
-  </section>
+  <details class="fold" id="detailsCatalog">
+    <summary><span>04 · 한·일 AI 추천 교차 도감 (157개 · 검색·필터)</span><span class="mark"></span></summary>
+    <section class="catalog" aria-labelledby="catTitle">
+      <div class="list-head">
+        <h2 id="catTitle">한·일 AI 추천 교차 도감</h2>
+        <span id="catalogMeta">GenRank.com API v2 · 157개 카테고리</span>
+      </div>
+      <div id="errorRetryState" class="state-panel error" role="alert" hidden>
+        <strong>카탈로그 데이터를 불러오지 못했습니다</strong>
+        <p>data/catalog.json 요청이 실패했거나 15초 안에 응답이 없었습니다. 위 정적 판정·실측 발견·아래 정적 색인은 계속 사용할 수 있습니다.</p>
+        <button type="button" class="cta solid" id="retryLoad">다시 불러오기</button>
+        <span class="state-detail" id="errorDetail"></span>
+      </div>
+      <div id="emptySearchState" class="state-panel" role="status" hidden>
+        <strong>검색 결과가 없습니다</strong>
+        <p>검색어나 필터를 바꾸거나 초기화해 보세요. (<span id="emptyDetail">조건에 맞는 카테고리 0개</span>)</p>
+        <button type="button" class="mini-btn" id="emptyReset">필터 초기화</button>
+      </div>
+      <div class="search-wrap">
+        <label class="sr-only" for="searchInput">카테고리·브랜드 검색</label>
+        <input id="searchInput" type="search" placeholder="카테고리·브랜드 검색 (한국어 / 日本語 / English)" autocomplete="off">
+        <button type="button" class="mini-btn" id="resetFilters">초기화</button>
+      </div>
+      <div class="chips" id="chips" role="tablist" aria-label="대분류 필터"></div>
+      <div class="toggles">
+        <button type="button" class="toggle" id="tgSignal" aria-pressed="false">공통·역전 신호 있는 것만</button>
+        <button type="button" class="toggle" id="tgTax8" aria-pressed="false">소비세 8%만</button>
+        <button type="button" class="toggle" id="tgTop10" aria-pressed="false">TOP 10 상세 있는 것만</button>
+        <span class="toggle-note" id="top10Note" aria-live="polite"></span>
+      </div>
+      <div class="legend">순위·브랜드 수는 GenRank.com 실측값(API v2 응답 스냅샷). 역전·공통 배지는 <strong>보조 참고 표시</strong>(양쪽 TOP 3 이름 토큰 겹침 · 키워드 사전 기반 이름 표기)이며 브랜드 국적 전수 판정이나 품질·판매 순위가 아닙니다. 주 분석은 실측 교차 통계(표기 매칭 기준)를 봅니다.</div>
+      <div id="catList"></div>
+      <div id="listFoot"></div>
+    </section>
+  </details>
 
   <details class="fold">
     <summary><span>05 · 공항 리펀드·한국 세관 체크리스트</span><span class="mark"></span></summary>
@@ -798,7 +1031,10 @@
     </div>
   </details>
 
-  <!-- STATIC_DIRECTORY:START -->
+  <details class="fold" id="detailsDirectory">
+    <summary><span>06 · 전체 카테고리 정적 색인 (157개 · JS 없이 열리는 카테고리 시트)</span><span class="mark"></span></summary>
+    <div class="fold-body" style="padding:0">
+      <!-- STATIC_DIRECTORY:START -->
   <section id="staticDirectory" class="directory" aria-labelledby="dirTitle">
     <div class="list-head">
       <h2 id="dirTitle">06 · 전체 카테고리 정적 색인</h2>
@@ -839,966 +1075,18 @@
     </div>
   </section>
   <!-- STATIC_DIRECTORY:END -->
+    </div>
+  </details>
 
   <footer>
     데이터 출처: <a href="https://www.genrank.com" target="_blank" rel="noopener noreferrer">GenRank.com</a> API v2 (ko 2026-12-20 주간 v7.2 / ja 2026-11-29 월간 v6.1 · 주기·버전 차이로 각 인덱스 순위 병기 · 실시간 API 호출이 아닌 API v2 응답 스냅샷)<br>
     AI 모델 추천 순위이며 판매량·품질 순위가 아닙니다. 역전·공통 교차 신호는 토큰·키워드 사전 기반 참고 표시이며 브랜드 국적 전수 판정이 아닙니다.<br>
     규정: Japan Customs (2026-11-01 리펀드제) · 관세청고시 제2026-16호 (2026-04-01) · 환율: ECB via frankfurter.dev (2026-12-24)<br>
     * 예시 품목가는 시뮬레이션용이며 실제 매장가·환율·환급 대행 수수료·세관 판정에 따라 달라집니다. 본 페이지는 정보 제공용이며 법률·세무 조언이 아닙니다.<br>
-    <span class="byline">Built by 영수증의뒷면 (BackOfReceipt)</span> · <a href="https://github.com/berserksts787-pixel/yeokjeon-receipt" target="_blank" rel="noopener noreferrer">GitHub 저장소 ↗</a>
+    <span class="byline">Built by 영수증의뒷면 (BackOfReceipt)</span> · <a href="https://github.com/berserksts787-pixel/yeokjeon-receipt" target="_blank" rel="noopener noreferrer">GitHub 저장소 ↗</a><br>
+    상태 확인: <a href="?debug_state=error">오류</a> · <a href="?debug_state=empty">빈 결과</a> · <a href="?debug_state=fx_error">환율 폴백</a>
   </footer>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-<script>
-(function () {
-  'use strict';
-
-  var CATALOG = null;
-  var PRESETS = [
-    { name: 'TIRTIR 쿠션 (역수입 예시)', jp: 2700, kr: 21900, bag: 5400, usd: 120, tax: 0.10 },
-    { name: '피노 헤어오일 (현지 예시)', jp: 980, kr: 14900, bag: 6200, usd: 150, tax: 0.10 },
-    { name: 'Canon EOS R50 ($800 초과 예시)', jp: 105000, kr: 990000, bag: 105000, usd: 920, tax: 0.10 },
-    { name: '스낵 (소비세 8% 예시)', jp: 220, kr: 4500, bag: 3200, usd: 80, tax: 0.08 }
-  ];
-
-  var taxRate = 0.10;
-  var willOpen = false;
-  var presetLabel = '직접 입력 · 예시 프리셋';
-  var fxBase100 = 824.16;
-  var fxDate = '2026-12-24';
-
-  var state = { q: '', group: '전체', onlySignal: false, onlyTax8: false, onlyTop10: false, shown: 24, expanded: {} };
-  var langChangeCache = {};
-
-  /* ---------- v2: state / insights / cart ---------- */
-  var DEFAULT_CAT_KEY = 'products-beauty-base-makeup';
-  var selectedCatKey = DEFAULT_CAT_KEY;
-  var INSIGHTS = null;
-  var USD_KRW = 1334.75;
-  var DEBUG_EMPTY = false;
-  var dataState = 'loading';
-  var lastCalc = null;
-  var calcInited = false;
-  var CART_KEY = 'yeokjeon_cart_v2';
-  var CHK_KEY = 'yeokjeon_checklist_v2';
-  var cart = [];
-  var SLOW_MS = 5000;
-  var TIMEOUT_MS = 15000;
-
-  function $(id) { return document.getElementById(id); }
-  function esc(s) {
-    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
-      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
-    });
-  }
-  function fmt(n) {
-    if (!isFinite(n)) return '0';
-    return Math.round(n).toLocaleString('ko-KR');
-  }
-  function fmtDec(n, d) {
-    if (!isFinite(n)) return '0';
-    return Number(n).toLocaleString('ko-KR', { minimumFractionDigits: d, maximumFractionDigits: d });
-  }
-
-  var toastTimer = null;
-  function toast(msg) {
-    var t = $('toast');
-    t.textContent = msg;
-    t.classList.add('show');
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () { t.classList.remove('show'); }, 2200);
-  }
-
-  function copyText(text, okMsg) {
-    function fallback() {
-      try {
-        var ta = document.createElement('textarea');
-        ta.value = text;
-        ta.setAttribute('readonly', '');
-        ta.style.position = 'fixed';
-        ta.style.top = '-1000px';
-        document.body.appendChild(ta);
-        ta.select();
-        var ok = document.execCommand('copy');
-        document.body.removeChild(ta);
-        toast(ok ? okMsg : '복사에 실패했습니다 — 길게 눌러 직접 복사해 주세요');
-      } catch (e) {
-        toast('복사에 실패했습니다 — 길게 눌러 직접 복사해 주세요');
-      }
-    }
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(function () { toast(okMsg); }, fallback);
-    } else {
-      fallback();
-    }
-  }
-
-  function num(id) {
-    var v = Number($(id).value);
-    return isFinite(v) && v > 0 ? v : 0;
-  }
-  function fxPerYen() { return Math.max(0, Number($('fxRate').value) || 0) / 100; }
-
-  function currentState() {
-    return {
-      jp: num('jpPrice'), kr: num('krPrice'), bag: num('bagTotal'), usd: num('tripUsd'),
-      tax: taxRate, open: willOpen ? 1 : 0, fx: Number($('fxRate').value) || 0
-    };
-  }
-
-  function buildShareUrl() {
-    var s = currentState();
-    var p = new URLSearchParams();
-    p.set('jp', String(s.jp));
-    p.set('kr', String(s.kr));
-    p.set('bag', String(s.bag));
-    p.set('usd', String(s.usd));
-    p.set('tax', Math.abs(s.tax - 0.08) < 0.001 ? '8' : '10');
-    p.set('open', String(s.open));
-    p.set('fx', String(Math.round(s.fx * 100) / 100));
-    p.set('cat', selectedCatKey);
-    return location.origin + location.pathname + '?' + p.toString();
-  }
-
-  function setTax(v) {
-    taxRate = v;
-    var is10 = Math.abs(v - 0.10) < 0.001;
-    $('tax10').classList.toggle('active', is10);
-    $('tax8').classList.toggle('active', !is10);
-    $('tax10').setAttribute('aria-pressed', is10 ? 'true' : 'false');
-    $('tax8').setAttribute('aria-pressed', is10 ? 'false' : 'true');
-  }
-  function setOpen(v) {
-    willOpen = !!v;
-    $('open0').classList.toggle('active', !willOpen);
-    $('open1').classList.toggle('active', willOpen);
-    $('open0').setAttribute('aria-pressed', !willOpen ? 'true' : 'false');
-    $('open1').setAttribute('aria-pressed', willOpen ? 'true' : 'false');
-  }
-
-  function calc() {
-    var jpPre = num('jpPrice');
-    var kr = num('krPrice');
-    var bag = num('bagTotal');
-    var tripUsd = num('tripUsd');
-    var fx = fxPerYen();
-
-    var jpTaxIn = jpPre * (1 + taxRate);
-    var eligible = bag >= 5000 && !willOpen;
-    var refundYen = eligible ? jpPre * taxRate : 0;
-    var jpEffective = eligible ? jpPre : jpTaxIn;
-    var jpEffKrw = jpEffective * fx;
-    var jpTaxInKrw = jpTaxIn * fx;
-    var diff = kr - jpEffKrw;
-    var breakeven = fx > 0 ? (eligible ? kr / fx : kr / (fx * (1 + taxRate))) : 0;
-
-    var stamp = $('stampBox');
-    var vt = $('verdictTitle');
-    var vd = $('verdictDetail');
-
-    if (Math.abs(diff) < 300) {
-      stamp.className = 'stamp jp';
-      vt.textContent = '가격 거의 동일 (±₩' + fmt(Math.abs(diff)) + ')';
-    } else if (diff > 0) {
-      stamp.className = 'stamp';
-      vt.textContent = '일본 구매 유리 (+₩' + fmt(diff) + ')';
-    } else {
-      stamp.className = 'stamp warn';
-      vt.textContent = '한국 구매 유리 (+₩' + fmt(Math.abs(diff)) + ')';
-    }
-    vd.innerHTML =
-      '일본 실부담 ₩' + fmt(jpEffKrw) + ' (' + (eligible ? '리펀드 후 세전가' : '환급 불가 · 세금 포함가') + ')<br>' +
-      '선결제 ¥' + fmt(jpTaxIn) + ' (₩' + fmt(jpTaxInKrw) + ') · 예상 환급 ¥' + fmt(refundYen) +
-      (refundYen > 0 ? ' (₩' + fmt(refundYen * fx) + ')' : '') +
-      '<br>손익분기 일본 세전가 ¥' + fmt(breakeven) + ' (리펀드 조건 충족 기준)' +
-      '<br><span class="vd-disc">※ 예시 가격은 시뮬레이션 · 기준일: ko 2026-12-20 주간 v7.2 · ja 2026-11-29 월간 v6.1 캐시 · AI 모델 추천 순위이며 판매량·품질 순위가 아님</span>';
-
-    var notes = [];
-    var bad = false;
-    if (willOpen) {
-      bad = true;
-      notes.push('여행 중 개봉·사용 시 소모품은 해당 영수증 전체 환급 취소 — 출국 전까지 미개봉 유지 필요');
-    } else if (bag < 5000) {
-      bad = true;
-      notes.push('동일 매장·같은 날 세전 기준 ¥5,000 미달 — 세전 ¥' + fmt(5000 - bag) + ' 더 담아야 리펀드 대상');
-    } else {
-      notes.push('리펀드 조건 충족: 같은 매장·같은 날 세전 ¥' + fmt(bag) + ' (≥¥5,000) · 수하물 위탁 전 공항 단말기 여권 스캔(90일 내)');
-    }
-    if (tripUsd > 800) {
-      bad = true;
-      notes.push('한국 기본 면세 $800 초과 (+$' + fmt(tripUsd - 800) + ') · 자진신고 시 관세 30% 감면(20만 원 한도) / 미신고 적발 시 가산세 40%(2년 내 2회 이상 60%)');
-      notes.push('별도 면세(1인): 술 2L·$400 / 담배 200개비 / 향수 100ml — 관세·부가세율은 품목별로 달라요');
-    } else {
-      notes.push('한국 기본 면세 여유 $' + fmt(800 - tripUsd) + ' (1인 $800 이내) · 별도 면세: 술 2L·$400 / 담배 200개비 / 향수 100ml');
-    }
-
-    $('ruleBox').className = bad ? 'rule-box' : 'rule-box ok';
-    $('ruleTitle').textContent = bad ? 'RED FLAG · 환급/세관 주의' : 'GREEN · 리펀드·면세 통과';
-    $('ruleDetail').innerHTML = notes.map(function (n) { return '<div class="note">' + esc(n) + '</div>'; }).join('');
-
-    $('fxHero').textContent = Number($('fxRate').value).toLocaleString('ko-KR', { maximumFractionDigits: 2 }) + '원';
-    $('presetName').textContent = presetLabel;
-
-    try {
-      history.replaceState(null, '', buildShareUrl());
-    } catch (e) { /* file:// or sandboxed context */ }
-    var res = { notes: notes, bad: bad, jpPre: jpPre, kr: kr, bag: bag, tripUsd: tripUsd, jpTaxIn: jpTaxIn, refundYen: refundYen, jpEffKrw: jpEffKrw, eligible: eligible, diff: diff, fx: fx, breakeven: breakeven, tax: taxRate, open: willOpen ? 1 : 0, title: vt.textContent };
-    lastCalc = res;
-    try { updateCrossOutputs(res); } catch (e) { /* keep static build output */ }
-    return res;
-  }
-
-  /* ================= v2: cross evidence / frame / alt / actions ================= */
-  function getCat(key) {
-    if (!CATALOG || !CATALOG.categories) return null;
-    for (var i = 0; i < CATALOG.categories.length; i++) {
-      if (CATALOG.categories[i].key === key) return CATALOG.categories[i];
-    }
-    return null;
-  }
-  function getAnalysis(key) {
-    return (INSIGHTS && INSIGHTS.categories) ? (INSIGHTS.categories[key] || null) : null;
-  }
-  function brandLink(lang, slug) {
-    if (!slug) return null;
-    return 'https://www.genrank.com/' + (lang === 'ja' ? 'ja-jp' : 'ko-kr') + '/e/' + encodeURIComponent(slug);
-  }
-  function storeLinks(cat, a) {
-    var jo = a.jaOnly || {};
-    var qJa = jo.name || cat.name_ja || cat.name_ko || '';
-    var qKo = (a.ko1 && a.ko1.name) || cat.name_ko || '';
-    function enc(s) { return encodeURIComponent(s).replace(/%20/g, '+'); }
-    return {
-      qJa: qJa, qKo: qKo,
-      jp: [
-        ['돈키호테', 'https://www.donki.com/search/?q=' + enc(qJa)],
-        ['라쿠텐', 'https://search.rakuten.co.jp/search/mall/' + encodeURIComponent(qJa) + '/'],
-        ['아마존JP', 'https://www.amazon.co.jp/s?k=' + enc(qJa)],
-        ['Google 쇼핑', 'https://www.google.com/search?tbm=shop&q=' + enc(qJa)]
-      ],
-      kr: [
-        ['네이버쇼핑', 'https://search.shopping.naver.com/search/all?query=' + enc(qKo)],
-        ['쿠팡', 'https://www.coupang.com/np/search?q=' + enc(qKo)],
-        ['올리브영', 'https://www.oliveyoung.co.kr/store/search/getSearchMain.do?query=' + enc(qKo)]
-      ]
-    };
-  }
-  function frameLabelFor(a, v) {
-    var jo = a.jaOnly; var jpFav = v.diff > 300;
-    if (jo && jo.verified && jpFav) {
-      return { label: '일본에서 살 후보', reason: '일본 TOP10에만 관측 후보(' + jo.name + ', JA ' + jo.rank + '위) 있음 · 한국 TOP10에 동일 표기 없음(매칭 확인) · 가격 계산 일본 유리 → 일본에서 살 후보' };
-    }
-    if (a.match > 0 && !jpFav) {
-      return { label: '한국에서 구매 권장', reason: '한·일 TOP10에 같은 브랜드 ' + a.match + '/10개 함께 관측 · 가격 계산은 한국 유리 → 한국에서 구매 권장' };
-    }
-    if (jo && jo.verified) {
-      return { label: '순위로는 갈리지 않음 · 표기 매칭 확인 필요', reason: '일본 TOP10에만 관측: ' + jo.name + ' (JA ' + jo.rank + '위) — 한국 TOP10에 동일 표기 없음(매칭 확인) · 현재 가격은 한국 +₩' + fmt(Math.abs(v.diff)) + ' 유리 → 손익분기 ¥' + fmt(v.breakeven) + ' 이하이면 \'일본에서 살 후보\'로 전환' };
-    }
-    if (jo) {
-      return { label: '순위로는 갈리지 않음 · 표기 매칭 확인 필요', reason: '일본 TOP10 1위 ' + jo.name + ' — 한국 TOP10과의 표기 매칭 미확인(단독 추천 단정 안 함) · 손익분기 ¥' + fmt(v.breakeven) + ' 이하이면 일본 구매 유리' };
-    }
-    return { label: '순위로는 갈리지 않음 · 표기 매칭 확인 필요', reason: '한·일 TOP10 브랜드 일치 ' + a.match + '/10 · 손익분기 ¥' + fmt(v.breakeven) };
-  }
-  function renderEvidence(cat, a) {
-    var m = INSIGHTS.meta;
-    $('evidenceLine').innerHTML = '<strong>실측 근거</strong> · 157개 쇼핑 카테고리 중 KO/JA 1위 표기 불일치 <strong>' + INSIGHTS.r1.mismatch + '개(' + INSIGHTS.r1.mismatch_pct + '%)</strong>' +
-      ' · 이 카테고리(' + esc(cat.name_ko) + ') TOP10 브랜드 일치 <strong>' + a.match + '/10</strong>' +
-      ' · ko ' + esc(m.ko.edition) + ' / ja ' + esc(m.ja.edition) +
-      ' · <a href="#staticInsights">157개 교차 분석 보기 ↓</a>';
-  }
-  function renderFrame(a, v) {
-    var f = frameLabelFor(a, v);
-    var el = $('crossFrame');
-    if (!el) return;
-    el.setAttribute('data-label', f.label);
-    el.innerHTML = '<span class="frame-badge">' + esc(f.label) + '</span> ' + esc(f.reason);
-  }
-  function renderCrossEvidence(cat, a) {
-    var m = INSIGHTS.meta;
-    var kl = brandLink('ko', a.ko1.slug), jl = brandLink('ja', a.ja1.slug);
-    var koName = kl ? '<a href="' + esc(kl) + '" target="_blank" rel="noopener noreferrer">' + esc(a.ko1.name) + '</a>' : esc(a.ko1.name);
-    var jaName = jl ? '<a href="' + esc(jl) + '" target="_blank" rel="noopener noreferrer">' + esc(a.ja1.name) + '</a>' : esc(a.ja1.name);
-    var jo = a.jaOnly;
-    var joTxt = jo ? ('일본 TOP10에만 관측 후보: ' + esc(jo.name) + ' (JA ' + jo.rank + '위 · 점수 ' + jo.score + ') — ' + (jo.verified ? '한국 TOP10에 동일 영문 표기·한글 별칭 없음(표기 매칭 확인)' : '표기 매칭 미확인(단독 추천 단정 안 함)')) : '일본 TOP10에만 관측 후보 없음(표기 매칭 기준)';
-    var links = ['<a href="c/' + esc(cat.key) + '.html">카테고리 시트 →</a>'];
-    if (cat.ko && cat.ko.url) links.push('<a href="' + esc(cat.ko.url) + '" target="_blank" rel="noopener noreferrer">GenRank KO 원본 ↗</a>');
-    if (cat.ja && cat.ja.url) links.push('<a href="' + esc(cat.ja.url) + '" target="_blank" rel="noopener noreferrer">GenRank JA 원본 ↗</a>');
-    links.push('<a href="#staticInsights">157개 교차 분석 ↓</a>');
-    $('crossEvidence').innerHTML =
-      '<div class="cross-line"><strong>' + esc(cat.name_ko) + '</strong> · TOP10 브랜드 표기 일치 <strong>' + a.match + '/10</strong> · ' + (a.r1Match ? '1위 일치' : '1위 불일치') +
-      ' · ko ' + esc(m.ko.edition) + ' 주간 v' + esc(m.ko.version) + ' / ja ' + esc(m.ja.edition) + ' 월간 v' + esc(m.ja.version) + '</div>' +
-      '<div>한국 1위 ' + koName + ' (KO 점수 ' + a.ko1.score + ' · 전주 대비 ' + esc(a.ko1.move) + ')</div>' +
-      '<div>일본 1위 ' + jaName + ' (JA 점수 ' + a.ja1.score + ')</div>' +
-      '<div class="cross-note">' + joTxt + '</div>' +
-      '<div class="cross-links">' + links.join(' · ') + '</div>';
-  }
-  function renderAlt(cat, a, v) {
-    var ko1 = a.ko1, ja1 = a.ja1, jo = a.jaOnly || {};
-    var kl = brandLink('ko', ko1.slug), jl = brandLink('ja', ja1.slug);
-    var origHtml = kl ? '<a href="' + esc(kl) + '" target="_blank" rel="noopener noreferrer">' + esc(ko1.name) + '</a>' : esc(ko1.name);
-    var subName = jo.name || ja1.name;
-    var subHtml = jl ? '<a href="' + esc(jl) + '" target="_blank" rel="noopener noreferrer">' + esc(subName) + '</a>' : esc(subName);
-    var joLabel = jo.verified ? '일본 TOP10에만 관측 (한국 TOP10에 동일 표기 없음 · 매칭 확인)' : '표기 매칭 미확인 참고 후보 (단독 추천 단정 안 함)';
-    var beOk = v.breakeven, beBad = v.fx > 0 ? v.kr / (v.fx * (1 + v.tax)) : 0;
-    var cmp = v.diff > 0 ? '일본 +₩' + fmt(v.diff) : (v.diff < 0 ? '한국 +₩' + fmt(Math.abs(v.diff)) : '±₩0');
-    var fx100 = Math.round(v.fx * 100 * 100) / 100;
-    var srcLinks = [];
-    if (cat.ko && cat.ko.url) srcLinks.push('<a href="' + esc(cat.ko.url) + '" target="_blank" rel="noopener noreferrer">GenRank KO 카테고리 ↗</a>');
-    if (cat.ja && cat.ja.url) srcLinks.push('<a href="' + esc(cat.ja.url) + '" target="_blank" rel="noopener noreferrer">GenRank JA 카테고리 ↗</a>');
-    var body =
-      '<div class="alt-grid">' +
-      '<article class="alt-card" id="altOriginal"><div class="alt-tag">원래 후보 · 한국 AI TOP10 | 1위 (KO ' + ko1.score + ')</div>' +
-      '<h3>' + origHtml + '</h3>' +
-      '<p class="alt-sub">KO 전주 대비: ' + esc(ko1.move) + ' · 입력가 ¥' + fmt(v.jpPre) + ' / ₩' + fmt(v.kr) + ' 기준</p>' +
-      '<div class="alt-receipt">일본 실부담 ₩' + fmt(v.jpEffKrw) + ' → <strong>' + esc(v.title) + '</strong></div></article>' +
-      '<article class="alt-card" id="altSubstitute"><div class="alt-tag">대체 후보 · ' + esc(joLabel) + ' | JA ' + (jo.rank || '') + '위 (JA ' + (jo.score != null ? jo.score : ja1.score) + ')</div>' +
-      '<h3>' + subHtml + '</h3>' +
-      '<p class="alt-sub">같은 입력가를 적용한 시뮬레이션 · 손익분기 일본 세전가 ¥' + fmt(beOk) + ' 이하이면 일본 구매 유리</p>' +
-      '<div class="alt-receipt">현재 ¥' + fmt(v.jpPre) + ' → 일본 실부담 ₩' + fmt(v.jpEffKrw) + ' · 한국가 ₩' + fmt(v.kr) + ' 대비 ' + cmp + '</div></article>' +
-      '</div>' +
-      '<p class="alt-breakeven" id="altBreakeven"><strong>손익분기 일본 세전가 ¥' + fmt(beOk) + '</strong> — 리펀드 조건(같은 매장·같은 날 세전 ¥5,000 이상 · 미개봉) 충족 시 이 가격 이하이면 일본 구매 유리. ' +
-      '환급 불가(합계 미달·개봉) 시 손익분기 ¥' + fmt(beBad) + '. 현재 입력 ¥' + fmt(v.jpPre) + '는 ' + esc(v.title) + '.</p>' +
-      '<p class="alt-meta" id="altMeta">가격은 입력값을 두 후보에 똑같이 적용한 시뮬레이션이며 실제 매장가가 아닙니다. 손익분기 = 한국 구매가 ÷ 적용 환율(100 JPY = ₩' + fmtDec(fx100, 2) + '). ' +
-      '측정 주·버전 차이(ko ' + esc(INSIGHTS.meta.ko.edition) + ' 주간 v' + esc(INSIGHTS.meta.ko.version) + ' / ja ' + esc(INSIGHTS.meta.ja.edition) + ' 월간 v' + esc(INSIGHTS.meta.ja.version) + ')로 ' +
-      '<strong>TOP10 관측 여부 참고 비교</strong>이며 순위 차 단정이 아닙니다. TOP10 밖이라도 추천하지 않거나 품질이 낮다는 뜻이 아닙니다. ' + srcLinks.join(' · ') + '</p>';
-    $('altBody').innerHTML = body;
-  }
-  function renderActions(cat, a) {
-    var lk = storeLinks(cat, a);
-    function links(arr) {
-      return arr.map(function (x) { return '<a class="na-link" href="' + esc(x[1]) + '" target="_blank" rel="noopener noreferrer">' + esc(x[0]) + ' ↗</a>'; }).join('');
-    }
-    $('naBody').innerHTML =
-      '<div class="na-query">일본 검색어: <strong>' + esc(lk.qJa) + '</strong> · 한국 검색어: <strong>' + esc(lk.qKo) + '</strong></div>' +
-      '<div class="na-grid">' +
-      '<div class="na-group"><div class="na-label">일본 구매처 검색 (새 창)</div><div class="na-links">' + links(lk.jp) + '</div></div>' +
-      '<div class="na-group"><div class="na-label">한국 최저가 비교 (새 창)</div><div class="na-links">' + links(lk.kr) + '</div></div>' +
-      '<div class="na-group"><div class="na-label">이 영수증 이어가기</div><div class="na-links">' +
-      '<button type="button" class="na-link na-btn" id="cartAddBtn">내 장바구니에 담기 ($800 누적)</button>' +
-      '<a class="na-link" href="#cartSection">공항 리펀드 체크리스트 &amp; .ics 알림</a>' +
-      '</div></div></div>';
-  }
-  function updateCrossOutputs(v) {
-    var cat = getCat(selectedCatKey);
-    var a = getAnalysis(selectedCatKey);
-    if (!INSIGHTS || !cat || !a) return;
-    renderEvidence(cat, a);
-    renderFrame(a, v);
-    renderCrossEvidence(cat, a);
-    renderAlt(cat, a, v);
-    renderActions(cat, a);
-    if ($('altHeadMeta')) $('altHeadMeta').textContent = '카테고리: ' + cat.name_ko + (cat.name_ja ? ' (' + cat.name_ja + ')' : '');
-  }
-
-  function receiptText() {
-    var r = calc();
-    var lines = [];
-    lines.push('=== 역전영수증 판정 ===');
-    lines.push('입력: 일본 세전가 ¥' + fmt(r.jpPre) + ' · 한국 구매가 ₩' + fmt(r.kr) + ' · 같은 매장 합계 ¥' + fmt(r.bag) + ' · 총 입국 구매액 $' + fmt(r.tripUsd));
-    lines.push('조건: 소비세 ' + Math.round(taxRate * 100) + '% · ' + (willOpen ? '여행 중 개봉·사용 예정' : '출국 전 미개봉 유지'));
-    lines.push('환율: 100 JPY = ' + Number($('fxRate').value).toLocaleString('ko-KR', { maximumFractionDigits: 2 }) + '원 (ECB ' + fxDate + ' 기준 · 직접 조정값)');
-    lines.push('판정: ' + $('verdictTitle').textContent);
-    lines.push('일본 실부담 ₩' + fmt(r.jpEffKrw) + ' (' + (r.eligible ? '리펀드 후 세전가' : '환급 불가 · 세금 포함가') + ')');
-    lines.push('선결제 ¥' + fmt(r.jpTaxIn) + ' (₩' + fmt(r.jpTaxIn * r.fx) + ') · 예상 환급 ¥' + fmt(r.refundYen));
-    lines.push($('ruleTitle').textContent + ':');
-    r.notes.forEach(function (n) { lines.push('- ' + n); });
-    lines.push('데이터: GenRank.com API v2 응답 스냅샷 (ko 2026-12-20 주간 v7.2 / ja 2026-11-29 월간 v6.1) · JP 2026-11-01 리펀드제 · KR 관세청고시 제2026-16호');
-    lines.push('※ 예시 가격은 시뮬레이션입니다 · 기준일: ko 2026-12-20 주간 v7.2 · ja 2026-11-29 월간 v6.1 캐시');
-    lines.push('※ AI 모델 추천 순위이며 판매량·품질 순위가 아닙니다 · 데이터 출처: GenRank.com');
-    lines.push('※ 예시 가격·단순 추정치, 실제 매장가·환율·환급 수수료·세관 판정에 따라 달라집니다.');
-    lines.push(buildShareUrl());
-    return lines.join('\n');
-  }
-
-  function applyPreset(i) {
-    var p = PRESETS[i];
-    if (!p) return;
-    presetLabel = p.name;
-    $('jpPrice').value = p.jp;
-    $('krPrice').value = p.kr;
-    $('bagTotal').value = p.bag;
-    $('tripUsd').value = p.usd;
-    setTax(p.tax);
-    setOpen(false);
-    calc();
-  }
-
-  function initCalculator() {
-    $('tax10').addEventListener('click', function () { setTax(0.10); calc(); });
-    $('tax8').addEventListener('click', function () { setTax(0.08); calc(); });
-    $('open0').addEventListener('click', function () { setOpen(false); calc(); });
-    $('open1').addEventListener('click', function () { setOpen(true); calc(); });
-    ['jpPrice', 'krPrice', 'bagTotal', 'tripUsd', 'fxRate'].forEach(function (id) {
-      $(id).addEventListener('input', function () {
-        if (id !== 'fxRate') presetLabel = '직접 입력';
-        calc();
-      });
-    });
-    $('fxReset').addEventListener('click', function () {
-      $('fxRate').value = fxBase100;
-      calc();
-      toast('ECB 기준 환율로 되돌렸습니다');
-    });
-    var pb = document.querySelectorAll('.preset-btn');
-    for (var i = 0; i < pb.length; i++) {
-      pb[i].addEventListener('click', function (ev) {
-        applyPreset(Number(ev.currentTarget.getAttribute('data-preset')));
-      });
-    }
-    $('copyVerdict').addEventListener('click', function () {
-      copyText(receiptText(), '영수증 판정을 복사했습니다');
-    });
-    $('copyLink').addEventListener('click', function () {
-      copyText(buildShareUrl(), '공유 링크를 복사했습니다');
-    });
-  }
-
-  function restoreFromUrl() {
-    var sp;
-    try { sp = new URLSearchParams(location.search); } catch (e) { return; }
-    if (sp.has('cat')) { var ck = sp.get('cat'); if (getCat(ck)) selectedCatKey = ck; }
-    if (!sp.has('jp') && !sp.has('kr') && !sp.has('bag') && !sp.has('usd') && !sp.has('fx') && !sp.has('tax') && !sp.has('open')) return;
-    if (sp.has('jp')) $('jpPrice').value = Number(sp.get('jp')) || 0;
-    if (sp.has('kr')) $('krPrice').value = Number(sp.get('kr')) || 0;
-    if (sp.has('bag')) $('bagTotal').value = Number(sp.get('bag')) || 0;
-    if (sp.has('usd')) $('tripUsd').value = Number(sp.get('usd')) || 0;
-    if (sp.has('tax')) setTax(sp.get('tax') === '8' ? 0.08 : 0.10);
-    if (sp.has('open')) setOpen(sp.get('open') === '1');
-    if (sp.has('fx')) {
-      var v = Number(sp.get('fx'));
-      if (isFinite(v) && v > 0) $('fxRate').value = v;
-    }
-    presetLabel = '공유 링크에서 복원 · 직접 입력';
-  }
-
-  /* ---------------- catalog ---------------- */
-  function langHasRankChange(lang) {
-    if (langChangeCache[lang] != null) return langChangeCache[lang];
-    var cats = (CATALOG && CATALOG.categories) || [];
-    var hit = cats.some(function (c) {
-      var r = ((c.top10 || {})[lang] || {}).rankings || [];
-      return r.some(function (x) { return x.previous_rank != null && isFinite(x.previous_rank); });
-    });
-    langChangeCache[lang] = hit;
-    return hit;
-  }
-
-  function signalCount(it) {
-    var s = it.signals || {};
-    return (s.common && s.common.length ? 1 : 0) + (s.ja_top3_kr_brands && s.ja_top3_kr_brands.length ? 1 : 0) + (s.ko_top3_jp_brands && s.ko_top3_jp_brands.length ? 1 : 0);
-  }
-
-  function searchHay(it) {
-    if (it._hay) return it._hay;
-    var parts = [it.name_ko, it.name_ja, it.name_en, it.key, it.group, it.rule || '', it.insight || ''];
-    (it.ko.top3 || []).forEach(function (x) { parts.push(x.name, x.slug || ''); });
-    (it.ja.top3 || []).forEach(function (x) { parts.push(x.name, x.slug || ''); });
-    if (it.top10) {
-      ['ko', 'ja'].forEach(function (l) {
-        ((it.top10[l] || {}).rankings || []).forEach(function (x) { parts.push(x.name, x.slug || ''); });
-      });
-    }
-    var s = it.signals || {};
-    (s.common || []).forEach(function (t) { parts.push(t); });
-    (s.ja_top3_kr_brands || []).concat(s.ko_top3_jp_brands || []).forEach(function (h) { parts.push(h.brand, h.leader); });
-    it._hay = parts.join(' ').toLowerCase();
-    return it._hay;
-  }
-
-  function matches(it) {
-    if (state.group !== '전체' && it.group !== state.group) return false;
-    if (state.onlySignal && signalCount(it) === 0) return false;
-    if (state.onlyTax8 && Math.abs(it.tax_rate - 0.08) > 0.001) return false;
-    if (state.onlyTop10 && !it.top10) return false;
-    var q = state.q.trim().toLowerCase();
-    if (!q) return true;
-    var hay = searchHay(it);
-    return q.split(/\s+/).every(function (t) { return hay.indexOf(t) !== -1; });
-  }
-
-  function uniq(arr) {
-    var seen = {}, out = [];
-    arr.forEach(function (x) { if (!seen[x]) { seen[x] = 1; out.push(x); } });
-    return out;
-  }
-
-  function leaderLi(x, lang, showChange) {
-    var base = lang === 'ja' ? 'https://www.genrank.com/ja-jp/e/' : 'https://www.genrank.com/ko-kr/e/';
-    var nm = esc(x.name);
-    var nmHtml = x.slug ? '<a href="' + base + encodeURIComponent(x.slug) + '" target="_blank" rel="noopener noreferrer">' + nm + '</a>' : nm;
-    var chg = '';
-    if (showChange && langHasRankChange(lang)) {
-      if (x.previous_rank == null) chg = '<span class="chg">NEW</span>';
-      else if (x.previous_rank > x.rank) chg = '<span class="chg up">▲' + (x.previous_rank - x.rank) + '</span>';
-      else if (x.previous_rank < x.rank) chg = '<span class="chg down">▼' + (x.rank - x.previous_rank) + '</span>';
-    }
-    return '<li><span class="rk">' + (x.rank || '') + '</span><span class="nm">' + nmHtml + chg + '</span><span class="sc">' + (x.score != null ? Number(x.score).toFixed(1) : '') + '</span></li>';
-  }
-
-  function badgeHtml(it) {
-    var out = [];
-    var s = it.signals || {};
-    if (it.featured) out.push('<span class="badge">대표 16</span>');
-    if ((s.ja_top3_kr_brands || []).length) {
-      out.push('<span class="badge rev">역전 · JA TOP3 한국 브랜드: ' + esc(uniq(s.ja_top3_kr_brands.map(function (h) { return h.brand; })).join(', ')) + '</span>');
-    }
-    if ((s.ko_top3_jp_brands || []).length) {
-      out.push('<span class="badge rev">역전 · KO TOP3 일본 브랜드: ' + esc(uniq(s.ko_top3_jp_brands.map(function (h) { return h.brand; })).join(', ')) + '</span>');
-    }
-    if ((s.common || []).length) {
-      out.push('<span class="badge">공통 · TOP3 토큰 겹침: ' + esc(s.common.map(function (t) { return String(t).toUpperCase(); }).join(' · ')) + '</span>');
-    }
-    if (it.top10) out.push('<span class="badge warn">TOP 10 상세</span>');
-    return out.length ? '<div class="badges">' + out.join('') + '</div>' : '';
-  }
-
-  function cardHtml(it, idx) {
-    var ed = CATALOG.meta.editions;
-    var koEd = (ed.ko.week_start || '').slice(5).replace('-', '/');
-    var jaEd = (ed.ja.week_start || '').slice(5).replace('-', '/');
-    var isOpen = !!state.expanded[it.key];
-    var html = '';
-    html += '<article class="cat" data-idx="' + idx + '" data-key="' + esc(it.key) + '">';
-    html += '<div class="cat-top"><div style="min-width:0">';
-    html += '<div class="cat-meta">' + esc(it.group) + ' · 소비세 ' + Math.round(it.tax_rate * 100) + '% · KO ' + Number(it.ko.brands).toLocaleString('ko-KR') + ' / JA ' + Number(it.ja.brands).toLocaleString('ko-KR') + '</div>';
-    html += '<h3>' + esc(it.name_ko) + '<span class="ja-name">' + esc(it.name_ja) + '</span><span class="en-name">' + esc(it.name_en) + '</span></h3>';
-    html += '</div><div class="cat-links">';
-    html += '<a class="cat-btn" href="c/' + esc(it.key) + '.html">카테고리 시트 →</a>';
-    html += '<a class="cat-btn" href="' + esc(it.ko.url) + '" target="_blank" rel="noopener noreferrer">KO 원본 ↗</a>';
-    html += '<a class="cat-btn" href="' + esc(it.ja.url) + '" target="_blank" rel="noopener noreferrer">JA 원본 ↗</a>';
-    html += '</div></div>';
-    html += badgeHtml(it);
-    html += '<div class="cols">';
-    html += '<div><div class="col-t">한국 AI TOP 3 <span>' + esc(koEd) + ' · v' + esc(ed.ko.methodology_version) + ' ' + esc(ed.ko.cadence) + '</span></div><ol class="rank">' + (it.ko.top3 || []).map(function (x) { return leaderLi(x, 'ko', false); }).join('') + '</ol></div>';
-    html += '<div><div class="col-t">일본 AI TOP 3 <span>' + esc(jaEd) + ' · v' + esc(ed.ja.methodology_version) + ' ' + esc(ed.ja.cadence) + '</span></div><ol class="rank">' + (it.ja.top3 || []).map(function (x) { return leaderLi(x, 'ja', false); }).join('') + '</ol></div>';
-    html += '</div>';
-    if (it.top10) {
-      html += '<button type="button" class="more-btn" data-more="' + esc(it.key) + '" aria-expanded="' + (isOpen ? 'true' : 'false') + '">' + (isOpen ? 'TOP 10 접기 ▲' : 'TOP 10 펼치기 (4–10위) ▼') + '</button>';
-      if (isOpen) {
-        html += '<div class="top10"><div class="top10-title">TOP 10 상세 · 4–10위 (GenRank rankings, limit 10)</div><div class="cols" style="border-top:none;padding-top:0">';
-        ['ko', 'ja'].forEach(function (lang) {
-          var r = ((it.top10[lang] || {}).rankings || []).filter(function (x) { return x.rank > 3; });
-          var chgNote = langHasRankChange(lang) ? '변동 ▲▼ · NEW' : '월간 인덱스 · 전월 대비 미제공';
-          html += '<div><div class="col-t">' + (lang === 'ko' ? '한국' : '일본') + ' 4–10위 <span>' + chgNote + '</span></div><ol class="rank">' + r.map(function (x) { return leaderLi(x, lang, true); }).join('') + '</ol></div>';
-        });
-        html += '</div></div>';
-      }
-    }
-    html += '<div class="memo">';
-    if (it.insight) html += '<div><strong>교차 메모</strong>' + esc(it.insight) + '</div>';
-    html += '<div class="r"><strong>규정 주의</strong>' + esc(it.rule) + '</div>';
-    html += '</div></article>';
-    return html;
-  }
-
-  function filtered() {
-    if (!CATALOG) return [];
-    return CATALOG.categories.filter(matches);
-  }
-
-  function renderChips() {
-    var cats = CATALOG.categories;
-    var counts = {};
-    cats.forEach(function (c) { counts[c.group] = (counts[c.group] || 0) + 1; });
-    var groups = ['전체'].concat(CATALOG.groups || []);
-    $('chips').innerHTML = groups.map(function (g) {
-      var n = g === '전체' ? cats.length : (counts[g] || 0);
-      return '<button type="button" class="chip' + (g === state.group ? ' active' : '') + '" role="tab" aria-selected="' + (g === state.group ? 'true' : 'false') + '" data-group="' + esc(g) + '">' + esc(g) + '<small>' + n + '</small></button>';
-    }).join('');
-  }
-
-  function renderList() {
-    var list = filtered();
-    var shown = Math.min(state.shown, list.length);
-    var html = '';
-    for (var i = 0; i < shown; i++) html += cardHtml(list[i], i);
-    if (list.length === 0) {
-      $('catList').innerHTML = '';
-      $('emptySearchState').hidden = false;
-      $('emptyDetail').textContent = DEBUG_EMPTY ? '빈 결과 상태 미리보기 (?debug_state=empty)' : ('검색어 "' + (state.q || '') + '" · 필터 조건에 맞는 카테고리 0개');
-      $('listFoot').innerHTML = '';
-      $('catalogMeta').textContent = '표시 0 / 0 · 전체 ' + CATALOG.categories.length + '개';
-      return;
-    }
-    $('emptySearchState').hidden = true;
-    $('catList').innerHTML = html;
-    var rest = list.length - shown;
-    $('listFoot').innerHTML = rest > 0 ? '<button type="button" class="load-more" id="loadMore">더 보기 · 남은 ' + rest + '개</button>' : '<div class="legend" style="padding-top:8px;text-align:center">' + list.length + '개 카테고리 모두 표시 중</div>';
-    $('catalogMeta').textContent = '표시 ' + shown + ' / ' + list.length + ' · 전체 ' + CATALOG.categories.length + '개';
-    var lm = $('loadMore');
-    if (lm) lm.addEventListener('click', function () { state.shown += 24; renderList(); });
-  }
-
-  function refreshToggles() {
-    $('tgSignal').classList.toggle('active', state.onlySignal);
-    $('tgSignal').setAttribute('aria-pressed', state.onlySignal ? 'true' : 'false');
-    $('tgTax8').classList.toggle('active', state.onlyTax8);
-    $('tgTax8').setAttribute('aria-pressed', state.onlyTax8 ? 'true' : 'false');
-    $('tgTop10').classList.toggle('active', state.onlyTop10);
-    $('tgTop10').setAttribute('aria-pressed', state.onlyTop10 ? 'true' : 'false');
-  }
-
-  function rerender() {
-    state.shown = Math.min(Math.max(state.shown, 24), 24 + 24 * 100);
-    renderChips();
-    refreshToggles();
-    renderList();
-  }
-
-  function initCatalog() {
-    var cats = CATALOG.categories;
-    var nSignal = cats.filter(function (c) { return signalCount(c) > 0; }).length;
-    var nTax8 = cats.filter(function (c) { return Math.abs(c.tax_rate - 0.08) < 0.001; }).length;
-    var nTop10 = cats.filter(function (c) { return !!c.top10; }).length;
-    $('tgSignal').textContent = '공통·역전 신호 있는 것만 (' + nSignal + ')';
-    $('tgTax8').textContent = '소비세 8%만 (' + nTax8 + ')';
-    if (cats.length > 0 && nTop10 >= cats.length) {
-      state.onlyTop10 = false;
-      $('tgTop10').hidden = true;
-      $('tgTop10').style.display = 'none';
-      $('top10Note').textContent = '전체 ' + nTop10 + '개 TOP 10 포함';
-    } else {
-      $('top10Note').textContent = '';
-      $('tgTop10').textContent = 'TOP 10 상세 있는 것만 (' + nTop10 + ')';
-    }
-
-    $('chips').addEventListener('click', function (ev) {
-      var b = ev.target.closest ? ev.target.closest('.chip') : null;
-      if (!b) return;
-      state.group = b.getAttribute('data-group');
-      state.shown = 24;
-      rerender();
-    });
-    $('searchInput').addEventListener('input', function (ev) {
-      state.q = ev.target.value || '';
-      state.shown = 24;
-      renderList();
-      $('catalogMeta').textContent = '표시 ' + Math.min(state.shown, filtered().length) + ' / ' + filtered().length + ' · 전체 ' + CATALOG.categories.length + '개';
-    });
-    $('tgSignal').addEventListener('click', function () { state.onlySignal = !state.onlySignal; state.shown = 24; refreshToggles(); renderList(); });
-    $('tgTax8').addEventListener('click', function () { state.onlyTax8 = !state.onlyTax8; state.shown = 24; refreshToggles(); renderList(); });
-    $('tgTop10').addEventListener('click', function () { state.onlyTop10 = !state.onlyTop10; state.shown = 24; refreshToggles(); renderList(); });
-    $('resetFilters').addEventListener('click', function () {
-      state.q = ''; state.group = '전체'; state.onlySignal = false; state.onlyTax8 = false; state.onlyTop10 = false; state.shown = 24;
-      $('searchInput').value = '';
-      rerender();
-    });
-    $('catList').addEventListener('click', function (ev) {
-      var b = ev.target.closest ? ev.target.closest('[data-more]') : null;
-      if (!b) return;
-      var key = b.getAttribute('data-more');
-      if (state.expanded[key]) delete state.expanded[key]; else state.expanded[key] = true;
-      renderList();
-    });
-
-    renderChips();
-    refreshToggles();
-    renderList();
-  }
-
-  /* ================= v2: cart / checklist / ics ================= */
-  function loadStore(key, fb) {
-    try { var raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fb; } catch (e) { return fb; }
-  }
-  function saveStore(key, val) {
-    try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) { /* storage unavailable */ }
-  }
-  function cartTotalUsd() {
-    var s = 0;
-    for (var i = 0; i < cart.length; i++) s += (Number(cart[i].usdValue) || 0);
-    return s;
-  }
-  function cartRecalc(it) {
-    var eligible = !it.open && (Number(it.bag) || 0) >= 5000;
-    var jpEffYen = eligible ? (Number(it.jp) || 0) : (Number(it.jp) || 0) * (1 + (Number(it.tax) || 0.10));
-    it.jpEffKrw = jpEffYen * (Number(it.fx) || 8.2416);
-    it.diff = (Number(it.kr) || 0) - it.jpEffKrw;
-    it.usdValue = Math.round(it.jpEffKrw / USD_KRW * 100) / 100;
-    it.verdict = it.diff > 300 ? ('일본 구매 유리 (+₩' + fmt(it.diff) + ')') : (Math.abs(it.diff) < 300 ? ('가격 거의 동일 (±₩' + fmt(Math.abs(it.diff)) + ')') : ('한국 구매 유리 (+₩' + fmt(Math.abs(it.diff)) + ')'));
-    return it;
-  }
-  function cartBadgeHtml(it) {
-    if (!INSIGHTS || !INSIGHTS.meta) return '';
-    var a = getAnalysis(it.key);
-    var notes = [];
-    if (it.base) {
-      if (it.base.ko && it.base.ko !== INSIGHTS.meta.ko.edition) notes.push('한국 인덱스 갱신 ' + it.base.ko + ' → ' + INSIGHTS.meta.ko.edition);
-      if (it.base.ja && it.base.ja !== INSIGHTS.meta.ja.edition) notes.push('일본 인덱스 갱신 ' + it.base.ja + ' → ' + INSIGHTS.meta.ja.edition);
-    }
-    if (a && it.base) {
-      if (it.base.ko1Name && it.base.ko1Name !== a.ko1.name) notes.push('KO 1위 변동: ' + it.base.ko1Name + ' → ' + a.ko1.name);
-      var nowJo = a.jaOnly ? a.jaOnly.name : null;
-      if ((it.base.jaOnlyName || null) !== nowJo) notes.push('JA 단독 후보 변동: ' + (it.base.jaOnlyName || '없음') + ' → ' + (nowJo || '없음'));
-    }
-    return notes.length ? '<div class="cart-badge">새 주 데이터 알림 · ' + esc(notes.join(' · ')) + '</div>' : '';
-  }
-  function renderCart() {
-    var tot = cartTotalUsd();
-    var pct = Math.min(100, (tot / 800) * 100);
-    var over = tot > 800;
-    var ct = $('cartTotal');
-    if (ct) ct.textContent = '저장된 품목 ' + cart.length + '개 · 누적 $' + fmt(tot) + ' / $800 면세 한도 ' + (over ? '(초과 $' + fmt(tot - 800) + ')' : '(잔여 $' + fmt(800 - tot) + ')');
-    var fill = $('cartBarFill');
-    if (fill) { fill.style.width = pct.toFixed(1) + '%'; fill.className = 'cart-bar-fill' + (over ? ' over' : ''); }
-    var hs = $('heroCartSummary');
-    if (hs) hs.textContent = '내 장바구니 $' + fmt(tot) + ' / $800 면세 한도';
-    var list = $('cartList');
-    if (!list) return;
-    if (!cart.length) {
-      list.innerHTML = '<div class="cart-empty" id="cartEmpty">아직 담긴 품목이 없습니다 — 위 계산기에서 <strong>내 장바구니에 담기 ($800 누적)</strong>를 누르면 이곳에 저장됩니다. 품목마다 개봉/미개봉 체크, 개별 삭제, 새 주 데이터 갱신 시 순위 변동 배지가 표시됩니다.</div>';
-      return;
-    }
-    var html = '';
-    for (var i = 0; i < cart.length; i++) {
-      var it = cart[i];
-      var eligible = !it.open && (Number(it.bag) || 0) >= 5000;
-      html += '<article class="cart-item" data-id="' + esc(it.id) + '">' +
-        '<div class="cart-item-head"><strong>' + esc(it.name_ko) + '</strong><span>' + (it.open ? '개봉·사용 예정' : '미개봉 유지') + '</span></div>' +
-        '<div class="cart-item-meta">저장 당시 기준일 ko ' + esc(it.base && it.base.ko) + ' / ja ' + esc(it.base && it.base.ja) + ' · 원래 후보 ' + esc(it.ko1Name) + ' · 대체 후보 ' + esc(it.jaOnlyName || '-') +
-        '<br>일본가 ¥' + fmt(it.jp) + ' / 한국가 ₩' + fmt(it.kr) + ' → 실부담 ₩' + fmt(it.jpEffKrw) + ' (' + (eligible ? '리펀드 후 세전가' : '환급 불가 · 세금 포함가') + ') · ' + esc(it.verdict) + ' · 환산 $' + fmtDec(it.usdValue, 1) +
-        '<br>차액: ' + (it.diff > 0 ? '일본 +₩' + fmt(it.diff) : (it.diff < 0 ? '한국 +₩' + fmt(Math.abs(it.diff)) : '±₩0')) + ' · 담은 시각 ' + esc(String(it.savedAt || '').slice(0, 16).replace('T', ' ')) + '</div>' +
-        cartBadgeHtml(it) +
-        '<div class="cart-item-actions">' +
-        '<label><input type="checkbox" data-cart-open="' + esc(it.id) + '"' + (it.open ? ' checked' : '') + '> 여행 중 개봉·사용</label>' +
-        '<button type="button" class="mini-btn" data-cart-del="' + esc(it.id) + '">삭제</button>' +
-        '</div></article>';
-    }
-    list.innerHTML = html;
-  }
-  function addToCart() {
-    var cat = getCat(selectedCatKey);
-    var a = getAnalysis(selectedCatKey);
-    if (!cat || !CATALOG) { toast('카탈로그를 불러온 뒤 담을 수 있습니다'); return; }
-    var v = lastCalc || calc();
-    var k = INSIGHTS && INSIGHTS.meta ? INSIGHTS.meta : null;
-    var item = {
-      id: 'c' + Date.now() + Math.floor(Math.random() * 1000),
-      key: selectedCatKey, name_ko: cat.name_ko, name_ja: cat.name_ja || '',
-      ko1Name: a ? a.ko1.name : '', ja1Name: a ? a.ja1.name : '', jaOnlyName: a && a.jaOnly ? a.jaOnly.name : null,
-      jp: v.jpPre, kr: v.kr, bag: v.bag, tax: v.tax, open: v.open, tripUsd: v.tripUsd, fx: v.fx,
-      jpEffKrw: v.jpEffKrw, diff: v.diff, verdict: v.title || $('verdictTitle').textContent,
-      usdValue: Math.round(v.jpEffKrw / USD_KRW * 100) / 100,
-      savedAt: new Date().toISOString(),
-      base: { ko: k ? k.ko.edition : '', ja: k ? k.ja.edition : '', ko1Name: a ? a.ko1.name : '', ja1Name: a ? a.ja1.name : '', jaOnlyName: a && a.jaOnly ? a.jaOnly.name : null }
-    };
-    cart.push(item);
-    saveStore(CART_KEY, cart);
-    renderCart();
-    toast('장바구니에 저장 — 누적 $' + fmt(cartTotalUsd()) + ' / $800');
-  }
-  function initCartUI() {
-    cart = loadStore(CART_KEY, []);
-    if (!cart || Object.prototype.toString.call(cart) !== '[object Array]') cart = [];
-    for (var i = 0; i < cart.length; i++) cartRecalc(cart[i]);
-    renderCart();
-    var cl = $('cartClearBtn');
-    if (cl) cl.addEventListener('click', function () {
-      if (!cart.length) { toast('비울 품목이 없습니다'); return; }
-      cart = []; saveStore(CART_KEY, cart); renderCart(); toast('장바구니를 비웠습니다');
-    });
-    var list = $('cartList');
-    if (list) {
-      list.addEventListener('change', function (ev) {
-        var t = ev.target; var id = t && t.getAttribute ? t.getAttribute('data-cart-open') : null;
-        if (!id) return;
-        for (var j = 0; j < cart.length; j++) if (cart[j].id === id) { cart[j].open = !!t.checked; cartRecalc(cart[j]); }
-        saveStore(CART_KEY, cart); renderCart();
-      });
-      list.addEventListener('click', function (ev) {
-        var t = ev.target.closest ? ev.target.closest('[data-cart-del]') : null;
-        if (!t) return;
-        var id = t.getAttribute('data-cart-del');
-        cart = cart.filter(function (x) { return x.id !== id; });
-        saveStore(CART_KEY, cart); renderCart(); toast('품목을 삭제했습니다');
-      });
-    }
-    var na = $('nextActions');
-    if (na) na.addEventListener('click', function (ev) {
-      var b = ev.target.closest ? ev.target.closest('#cartAddBtn') : null;
-      if (b) addToCart();
-    });
-  }
-  function initChecklist() {
-    var saved = loadStore(CHK_KEY, {});
-    var boxes = document.querySelectorAll('#refundChecklist input[type="checkbox"]');
-    if (!boxes.length) return;
-    function paint() {
-      var s = {};
-      for (var i = 0; i < boxes.length; i++) s[boxes[i].getAttribute('data-chk')] = !!boxes[i].checked;
-      saveStore(CHK_KEY, s);
-      var n = 0;
-      for (var j = 0; j < boxes.length; j++) if (boxes[j].checked) n++;
-      if ($('checkProgress')) $('checkProgress').textContent = '체크리스트 ' + n + ' / ' + boxes.length + ' 확인 · localStorage 저장';
-    }
-    for (var i = 0; i < boxes.length; i++) {
-      boxes[i].checked = !!saved[boxes[i].getAttribute('data-chk')];
-      boxes[i].addEventListener('change', paint);
-    }
-    paint();
-  }
-  function pad2(n) { return (n < 10 ? '0' : '') + n; }
-  function isoDate(d) { return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
-  function icsDate(d) { return '' + d.getFullYear() + pad2(d.getMonth() + 1) + pad2(d.getDate()); }
-  function icsStamp(d) { return d.getUTCFullYear() + pad2(d.getUTCMonth() + 1) + pad2(d.getUTCDate()) + 'T' + pad2(d.getUTCHours()) + pad2(d.getUTCMinutes()) + pad2(d.getUTCSeconds()) + 'Z'; }
-  function nextMonday0900() {
-    var d = new Date();
-    var add = (8 - d.getDay()) % 7; if (add === 0) add = 7;
-    d.setDate(d.getDate() + add);
-    d.setHours(9, 0, 0, 0);
-    return d;
-  }
-  function buildIcs(dateStr) {
-    var parts = String(dateStr).split('-');
-    var dep = parts[0] + parts[1] + parts[2];
-    var nm = icsDate(nextMonday0900());
-    var stamp = icsStamp(new Date());
-    var desc1 = '출국 전 일본 소비세 리펀드·한국 세관 체크 / 여권(공항 단말기 스캔) · 영수증(같은 매장·같은 날 세전 ¥5,000 이상) · 미개봉 유지(개봉 시 해당 영수증 전체 환급 취소) · 면세 봉투·포장 유지 · 한국 기본 면세 $800 한도 확인 · 별도 면세: 술 2L·$400 / 담배 200개비 / 향수 100ml';
-    var lines = [
-      'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Yeokjeon Receipt//v2 KO//', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
-      'BEGIN:VEVENT', 'UID:yeokjeon-refund-' + dep + '@yeokjeon-receipt', 'DTSTAMP:' + stamp, 'DTSTART:' + dep + 'T080000', 'DTEND:' + dep + 'T083000',
-      'SUMMARY:출국 전 리펀드·면세 체크 (여권·영수증·미개봉·$800)', 'DESCRIPTION:' + desc1,
-      'BEGIN:VALARM', 'TRIGGER:-PT45M', 'ACTION:DISPLAY', 'DESCRIPTION:공항 리펀드 체크 — 여권·영수증·미개봉 확인', 'END:VALARM', 'END:VEVENT',
-      'BEGIN:VEVENT', 'UID:yeokjeon-weekly-' + nm + '@yeokjeon-receipt', 'DTSTAMP:' + stamp, 'DTSTART:' + nm + 'T090000', 'DTEND:' + nm + 'T093000',
-      'SUMMARY:역전영수증 AI 추천 순위 갱신 확인 (157개 카테고리)', 'DESCRIPTION:GenRank.com 한·일 AI 추천 TOP10 새 주 데이터 갱신 여부와 장바구니 순위 변동 배지를 확인하세요.',
-      'BEGIN:VALARM', 'TRIGGER:-PT10M', 'ACTION:DISPLAY', 'DESCRIPTION:AI 추천 순위 갱신 확인', 'END:VALARM', 'END:VEVENT',
-      'END:VCALENDAR'
-    ];
-    return lines.join('\r\n') + '\r\n';
-  }
-  function downloadIcs() {
-    var el = $('icsDate');
-    var dateStr = (el && el.value) ? el.value : isoDate(new Date(Date.now() + 7 * 86400000));
-    var ics = buildIcs(dateStr);
-    try {
-      var blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
-      var url = URL.createObjectURL(blob);
-      var a = document.createElement('a');
-      a.href = url; a.download = 'yeokjeon-refund-' + dateStr + '.ics';
-      document.body.appendChild(a); a.click(); document.body.removeChild(a);
-      setTimeout(function () { try { URL.revokeObjectURL(url); } catch (e) {} }, 1500);
-      toast('.ics 알림 파일을 저장했습니다 — 캘린더 앱에서 열어 일정을 추가하세요');
-    } catch (e) {
-      toast('.ics 파일 생성에 실패했습니다');
-    }
-  }
-  function initIcsUI() {
-    var el = $('icsDate');
-    if (el) el.value = isoDate(new Date(Date.now() + 7 * 86400000));
-    var b = $('icsBtn');
-    if (b) b.addEventListener('click', downloadIcs);
-  }
-
-  /* ================= v2: data state / category select ================= */
-  function setDataState(st, detail) {
-    dataState = st;
-    var b = $('dataStatusBanner');
-    if (!b) return;
-    b.setAttribute('data-state', st === 'loading-slow' ? 'loading' : st);
-    if (st === 'loading') b.innerHTML = '<strong>카탈로그 불러오는 중…</strong> 위 정적 판정·실측 발견·157개 카테고리 색인은 즉시 사용할 수 있습니다. 카탈로그(검색·필터) 데이터를 요청했습니다.';
-    else if (st === 'loading-slow') b.innerHTML = '<strong>응답이 느립니다 (5초 경과)</strong> 위 정적 판정·실측 발견·색인은 그대로 사용할 수 있습니다. 15초 안에 응답이 없으면 오류 안내와 <em>다시 불러오기</em> 버튼을 표시합니다.';
-    else if (st === 'ready') b.innerHTML = '<strong>준비됨 · 카탈로그 로드 완료</strong> 157개 카테고리 · 실측 교차 통계 사용 가능 · ' + esc(detail || '') + ' · <span id="bannerDetail">교차 통계·카탈로그·장바구니 연결됨</span>';
-    else if (st === 'empty') b.innerHTML = '<strong>빈 결과</strong> ' + esc(detail || '조건에 맞는 카테고리가 없습니다.');
-    else if (st === 'error') b.innerHTML = '<strong>오류 · 카탈로그를 불러오지 못했습니다</strong> ' + esc(detail || '') + ' · 위 정적 판정·실측 발견·색인은 계속 사용할 수 있습니다.';
-  }
-  function initCategorySelect() {
-    var sel = $('catSelect');
-    if (!sel) return;
-    if (getCat(selectedCatKey)) sel.value = selectedCatKey;
-    sel.addEventListener('change', function () {
-      selectedCatKey = sel.value || DEFAULT_CAT_KEY;
-      try { history.replaceState(null, '', buildShareUrl()); } catch (e) {}
-      calc();
-    });
-  }
-  function ensureCalculator() {
-    if (calcInited) return;
-    calcInited = true;
-    initCalculator();
-    initCategorySelect();
-    initCartUI();
-    initChecklist();
-    initIcsUI();
-    var rb = $('retryLoad'); if (rb) rb.addEventListener('click', function () { location.reload(); });
-    var er = $('emptyReset'); if (er) er.addEventListener('click', function () {
-      state.q = ''; state.group = '전체'; state.onlySignal = false; state.onlyTax8 = false; state.onlyTop10 = false; state.shown = 24;
-      if ($('searchInput')) $('searchInput').value = '';
-      if (CATALOG) rerender();
-    });
-  }
-
-  function onFetchError(err) {
-    var msg = (err && err.name === 'AbortError') ? '15초 타임아웃 — 응답이 없어 요청을 중단했습니다' : (err && err.message ? err.message : String(err));
-    if (String(msg).toLowerCase().indexOf('abort') !== -1) msg = '15초 타임아웃 — 응답이 없어 요청을 중단했습니다';
-    setDataState('error', msg);
-    var ep = $('errorRetryState'); if (ep) ep.hidden = false;
-    var ed = $('errorDetail'); if (ed) ed.textContent = '요청: ./data/catalog.json · ./data/insights.json · 원인: ' + msg;
-    var es = $('emptySearchState'); if (es) es.hidden = true;
-    $('catalogMeta').textContent = '불러오기 실패 · 정적 색인은 아래 06 섹션에 그대로 있습니다';
-    var cl = $('catList'); if (cl) cl.innerHTML = '';
-    var lf = $('listFoot'); if (lf) lf.innerHTML = '';
-    ensureCalculator();
-    calc();
-  }
-
-  function boot() {
-    setDataState('loading');
-    var sp = null;
-    try { sp = new URLSearchParams(location.search); } catch (e) { sp = null; }
-    var dbg = (sp && sp.get) ? (sp.get('debug_state') || '') : '';
-    DEBUG_EMPTY = dbg === 'empty';
-    if (dbg === 'error') { ensureCalculator(); onFetchError(new Error('debug_state=error 미리보기')); return; }
-    var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
-    var timer = ctrl ? setTimeout(function () { try { ctrl.abort(); } catch (e) {} }, TIMEOUT_MS) : null;
-    var slow = setTimeout(function () { if (dataState === 'loading') setDataState('loading-slow'); }, SLOW_MS);
-    function getJson(url) {
-      return fetch(url, { cache: 'no-cache', signal: ctrl ? ctrl.signal : undefined })
-        .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status + ' · ' + url); return r.json(); });
-    }
-    Promise.all([
-      getJson('./data/catalog.json'),
-      getJson('./data/insights.json').catch(function () { return null; })
-    ])
-      .then(function (arr) {
-        if (timer) clearTimeout(timer);
-        if (slow) clearTimeout(slow);
-        var data = arr[0], ins = arr[1];
-        if (!data || !data.categories) throw new Error('catalog.json 형식 오류');
-        CATALOG = data;
-        INSIGHTS = (ins && ins.categories) ? ins : null;
-        var fx = data.fx || {};
-        USD_KRW = Number(fx.usd_to_krw) || 1334.75;
-        fxBase100 = Math.round((Number(fx.jpy_to_krw) || 8.2416) * 100 * 100) / 100;
-        fxDate = fx.date || '2026-12-24';
-        $('fxRate').value = fxBase100;
-        $('fxNote').textContent = (String(fx.source || 'ECB').indexOf('ECB') !== -1 ? 'ECB' : String(fx.source || '')) + ' · ' + fxDate;
-        $('fxDateNote').textContent = fxDate;
-        $('usdHero').textContent = fmtDec(USD_KRW, 1) + '원';
-        $('matchHero').textContent = data.meta.counts.shopping_categories + ' / ' + data.meta.counts.matched_categories;
-        restoreFromUrl();
-        ensureCalculator();
-        initCatalog();
-        calc();
-        var ed = data.meta.editions || {};
-        setDataState('ready', 'ko ' + (ed.ko && ed.ko.week_start) + ' 주간 v' + (ed.ko && ed.ko.methodology_version) + ' / ja ' + (ed.ja && ed.ja.week_start) + ' 월간 v' + (ed.ja && ed.ja.methodology_version) + (INSIGHTS ? '' : ' · insights.json 없음 — 교차 통계는 첫 HTML 값 유지'));
-        if (DEBUG_EMPTY) {
-          state.q = 'zzzz-no-match-debug';
-          $('searchInput').value = state.q;
-          renderList();
-          setDataState('empty', '빈 결과 상태 미리보기 (?debug_state=empty)');
-        }
-      })
-      .catch(function (err) {
-        if (timer) clearTimeout(timer);
-        if (slow) clearTimeout(slow);
-        ensureCalculator();
-        onFetchError(err);
-      });
-  }
-
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
-  else boot();
-})();
-</script>
 </body>
 </html>

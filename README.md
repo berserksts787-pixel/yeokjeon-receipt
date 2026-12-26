@@ -1,10 +1,23 @@
 # 역전영수증 (Yeokjeon Receipt)
 
-**KO ↔ JP AI Shopping & Airport Refund Check** — 한국·일본 AI 추천 브랜드와 2026-11-01 개정 일본 소비세 리펀드제, 한국 휴대품 면세 규정을 한 화면에서 계산하는 정적 웹앱입니다.
+**계산대 앞 10초 구매판정** — 일본 현지가(¥)와 한국 구매가(₩)를 넣으면 2026-11-01 일본 소비세 리펀드제와 한국 관세청고시 제2026-16호(휴대품 면세 $800)로 사라·말아라와 손익분기 ¥을 즉시 판정하는 정적 웹앱입니다. GenRank.com API v2 응답 스냅샷의 한국·일본 AI 추천 157개 카테고리에서 일본 단독 대체 후보와 역수입 역전 팩트를 보여 줍니다. (KO ↔ JP AI Shopping & Airport Refund Check)
 
 - 라이브: https://berserksts787-pixel.github.io/yeokjeon-receipt/
 - 저장소: https://github.com/berserksts787-pixel/yeokjeon-receipt
 - 제작: **영수증의뒷면 (BackOfReceipt)**
+
+## 사용 GenRank.com API v2 경로 · 실행 방법
+
+```
+GET /api/v2/categories?language=ko|ja&limit=1000
+GET /api/v2/categories/{key}/rankings?language=ko|ja&limit=10
+python3 -m http.server 8000                                        # 로컬 실행 → http://localhost:8000/
+GENRANK_API_KEY=... python3 scripts/sync_genrank.py --out data     # API v2 응답 스냅샷 동기화 (키는 환경변수로만)
+python3 scripts/build_static_pages.py                              # c/*.html 157 · sitemap 158 · insights.json · index.html 정적 블록 (idempotent)
+```
+
+- 상태 재현 URL: `/?debug_state=error` (로딩 실패 + 다시 불러오기) · `/?debug_state=empty` (검색 0건 + 필터 초기화) · `/?debug_state=fx_error` (fx.json 실패 → 내장 ECB 환율 폴백 안내). 상태 UI 코드는 `app.js` 최상단 `STATUS_UI`.
+- 스냅샷: `data/catalog.json` (ko 2026-12-20 주간 v7.2 / ja 2026-11-29 월간 v6.1 · 157개 카테고리 × 3,140행 · 2026-12-26 생성) · `data/fx.json` (ECB 2026-12-24 · 100 JPY = 824.16원).
 
 > 정보 제공용 도구이며 법률·세무 조언이 아닙니다. 예시 품목 가격은 시뮬레이션용으로 실제 매장가·환율·환급 수수료·세관 판정에 따라 달라집니다.
 >
@@ -21,13 +34,13 @@
 
 ---
 
-## 실행 방법 (Quick Start)
+## 실행 방법 (자세히)
 
 ```bash
-# 1) 로컬 정적 서버로 바로 열기 (별도 빌드 단계 없음 — 정적 HTML/JSON)
+# 1) 로컬 정적 서버로 바로 열기 (별도 빌드 단계 없음 — 정적 HTML/CSS/JS/JSON)
 cd yeokjeon-receipt
 python3 -m http.server 8000
-# 브라우저: http://localhost:8000/
+# 브라우저: http://localhost:8000/   → 첫 화면이 '계산대 앞 10초 구매판정 영수증' 카드 1장
 # 카테고리 시트 예: http://localhost:8000/c/products-beauty-base-makeup.html
 
 # 2) GenRank.com API v2 스냅샷 동기화 (키는 환경변수로만 전달, 파일·로그에 기록하지 않음)
@@ -36,11 +49,14 @@ GENRANK_API_KEY=... python3 scripts/sync_genrank.py --out data
 # 3) 정적 페이지(157)·실측 통계(insights.json)·index.html 정적 블록·sitemap 재생성 (외부 API 호출 없음, idempotent)
 python3 scripts/build_static_pages.py
 
-# 4) 오류·빈 결과 상태 UI 확인용 로컬 훅
-#    http://localhost:8000/?debug_state=error    → 오류 안내 + '다시 불러오기'
-#    http://localhost:8000/?debug_state=empty    → 빈 결과 안내 + '필터 초기화'
+# 4) 상태 UI 확인용 로컬 훅 (index.html 첫 HTML에는 '계산 중' 문구 0건)
+#    http://localhost:8000/?debug_state=error     → 로딩 실패 안내 + '다시 불러오기'
+#    http://localhost:8000/?debug_state=empty     → 검색 0건 빈 결과 안내 + '필터 초기화'
+#    http://localhost:8000/?debug_state=fx_error  → 환율(fx.json) 실패 폴백 안내 (내장 ECB 환율 사용)
 ```
 
+- **첫 화면 구조(v3)** — 히어로 3줄 + 상태 1줄 → 영수증 카드 1장(상품 선택/빠른 검색 → 일본 현지가(¥)·한국 구매가(₩) → 사라/말아라 스탬프 + 손익분기 ¥ + 일본 단독 대체 후보 1개 + 구매처 검색/캐리어 담기). 교차 근거·대체품 비교·실측 발견·157개 도감·157개 색인은 `<details>` 접힘 안에 원문 그대로 두어 정적 크롤러가 모두 읽습니다.
+- **상태 UI (`app.js` 최상단 `STATUS_UI`)** — `loading` → 5초 경과 시 `slow` → `ready` 컴팩트 1줄 / 검색 0건 `empty`(#emptySearchState + 필터 초기화) / 요청 실패·15초 타임아웃 `error`(#errorRetryState + 다시 불러오기, AbortController) / `fx-fail`(#fxFallbackNote, `data/fx.json` 실패 시 `data/catalog.json` 내장 ECB 환율로 계산). 개발자용 재현 링크는 페이지 하단 '상태 확인'에 있습니다.
 - **GitHub Actions 주간 자동 갱신** — `.github/workflows/weekly-sync.yml`이 저장소에 활성화되어 매주 월요일 03:00 UTC(`cron: '0 3 * * 1'`)와 수동 실행(`workflow_dispatch`)으로 `scripts/sync_genrank.py --out data` → `scripts/build_static_pages.py` → 변경이 있을 때만 자동 커밋·푸시를 실행합니다. 저장소 Settings → Secrets and variables → Actions에 `GENRANK_API_KEY`를 등록하면 켜지고, **미설정이면 오류 없이 건너뜁니다(graceful skip)**. (기존 `top10` 157개 상세는 `sync_genrank.py`가 보존하며, 새 주 `top10` 재수집은 `--top10` 인자로 지정합니다.)
 - **데이터 무변조** — `build_static_pages.py`는 `data/catalog.json`·`data/fx.json`을 읽기 전용 입력으로만 쓰고 수정하지 않습니다. 실제로 바뀌는 파일은 `c/*.html`, `sitemap.xml`, `data/insights.json`, `index.html` 마커 블록뿐입니다.
 - **요구 사항** — Python 3.10+ 표준 라이브러리만 사용(추가 설치 패키지 없음).
@@ -62,7 +78,11 @@ python3 scripts/build_static_pages.py
 
 ## 기능
 
-### 01 · 실구매·리펀드 계산기
+### 01 · 계산대 앞 10초 구매판정 영수증 (첫 화면 = 카드 1장)
+- 첫 화면은 **영수증 카드 1장**뿐입니다: 히어로 3줄(`역전영수증` + `계산대 앞 10초 판정 — 일본에서만 뜨는 물건인지, 지금 살지.`) → 상품 검색(`#quickPick`: 품목·브랜드명 입력 → 후보 선택 시 바로 재판정) → 일본 현지가(¥)·한국 구매가(₩) → 사라/말아라 스탬프 + 손익분기 ¥ + 일본 단독 대체 후보 1개(GenRank 직링크) + 구매처 검색(돈키호테·라쿠텐·네이버쇼핑·쿠팡)/캐리어 담기.
+- **역수입 역전 팩트** — 현재 카테고리의 실제 1위·단독 관측 후보·손익분기 ¥을 조합한 한 줄(예: `AI가 일본에서 1위로 민 쿠션이 사실 한국 브랜드(TIRTIR) · 지금 일본가 ¥2,657 이하면 역수입 이득!`). 측정 주·버전 차이와 표기 매칭 기준 고지는 1줄 미세 문구로 유지합니다.
+- **재방문 바** — `내 캐리어에 담기 ($0/$800)` · `출국 .ics 알림` · `이번 주 변동 체크` · `공유 카드`(미리보기·복사).
+- **접힘 섹션** — 교차 순위 근거·대체품 비교·구매처 검색(`detailsResearch`), 데이터·기준·상태 확인(`detailsData`), 실측 발견(`detailsInsights`), 157개 도감(`detailsCatalog`), 157개 정적 색인(`detailsDirectory`)은 네이티브 `<details>` 안에 원문 그대로 두어 첫 화면을 비우고 정적 크롤러는 그대로 읽습니다.
 - 입력: 일본 매장가(세전 ¥) / 한국 구매가(₩) / 같은 매장·같은 날 합계(세전 ¥) / 총 입국 구매액(USD, 기본 면세 $800)
 - 조건: 소비세 **10%(일반·화장품)** 또는 **8%(주류 제외 식품·음료)**, **출국 전 미개봉 유지** 또는 **여행 중 개봉·사용 예정**
 - 환율: ECB 기준환율(2026-12-24, 100 JPY = 824.16원)을 기본값으로 두고 **직접 조정 가능**·기본값 복원 버튼
@@ -75,7 +95,7 @@ python3 scripts/build_static_pages.py
 - **교차 순위 근거 박스** — 157개 카테고리 선택(`#catSelect`)으로 그 카테고리의 실제 KO↔JA TOP10 브랜드 일치(X/10), 1위 일치/불일치, KO 1위·JA 1위 비교, KO 전주 대비 순위 변동, ‘일본 TOP10에만 관측 후보’와 GenRank KO/JA 원본 직링크를 바로 조회합니다.
 - **대체품 발견 (일본 TOP10 비교 영수증)** — 판정 아래 `대체품 발견` 섹션에서 같은 카테고리의 일본 TOP10 단독 관측 후보(기본 예시: 베이스 메이크업 JA 1위 **TIRTIR**)를 원래 후보(한국 AI 1위)와 나란히 비교하고 **손익분기 일본 세전가**(현재 입력 기준 ¥2,657 이하이면 일본 구매 유리, 환급 불가 시 ¥2,416)를 계산합니다. 가격은 두 후보에 같은 입력가를 적용한 시뮬레이션입니다.
 - **다음 행동 바(Next Action)** — 판정 직후 ① 일본 구매처 검색(돈키호테·라쿠텐·아마존JP·Google 쇼핑, 카테고리·후보명 동적 검색어) ② 한국 최저가 비교(네이버쇼핑·쿠팡·올리브영) ③ 내 장바구니에 담기($800 누적) ④ 공항 리펀드 체크리스트 & .ics 알림 ⑤ 영수증 판정 복사·공유 링크. 외부 검색 링크는 모두 `target="_blank" rel="noopener noreferrer"`입니다.
-- **상태 UI (안정성)** — `#dataStatusBanner`(loading / loading-slow 5초 / ready / empty / error), `#emptySearchState`(검색 0건 + 필터 초기화), `#errorRetryState`(오류 안내 + `다시 불러오기`), fetch 타임아웃 15초(AbortController), `?debug_state=error|empty` 로컬 확인 훅.
+- **상태 UI (안정성)** — `app.js` 최상단 `STATUS_UI`: `#dataStatusBanner`(loading / 5초 경과 slow / ready 1줄 / empty / error), `#emptySearchState`(검색 0건 + `필터 초기화`), `#errorRetryState`(오류 안내 + `다시 불러오기`), `#fxFallbackNote`(fx.json 실패 폴백 안내), fetch 타임아웃 15초(AbortController), `?debug_state=error|empty|fx_error` 로컬 확인 훅. 오류 재현 링크는 페이지 하단 '상태 확인'과 README 상단에 있습니다.
 
 ### 02 · 한·일 AI 추천 교차 도감 (157개)
 - 키워드 검색(한국어·日本語·English·브랜드명) + 대분류 필터(뷰티·향수·패션·전자·식품·음료·건강·생활·키즈·반려·기타)
@@ -190,7 +210,8 @@ GET https://www.genrank.com/api/v2/categories/{key}/rankings?language=ja&limit=1
 ## 아키텍처
 
 ```
-index.html                 정적 단일 페이지(인라인 CSS/JS, 외부 CDN·추적 스크립트 0건) — 첫 HTML에 정적 판정·실측 발견·장바구니 구조·157개 카테고리 색인 포함
+index.html                 정적 진입 페이지 — 히어로·영수증 카드·접힘 섹션·첫 HTML 정적 판정·실측 발견·장바구니 구조·157개 카테고리 색인 포함 (외부 CSS/CDN·추적 스크립트 0건, 상태 UI는 app.js)
+app.js                     클라이언트 로직 분리 파일 — 최상단 STATUS_UI(loading/slow/empty/error/fx-fail) + 빠른 품목 검색·calc·장바구니·.ics·도감
 c/{key}.html               157개 정적 카테고리 페이지 (교차 관측·원본 링크 포함, scripts/build_static_pages.py 생성, JS 없이 읽힘)
 data/catalog.json          GenRank.com API v2 응답 스냅샷 157개 카테고리 (순위·브랜드 수·신호·TOP 10 상세, 빌더는 읽기 전용)
 data/insights.json         전수 실측 집계 (1위 표기 일치율·TOP10 교차 일치·일본 단독 후보·한쪽 AI 전용 브랜드·급상승, build_static_pages.py 생성)
@@ -235,7 +256,7 @@ python3 scripts/build_static_pages.py
 # index.html 색인 주입만 생략: --no-index
 ```
 
-`index.html`의 마커 블록 7곳(`STATIC_DIRECTORY`, `STATIC_INSIGHTS`, `STATIC_VERDICT`, `STATIC_RULE`, `STATIC_CROSS`, `STATIC_ALT`, `STATIC_ACTIONS`)이 자동 치환되며, 같은 입력이면 두 번 돌려도 같은 바이트(idempotent)입니다. 카테고리 원본 링크는 catalog.json의 `ko.url`/`ja.url` 검증 형식(`/ko-kr/c/{key}`, `/ja-jp/c/{key}`)을 쓰고, 브랜드 링크는 `/ko-kr/e/{slug}`, `/ja-jp/e/{slug}` 형식이 검증될 때만 생성합니다. `index.html` 첫 HTML에는 157개 카테고리 각각의 GenRank KO/JA 카테고리 직링크가 들어갑니다.
+`index.html`의 마커 블록 7곳(`STATIC_DIRECTORY`, `STATIC_INSIGHTS`, `STATIC_VERDICT`, `STATIC_RULE`, `STATIC_CROSS`, `STATIC_ALT`, `STATIC_ACTIONS`)이 자동 치환되며, 같은 입력이면 두 번 돌려도 같은 바이트(idempotent)입니다. `catSelect`의 157개 `<option>`은 첫 HTML에는 기본 카테고리 1개만 두고 `app.js`가 `catalog.json`으로 채웁니다(중복 블록 감소). 카테고리 원본 링크는 catalog.json의 `ko.url`/`ja.url` 검증 형식(`/ko-kr/c/{key}`, `/ja-jp/c/{key}`)을 쓰고, 브랜드 링크는 `/ko-kr/e/{slug}`, `/ja-jp/e/{slug}` 형식이 검증될 때만 생성합니다. `index.html` 첫 HTML에는 157개 카테고리 각각의 GenRank KO/JA 카테고리 직링크가 들어갑니다.
 
 ### 로컬 실행
 
@@ -251,6 +272,7 @@ python3 -m http.server 8000
 ```
 .
 ├── index.html
+├── app.js                    클라이언트 로직 (최상단 STATUS_UI — loading/slow/empty/error/fx-fail)
 ├── c/                        157개 정적 카테고리 페이지 (*.html)
 ├── assets/
 │   └── og-yeokjeon-receipt.png
