@@ -1,4 +1,6 @@
 # 역전영수증 (Yeokjeon Receipt) — all crawlers, including major AI search bots, are allowed.
+# Note: this file is served at /yeokjeon-receipt/robots.txt (GitHub Pages project site).
+# The domain root robots.txt (https://berserksts787-pixel.github.io/robots.txt) is outside this project's control.
 User-agent: *
 Allow: /
 

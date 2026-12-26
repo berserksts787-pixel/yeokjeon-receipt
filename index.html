@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>역전영수증 · 한·일 AI 쇼핑 & 공항 리펀드 판정기</title>
-<meta name="description" content="한국·일본 AI 추천 브랜드(GenRank.com API v2)와 2026-11-01 일본 리펀드제, 한국 관세청고시 제2026-16호를 묶어 한국에서 살지 일본에서 사 올지, 공항에서 환급을 놓치지 않는지 계산하는 정적 웹앱.">
+<meta name="description" content="한국·일본 AI 추천 브랜드(GenRank.com API v2 응답 스냅샷) 157개 카테고리와 2026-11-01 일본 리펀드제, 한국 관세청고시 제2026-16호를 묶어 한국에서 살지 일본에서 사 올지, 공항에서 환급을 놓치지 않는지 계산하는 정적 웹앱. AI 모델 추천 순위이며 판매량·품질 순위가 아닙니다.">
 <meta property="og:title" content="역전영수증 (Yeokjeon Receipt) · KO↔JP AI Shopping & Airport Refund Check">
 <meta property="og:description" content="한·일 AI 추천 교차 도감 157개 카테고리 + 2026-11-01 일본 리펀드제·한국 휴대품 면세 계산기.">
 <meta property="og:type" content="website">
@@ -27,7 +27,7 @@
   "@type": "WebApplication",
   "name": "역전영수증",
   "alternateName": ["Yeokjeon Receipt", "역전영수증 · 한·일 AI 쇼핑 & 공항 리펀드 판정기"],
-  "description": "한국·일본 AI 추천 브랜드(GenRank.com API v2) 157개 카테고리의 TOP 10을 나란히 비교하고, 2026-11-01 일본 리펀드제와 한국 관세청고시 제2026-16호(휴대품 면세 $800)를 묶어 한국에서 살지 일본에서 사 올지, 공항에서 환급을 놓치지 않는지 계산하는 무료 정적 웹앱.",
+  "description": "한국·일본 AI 추천 브랜드(GenRank.com API v2 응답 스냅샷, 실시간 API 호출 아님) 157개 카테고리의 TOP 10을 나란히 비교하고, 2026-11-01 일본 리펀드제와 한국 관세청고시 제2026-16호(휴대품 면세 $800)를 묶어 한국에서 살지 일본에서 사 올지, 공항에서 환급을 놓치지 않는지 계산하는 무료 정적 웹앱. AI 모델 추천 순위이며 판매량·품질 순위가 아닙니다.",
   "url": "https://berserksts787-pixel.github.io/yeokjeon-receipt/",
   "image": "https://berserksts787-pixel.github.io/yeokjeon-receipt/assets/og-yeokjeon-receipt.png",
   "applicationCategory": "TravelApplication",
@@ -300,6 +300,30 @@
   }
   .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  /* ---------- static summary / disclosures ---------- */
+  .static-summary {
+    margin: 10px 0 0; padding: 8px 10px; border: 1px dashed var(--line); background: var(--paper);
+    font-family: var(--mono); font-size: 11px; line-height: 1.6; color: #2F2B25; word-break: keep-all;
+  }
+  .static-summary a { font-weight: 700; }
+  .receipt-disc {
+    margin: 8px 0 0; padding: 8px 10px; border: 1px dashed var(--ink); background: var(--paper);
+    font-family: var(--mono); font-size: 11px; font-weight: 700; line-height: 1.55; color: #2F2B25; word-break: keep-all;
+  }
+  .vd-disc { display: inline-block; margin-top: 4px; font-size: 10.5px; color: var(--muted); }
+
+  /* ---------- static directory ---------- */
+  .directory { margin-top: 22px; }
+  .dir-lead { margin: 8px 2px 12px; font-size: 12px; line-height: 1.55; color: var(--muted); word-break: keep-all; }
+  .dir-group { background: var(--sheet); border: 1.5px solid var(--ink); padding: 10px 14px 12px; margin: 0 0 10px; }
+  .dir-group h3 { margin: 0 0 6px; font-size: 14px; font-weight: 800; display: flex; align-items: baseline; gap: 6px; }
+  .dir-group h3 small { font-family: var(--mono); font-size: 10.5px; font-weight: 400; color: var(--muted); }
+  .dir-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 6px; }
+  .dir-list li { display: inline-flex; align-items: baseline; gap: 4px; border-bottom: 1px dotted var(--line); padding: 3px 2px; }
+  .dir-list a { font-size: 12.5px; font-weight: 700; text-decoration: none; }
+  .dir-list a:hover { border-bottom: 1px solid var(--ink); }
+  .dir-ja { font-size: 10.5px; color: var(--muted); }
 </style>
 </head>
 <body>
@@ -314,6 +338,7 @@
       <p class="roman">YEOKJEON RECEIPT</p>
       <p class="lead">한국·일본 AI 인덱스가 각각 추천한 브랜드와 <strong>2026-11-01 개정 일본 리펀드제·한국 휴대품 면세 규정</strong>을 붙여, 한국에서 살지 일본서 사 올지 바로 판정합니다.</p>
       <span class="notice">일본 면세: 2026-11-01부터 매장 즉시 면세 → 출국 시 공항 환급(리펀드) 방식</span>
+      <p class="static-summary" id="staticSummary">정적 요약 — 한국·일본 AI 추천 <strong>157개 카테고리</strong> TOP 10 비교와 공항 리펀드·세관 판정 계산기. 기준일: ko 2026-12-20 주간 v7.2 · ja 2026-11-29 월간 v6.1 캐시(실시간 API 호출이 아닌 GenRank.com API v2 응답 스냅샷). ※ 예시 가격은 시뮬레이션입니다 · AI 모델 추천 순위이며 판매량·품질 순위가 아닙니다 · 데이터 출처: GenRank.com · <a href="#staticDirectory">전체 카테고리 색인 157</a></p>
       <div class="fx-row">
         <div class="fx-item"><span class="k">100 JPY</span><span class="v" id="fxHero">—</span></div>
         <div class="fx-item"><span class="k">1 USD</span><span class="v" id="usdHero">—</span></div>
@@ -379,6 +404,7 @@
         <button type="button" class="cta solid" id="copyVerdict">영수증 판정 복사</button>
         <button type="button" class="cta ghost" id="copyLink">공유 링크 복사</button>
       </div>
+      <p class="receipt-disc" id="receiptDisc">※ 예시 가격은 시뮬레이션입니다. · 기준일: ko 2026-12-20 주간 v7.2 · ja 2026-11-29 월간 v6.1 캐시 · AI 모델 추천 순위이며 판매량·품질 순위가 아닙니다. · 데이터 출처: GenRank.com</p>
       <p class="fineprint">* 예상 환급액은 세전가 × 소비세율(10% 또는 주류 제외 식품·음료 8%)의 단순 추정치입니다. 실제 환급액·수수료·환율·세관 판정에 따라 달라집니다.</p>
     </section>
   </div>
@@ -400,7 +426,7 @@
       <button type="button" class="toggle" id="tgTop10" aria-pressed="false">TOP 10 상세 있는 것만</button>
       <span class="toggle-note" id="top10Note" aria-live="polite"></span>
     </div>
-    <div class="legend">역전 = 한쪽 TOP 3에 다른 나라 브랜드(키워드 사전 기준) · 공통 = 양쪽 TOP 3 이름의 토큰 겹침 · 순위·브랜드 수는 GenRank.com 실측값</div>
+    <div class="legend">역전 = 한쪽 TOP 3에 다른 나라 브랜드(키워드 사전 기준) · 공통 = 양쪽 TOP 3 이름의 토큰 겹침 · 순위·브랜드 수는 GenRank.com 실측값(API v2 응답 스냅샷) · 역전·공통 신호는 토큰·키워드 사전 기반 참고 표시이며 브랜드 국적 전수 판정이나 품질·판매 순위가 아닙니다.</div>
     <div id="catList"></div>
     <div id="listFoot"></div>
   </section>
@@ -436,12 +462,58 @@
         <li>환율: ECB 기준환율(frankfurter.dev), <span id="fxDateNote">2026-12-24</span> · 계산기에서 직접 조정할 수 있습니다.</li>
         <li>한·일 카테고리 슬러그 622개 1:1 일치 중, 양쪽 모두 브랜드가 있는 쇼핑 카테고리 157개를 수록. 157개 전부 KO·JA TOP 10(4–10위) 상세 포함.</li>
         <li>대표 16개 카테고리의 교차 메모·규정 주의는 수동 검수 메모이고, 그 밖의 규정 문구는 유형별 기본 안내입니다.</li>
+        <li>실시간 API 호출이 아닌 <strong>GenRank.com API v2 응답 스냅샷</strong>입니다. 실제 사용 경로: <code>GET https://www.genrank.com/api/v2/categories?language=ko|ja&amp;limit=1000</code>, <code>GET https://www.genrank.com/api/v2/categories/{key}/rankings?language=ko|ja&amp;limit=10</code>. 기준일: ko 2026-12-20 주간 v7.2 / ja 2026-11-29 월간 v6.1 캐시. 동기화 <code>scripts/sync_genrank.py</code> · 정적 페이지 생성 <code>scripts/build_static_pages.py</code>.</li>
+        <li>역전·공통 교차 신호는 토큰·키워드 사전 기반 참고 표시이며, 브랜드 국적 전수 판정이나 품질·판매 순위가 아닙니다.</li>
+        <li>AI 모델 추천 순위이며 판매량·품질 순위가 아닙니다. 예시 가격은 시뮬레이션입니다. 데이터 출처: GenRank.com.</li>
       </ul>
     </div>
   </details>
 
+  <!-- STATIC_DIRECTORY:START -->
+  <section id="staticDirectory" class="directory" aria-labelledby="dirTitle">
+    <div class="list-head">
+      <h2 id="dirTitle">03 · 전체 카테고리 정적 색인</h2>
+      <span>157개 카테고리 · JS 없이 열리는 카테고리 시트</span>
+    </div>
+    <p class="dir-lead">한·일 AI 추천 157개 카테고리를 대분류별로 정리했습니다. 각 링크는 JavaScript 없이도 읽히는 정적 HTML 페이지로 연결되며, 한국·일본 TOP 10 실측 표와 측정 주·기준일을 담고 있습니다. AI 모델 추천 순위이며 판매량·품질 순위가 아닙니다. · 데이터 출처: GenRank.com · ko 2026-12-20 주간 v7.2 / ja 2026-11-29 월간 v6.1 캐시 · 예시 가격은 시뮬레이션입니다.</p>
+    <div class="dir-group">
+      <h3>뷰티 <small>23</small></h3>
+      <ul class="dir-list"><li><a href="c/products-beauty-base-makeup.html">베이스 메이크업</a><span class="dir-ja">ベースメイク</span></li><li><a href="c/products-beauty-nails.html">네일 케어</a><span class="dir-ja">ネイル</span></li><li><a href="c/products-beauty-toner.html">토너 및 패드</a><span class="dir-ja">化粧水・トナーパッド</span></li><li><a href="c/products-beauty-haircare.html">헤어케어</a><span class="dir-ja">ヘアケア</span></li><li><a href="c/products-beauty-serum.html">세럼 및 앰플</a><span class="dir-ja">美容液</span></li><li><a href="c/products-beauty-lip.html">립 메이크업</a><span class="dir-ja">リップメイク</span></li><li><a href="c/products-beauty-suncare.html">선케어 및 자외선 차단제</a><span class="dir-ja">日焼け止め</span></li><li><a href="c/products-beauty-oral.html">구강 케어</a><span class="dir-ja">オーラルケア</span></li><li><a href="c/products-beauty-mens.html">남성 화장품</a><span class="dir-ja">メンズスキンケア</span></li><li><a href="c/products-beauty-derma.html">더마 및 트러블 케어</a><span class="dir-ja">ドクターズコスメ・肌荒れケア</span></li><li><a href="c/products-beauty-scalp.html">두피 및 탈모 케어</a><span class="dir-ja">頭皮・薄毛ケア</span></li><li><a href="c/products-beauty-masks.html">마스크팩</a><span class="dir-ja">シートマスク・パック</span></li><li><a href="c/products-beauty-makeup.html">메이크업</a><span class="dir-ja">メイクアップ</span></li><li><a href="c/products-beauty-grooming.html">면도 및 그루밍</a><span class="dir-ja">シェービング・ムダ毛ケア</span></li><li><a href="c/products-beauty-bath.html">배스 및 바디케어</a><span class="dir-ja">ボディケア・入浴剤</span></li><li><a href="c/products-beauty-devices.html">뷰티 디바이스 및 스타일링 기기</a><span class="dir-ja">美容家電・美顔器</span></li><li><a href="c/products-beauty.html">뷰티 및 퍼스널케어</a><span class="dir-ja">コスメ・美容</span></li><li><a href="c/products-beauty-feminine.html">생리대 및 여성용품</a><span class="dir-ja">生理用品・フェムケア</span></li><li><a href="c/products-beauty-skincare.html">스킨케어</a><span class="dir-ja">スキンケア</span></li><li><a href="c/products-beauty-eye-makeup.html">아이 메이크업</a><span class="dir-ja">アイメイク</span></li><li><a href="c/products-beauty-inner.html">이너뷰티</a><span class="dir-ja">インナービューティー（美容サプリ・ドリンク）</span></li><li><a href="c/products-beauty-moisturizer.html">크림 및 로션</a><span class="dir-ja">乳液・クリーム</span></li><li><a href="c/products-beauty-cleansing.html">클렌징</a><span class="dir-ja">クレンジング・洗顔</span></li></ul>
+    </div>
+    <div class="dir-group">
+      <h3>향수 <small>1</small></h3>
+      <ul class="dir-list"><li><a href="c/products-beauty-fragrance.html">향수</a><span class="dir-ja">香水・フレグランス</span></li></ul>
+    </div>
+    <div class="dir-group">
+      <h3>패션 <small>15</small></h3>
+      <ul class="dir-list"><li><a href="c/products-fashion-bags.html">핸드백 및 지갑</a><span class="dir-ja">バッグ・財布</span></li><li><a href="c/products-fashion-golfwear.html">골프웨어</a><span class="dir-ja">ゴルフウェア</span></li><li><a href="c/products-fashion-eyewear.html">선글라스 및 안경</a><span class="dir-ja">メガネ・サングラス</span></li><li><a href="c/products-fashion-watches.html">시계</a><span class="dir-ja">腕時計</span></li><li><a href="c/products-fashion-shoes.html">신발 및 스니커즈</a><span class="dir-ja">靴・スニーカー</span></li><li><a href="c/products-fashion-outerwear.html">아우터 및 재킷</a><span class="dir-ja">アウター・ジャケット</span></li><li><a href="c/products-fashion-activewear.html">애슬레저 및 운동복</a><span class="dir-ja">スポーツウェア・アスレジャー</span></li><li><a href="c/products-fashion-underwear.html">언더웨어 및 베이직</a><span class="dir-ja">下着・インナー</span></li><li><a href="c/products-fashion-suits.html">정장 및 와이셔츠</a><span class="dir-ja">スーツ・ワイシャツ</span></li><li><a href="c/products-fashion-jewelry.html">주얼리</a><span class="dir-ja">ジュエリー</span></li><li><a href="c/products-fashion-denim.html">청바지 및 데님</a><span class="dir-ja">ジーンズ・デニム</span></li><li><a href="c/products-fashion-luggage.html">캐리어 및 여행가방</a><span class="dir-ja">スーツケース・旅行かばん</span></li><li><a href="c/products-fashion-casual.html">캐주얼 의류</a><span class="dir-ja">カジュアルウェア</span></li><li><a href="c/products-fashion.html">패션 및 의류</a><span class="dir-ja">ファッション・アパレル</span></li><li><a href="c/products-fashion-accessories.html">패션 잡화</a><span class="dir-ja">ファッション小物</span></li></ul>
+    </div>
+    <div class="dir-group">
+      <h3>전자 <small>19</small></h3>
+      <ul class="dir-list"><li><a href="c/products-electronics-cameras.html">카메라 및 사진</a><span class="dir-ja">カメラ</span></li><li><a href="c/products-electronics-tvs.html">TV 및 디스플레이</a><span class="dir-ja">テレビ・モニター</span></li><li><a href="c/products-electronics-gaming.html">게이밍 하드웨어</a><span class="dir-ja">ゲーム機・ゲーミング機器</span></li><li><a href="c/products-electronics-networking.html">공유기 및 네트워크 기기</a><span class="dir-ja">Wi-Fiルーター・ネットワーク機器</span></li><li><a href="c/products-electronics-drones.html">드론 및 액션캠</a><span class="dir-ja">ドローン・アクションカメラ</span></li><li><a href="c/products-electronics-phones.html">스마트폰 및 태블릿</a><span class="dir-ja">スマートフォン・タブレット</span></li><li><a href="c/products-electronics-smarthome.html">스마트홈 기기</a><span class="dir-ja">スマートホーム機器</span></li><li><a href="c/products-electronics-speakers.html">스피커 및 홈오디오</a><span class="dir-ja">スピーカー・ホームオーディオ</span></li><li><a href="c/products-electronics-audio.html">오디오 및 헤드폰</a><span class="dir-ja">イヤホン・ヘッドホン</span></li><li><a href="c/products-electronics-wearables.html">웨어러블 및 스마트워치</a><span class="dir-ja">スマートウォッチ・ウェアラブル</span></li><li><a href="c/products-electronics-storage.html">저장장치 및 메모리</a><span class="dir-ja">ストレージ・メモリー</span></li><li><a href="c/products-electronics.html">전자기기 및 가젯</a><span class="dir-ja">デジタル機器・ガジェット</span></li><li><a href="c/products-electronics-ereaders.html">전자책 리더기</a><span class="dir-ja">電子書籍リーダー</span></li><li><a href="c/products-electronics-power.html">충전기 및 보조배터리</a><span class="dir-ja">充電器・モバイルバッテリー</span></li><li><a href="c/products-electronics-computers.html">컴퓨터 및 노트북</a><span class="dir-ja">パソコン・ノートPC</span></li><li><a href="c/products-electronics-peripherals.html">키보드, 마우스 및 주변기기</a><span class="dir-ja">キーボード・マウス・PC周辺機器</span></li><li><a href="c/products-electronics-projectors.html">프로젝터 및 홈시어터</a><span class="dir-ja">プロジェクター・ホームシアター</span></li><li><a href="c/products-electronics-printers.html">프린터 및 스캐너</a><span class="dir-ja">プリンター・スキャナー</span></li><li><a href="c/products-electronics-phone-accessories.html">휴대폰 케이스 및 액세서리</a><span class="dir-ja">スマホケース・アクセサリー</span></li></ul>
+    </div>
+    <div class="dir-group">
+      <h3>식품·음료 <small>16</small></h3>
+      <ul class="dir-list"><li><a href="c/products-food-snacks.html">스낵 및 과자</a><span class="dir-ja">スナック・お菓子</span></li><li><a href="c/products-food-coffee.html">커피</a><span class="dir-ja">コーヒー</span></li><li><a href="c/products-food-instant.html">라면 및 간편식</a><span class="dir-ja">即席麺・レトルト・冷凍食品</span></li><li><a href="c/products-food-beer.html">맥주</a><span class="dir-ja">ビール</span></li><li><a href="c/products-food-water.html">생수</a><span class="dir-ja">ミネラルウォーター</span></li><li><a href="c/products-food-condiments.html">소스 및 조미료</a><span class="dir-ja">調味料・ソース</span></li><li><a href="c/products-food-breakfast.html">시리얼 및 아침식사 식품</a><span class="dir-ja">シリアル・朝食</span></li><li><a href="c/products-food.html">식품 및 음료</a><span class="dir-ja">食品・飲料</span></li><li><a href="c/products-food-frozen.html">아이스크림 및 빙과</a><span class="dir-ja">アイスクリーム</span></li><li><a href="c/products-food-energy-drinks.html">에너지 및 스포츠 음료</a><span class="dir-ja">エナジードリンク・栄養ドリンク・スポーツドリンク</span></li><li><a href="c/products-food-wine.html">와인</a><span class="dir-ja">ワイン</span></li><li><a href="c/products-food-spirits.html">위스키 및 증류주</a><span class="dir-ja">ウイスキー・スピリッツ</span></li><li><a href="c/products-food-dairy.html">유제품 및 대체유</a><span class="dir-ja">乳製品・植物性ミルク</span></li><li><a href="c/products-food-tea.html">차(티)</a><span class="dir-ja">お茶・紅茶</span></li><li><a href="c/products-food-chocolate.html">초콜릿 및 캔디</a><span class="dir-ja">チョコレート・キャンディ</span></li><li><a href="c/products-food-softdrinks.html">탄산음료 및 주스</a><span class="dir-ja">炭酸飲料・ジュース</span></li></ul>
+    </div>
+    <div class="dir-group">
+      <h3>건강·생활 <small>44</small></h3>
+      <ul class="dir-list"><li><a href="c/products-health-vitamins.html">비타민 및 영양제</a><span class="dir-ja">サプリメント・ビタミン剤</span></li><li><a href="c/products-home-furniture.html">가구</a><span class="dir-ja">家具</span></li><li><a href="c/products-health-monitors.html">가정용 건강 측정기기</a><span class="dir-ja">家庭用健康機器</span></li><li><a href="c/products-health.html">건강 및 웰빙 제품</a><span class="dir-ja">ヘルスケア・健康用品</span></li><li><a href="c/products-sports-golf.html">골프 장비</a><span class="dir-ja">ゴルフ用品</span></li><li><a href="c/products-home-tools.html">공구 및 DIY 장비</a><span class="dir-ja">工具・DIY用品</span></li><li><a href="c/products-home-air.html">공기청정기 및 냉난방 가전</a><span class="dir-ja">空気清浄機・空調家電</span></li><li><a href="c/products-sports-team.html">구기 및 팀 스포츠 장비</a><span class="dir-ja">球技・チームスポーツ用品</span></li><li><a href="c/products-home-grills.html">그릴 및 야외 조리기구</a><span class="dir-ja">バーベキューコンロ・グリル</span></li><li><a href="c/products-sports-fishing.html">낚시 장비</a><span class="dir-ja">釣り具</span></li><li><a href="c/products-health-vision.html">눈 및 시력 관리 용품</a><span class="dir-ja">アイケア用品</span></li><li><a href="c/products-home-appliances-major.html">대형 가전</a><span class="dir-ja">大型家電（白物家電）</span></li><li><a href="c/products-sports-racquet.html">라켓 스포츠 장비</a><span class="dir-ja">ラケットスポーツ用品</span></li><li><a href="c/products-sports-running.html">러닝화 및 러닝 장비</a><span class="dir-ja">ランニングシューズ・ランニング用品</span></li><li><a href="c/products-health-massage.html">마사지 및 리커버리 기기</a><span class="dir-ja">マッサージ機器</span></li><li><a href="c/products-home-mattresses.html">매트리스</a><span class="dir-ja">マットレス</span></li><li><a href="c/products-health-hearing.html">보청기</a><span class="dir-ja">補聴器・集音器</span></li><li><a href="c/products-home-bidets.html">비데</a><span class="dir-ja">温水洗浄便座</span></li><li><a href="c/products-home-cleaning.html">세제 및 청소용품</a><span class="dir-ja">洗剤・掃除用品</span></li><li><a href="c/products-home-appliances-small.html">소형 주방가전</a><span class="dir-ja">キッチン家電</span></li><li><a href="c/products-home-storage.html">수납 및 정리용품</a><span class="dir-ja">収納・整理用品</span></li><li><a href="c/products-health-sleep.html">수면 용품</a><span class="dir-ja">睡眠グッズ</span></li><li><a href="c/products-sports-water.html">수상 스포츠 장비</a><span class="dir-ja">マリンスポーツ・水泳用品</span></li><li><a href="c/products-health-hangover.html">숙취해소제</a><span class="dir-ja">二日酔い対策</span></li><li><a href="c/products-sports-winter.html">스키 및 스노보드 장비</a><span class="dir-ja">スキー・スノーボード用品</span></li><li><a href="c/products-sports.html">스포츠 및 아웃도어 장비</a><span class="dir-ja">スポーツ・アウトドア用品</span></li><li><a href="c/products-health-sports-nutrition.html">스포츠 영양 보충제</a><span class="dir-ja">プロテイン・スポーツサプリ</span></li><li><a href="c/products-home-tableware.html">식기 및 드링크웨어</a><span class="dir-ja">食器・水筒・弁当箱</span></li><li><a href="c/products-home-bath-fixtures.html">욕실 수전 및 샤워기</a><span class="dir-ja">水栓・シャワーヘッド</span></li><li><a href="c/products-health-otc.html">일반의약품 및 상비약</a><span class="dir-ja">市販薬・常備薬</span></li><li><a href="c/products-sports-cycling.html">자전거 및 사이클링 장비</a><span class="dir-ja">自転車・サイクル用品</span></li><li><a href="c/products-home-water-purifiers.html">정수기</a><span class="dir-ja">浄水器・ウォーターサーバー</span></li><li><a href="c/products-home-garden.html">정원 및 원예용품</a><span class="dir-ja">ガーデニング・園芸用品</span></li><li><a href="c/products-home-cookware.html">조리도구 및 베이킹용품</a><span class="dir-ja">調理器具（鍋・フライパン・包丁）</span></li><li><a href="c/products-home-lighting.html">조명</a><span class="dir-ja">照明</span></li><li><a href="c/products-home-vacuums.html">청소기 및 로봇청소기</a><span class="dir-ja">掃除機・ロボット掃除機</span></li><li><a href="c/products-home-bedding.html">침구 및 타월</a><span class="dir-ja">寝具・タオル</span></li><li><a href="c/products-sports-camping.html">캠핑 및 등산 장비</a><span class="dir-ja">キャンプ・登山用品</span></li><li><a href="c/products-home-coffee-machines.html">커피머신</a><span class="dir-ja">コーヒーメーカー・エスプレッソマシン</span></li><li><a href="c/products-health-contacts.html">콘택트렌즈</a><span class="dir-ja">コンタクトレンズ</span></li><li><a href="c/products-home-decor.html">홈 데코 및 인테리어 소품</a><span class="dir-ja">インテリア雑貨・ホームデコ</span></li><li><a href="c/products-home.html">홈 및 리빙</a><span class="dir-ja">住まい・暮らし</span></li><li><a href="c/products-sports-fitness.html">홈트레이닝 및 피트니스 기구</a><span class="dir-ja">ホームジム・フィットネス器具</span></li><li><a href="c/products-home-paper.html">화장지 및 키친타월</a><span class="dir-ja">トイレットペーパー・ティッシュ</span></li></ul>
+    </div>
+    <div class="dir-group">
+      <h3>키즈·반려 <small>25</small></h3>
+      <ul class="dir-list"><li><a href="c/products-baby-dolls.html">인형 및 피규어</a><span class="dir-ja">人形・ぬいぐるみ・フィギュア</span></li><li><a href="c/products-baby-educational-toys.html">교육용 및 STEM 완구</a><span class="dir-ja">知育玩具・STEM玩具</span></li><li><a href="c/products-baby-diapering.html">기저귀 및 물티슈</a><span class="dir-ja">おむつ・おしりふき</span></li><li><a href="c/products-pets-dog-food.html">강아지 사료 및 간식</a><span class="dir-ja">ドッグフード・犬用おやつ</span></li><li><a href="c/products-pets-cat-food.html">고양이 사료 및 간식</a><span class="dir-ja">キャットフード・猫用おやつ</span></li><li><a href="c/products-pets-health.html">반려동물 건강 및 영양제</a><span class="dir-ja">ペットの健康・サプリメント</span></li><li><a href="c/products-pets-grooming.html">반려동물 미용용품</a><span class="dir-ja">ペットのお手入れ用品</span></li><li><a href="c/products-pets.html">반려동물 용품</a><span class="dir-ja">ペット用品</span></li><li><a href="c/products-pets-toys.html">반려동물 장난감</a><span class="dir-ja">ペット用おもちゃ</span></li><li><a href="c/products-pets-beds.html">반려동물 하우스, 이동장 및 배변용품</a><span class="dir-ja">ペットベッド・キャリー・トイレ用品</span></li><li><a href="c/products-baby-safety.html">베이비 모니터 및 안전용품</a><span class="dir-ja">ベビーモニター・安全グッズ</span></li><li><a href="c/products-baby.html">베이비 및 키즈</a><span class="dir-ja">ベビー・キッズ</span></li><li><a href="c/products-baby-care.html">베이비 스킨케어 및 목욕용품</a><span class="dir-ja">ベビースキンケア・お風呂用品</span></li><li><a href="c/products-baby-boardgames.html">보드게임 및 퍼즐</a><span class="dir-ja">ボードゲーム・パズル</span></li><li><a href="c/products-baby-formula.html">분유</a><span class="dir-ja">粉ミルク</span></li><li><a href="c/products-pets-walking.html">산책용품 및 반려견 의류</a><span class="dir-ja">犬の散歩用品・ペット服</span></li><li><a href="c/products-baby-feeding.html">수유 및 이유 용품</a><span class="dir-ja">授乳・離乳食用品</span></li><li><a href="c/products-baby-carriers.html">아기띠 및 힙시트</a><span class="dir-ja">抱っこひも</span></li><li><a href="c/products-baby-strollers.html">유모차 및 카시트</a><span class="dir-ja">ベビーカー・チャイルドシート</span></li><li><a href="c/products-baby-nursery.html">유아 가구 및 아기침대</a><span class="dir-ja">ベビーベッド・子ども家具</span></li><li><a href="c/products-baby-clothing.html">유아동 의류</a><span class="dir-ja">ベビー服・子ども服</span></li><li><a href="c/products-baby-food.html">이유식 및 유아식</a><span class="dir-ja">ベビーフード・幼児食</span></li><li><a href="c/products-baby-toys.html">장난감</a><span class="dir-ja">おもちゃ</span></li><li><a href="c/products-pets-small-pets.html">조류, 어류 및 소동물 용품</a><span class="dir-ja">小動物・鳥・観賞魚用品</span></li><li><a href="c/products-pets-tech.html">펫테크 기기</a><span class="dir-ja">ペットテック・見守り機器</span></li></ul>
+    </div>
+    <div class="dir-group">
+      <h3>기타 <small>14</small></h3>
+      <ul class="dir-list"><li><a href="c/products-vehicles-suvs.html">SUV 및 크로스오버</a><span class="dir-ja">SUV・クロスオーバー</span></li><li><a href="c/products-office-notebooks.html">노트 및 다이어리</a><span class="dir-ja">ノート・手帳</span></li><li><a href="c/products-office-desk.html">데스크 정리용품</a><span class="dir-ja">デスク周り用品</span></li><li><a href="c/products-office-art.html">미술용품</a><span class="dir-ja">画材</span></li><li><a href="c/products-office.html">사무 및 학용품</a><span class="dir-ja">文房具・オフィス用品</span></li><li><a href="c/products-vehicles-cars.html">승용차 및 세단</a><span class="dir-ja">乗用車（コンパクトカー・セダン）</span></li><li><a href="c/products-music.html">악기</a><span class="dir-ja">楽器</span></li><li><a href="c/products-vehicles-motorcycles.html">오토바이 및 스쿠터</a><span class="dir-ja">バイク・スクーター</span></li><li><a href="c/products-vehicles-micromobility.html">전기자전거 및 전동킥보드</a><span class="dir-ja">電動アシスト自転車・電動キックボード</span></li><li><a href="c/products-vehicles-ev.html">전기차</a><span class="dir-ja">電気自動車（EV）</span></li><li><a href="c/products-vehicles.html">차량 및 교통</a><span class="dir-ja">自動車・乗り物</span></li><li><a href="c/products-vehicles-accessories.html">차량용품 및 블랙박스</a><span class="dir-ja">カー用品・ドライブレコーダー</span></li><li><a href="c/products-vehicles-tires.html">타이어 및 휠</a><span class="dir-ja">タイヤ・ホイール</span></li><li><a href="c/products-office-pens.html">펜 및 필기구</a><span class="dir-ja">ペン・筆記具</span></li></ul>
+    </div>
+  </section>
+  <!-- STATIC_DIRECTORY:END -->
+
   <footer>
-    데이터 출처: <a href="https://www.genrank.com" target="_blank" rel="noopener noreferrer">GenRank.com</a> API v2 (ko 2026-12-20 주간 v7.2 / ja 2026-11-29 월간 v6.1 · 주기·버전 차이로 각 인덱스 순위 병기)<br>
+    데이터 출처: <a href="https://www.genrank.com" target="_blank" rel="noopener noreferrer">GenRank.com</a> API v2 (ko 2026-12-20 주간 v7.2 / ja 2026-11-29 월간 v6.1 · 주기·버전 차이로 각 인덱스 순위 병기 · 실시간 API 호출이 아닌 API v2 응답 스냅샷)<br>
+    AI 모델 추천 순위이며 판매량·품질 순위가 아닙니다. 역전·공통 교차 신호는 토큰·키워드 사전 기반 참고 표시이며 브랜드 국적 전수 판정이 아닙니다.<br>
     규정: Japan Customs (2026-11-01 리펀드제) · 관세청고시 제2026-16호 (2026-04-01) · 환율: ECB via frankfurter.dev (2026-12-24)<br>
     * 예시 품목가는 시뮬레이션용이며 실제 매장가·환율·환급 대행 수수료·세관 판정에 따라 달라집니다. 본 페이지는 정보 제공용이며 법률·세무 조언이 아닙니다.<br>
     <span class="byline">Built by 영수증의뒷면 (BackOfReceipt)</span> · <a href="https://github.com/berserksts787-pixel/yeokjeon-receipt" target="_blank" rel="noopener noreferrer">GitHub 저장소 ↗</a>
@@ -592,7 +664,8 @@
     vd.innerHTML =
       '일본 실부담 ₩' + fmt(jpEffKrw) + ' (' + (eligible ? '리펀드 후 세전가' : '환급 불가 · 세금 포함가') + ')<br>' +
       '선결제 ¥' + fmt(jpTaxIn) + ' (₩' + fmt(jpTaxInKrw) + ') · 예상 환급 ¥' + fmt(refundYen) +
-      (refundYen > 0 ? ' (₩' + fmt(refundYen * fx) + ')' : '');
+      (refundYen > 0 ? ' (₩' + fmt(refundYen * fx) + ')' : '') +
+      '<br><span class="vd-disc">※ 예시 가격은 시뮬레이션 · 기준일: ko 2026-12-20 주간 v7.2 · ja 2026-11-29 월간 v6.1 캐시 · AI 모델 추천 순위이며 판매량·품질 순위가 아님</span>';
 
     var notes = [];
     var bad = false;
@@ -638,7 +711,9 @@
     lines.push('선결제 ¥' + fmt(r.jpTaxIn) + ' (₩' + fmt(r.jpTaxIn * r.fx) + ') · 예상 환급 ¥' + fmt(r.refundYen));
     lines.push($('ruleTitle').textContent + ':');
     r.notes.forEach(function (n) { lines.push('- ' + n); });
-    lines.push('데이터: GenRank.com API v2 (ko 2026-12-20 v7.2 / ja 2026-11-29 v6.1) · JP 2026-11-01 리펀드제 · KR 관세청고시 제2026-16호');
+    lines.push('데이터: GenRank.com API v2 응답 스냅샷 (ko 2026-12-20 주간 v7.2 / ja 2026-11-29 월간 v6.1) · JP 2026-11-01 리펀드제 · KR 관세청고시 제2026-16호');
+    lines.push('※ 예시 가격은 시뮬레이션입니다 · 기준일: ko 2026-12-20 주간 v7.2 · ja 2026-11-29 월간 v6.1 캐시');
+    lines.push('※ AI 모델 추천 순위이며 판매량·품질 순위가 아닙니다 · 데이터 출처: GenRank.com');
     lines.push('※ 예시 가격·단순 추정치, 실제 매장가·환율·환급 수수료·세관 판정에 따라 달라집니다.');
     lines.push(buildShareUrl());
     return lines.join('\n');
@@ -796,6 +871,7 @@
     html += '<div class="cat-meta">' + esc(it.group) + ' · 소비세 ' + Math.round(it.tax_rate * 100) + '% · KO ' + Number(it.ko.brands).toLocaleString('ko-KR') + ' / JA ' + Number(it.ja.brands).toLocaleString('ko-KR') + '</div>';
     html += '<h3>' + esc(it.name_ko) + '<span class="ja-name">' + esc(it.name_ja) + '</span><span class="en-name">' + esc(it.name_en) + '</span></h3>';
     html += '</div><div class="cat-links">';
+    html += '<a class="cat-btn" href="c/' + esc(it.key) + '.html">카테고리 시트 →</a>';
     html += '<a class="cat-btn" href="' + esc(it.ko.url) + '" target="_blank" rel="noopener noreferrer">KO 원본 ↗</a>';
     html += '<a class="cat-btn" href="' + esc(it.ja.url) + '" target="_blank" rel="noopener noreferrer">JA 원본 ↗</a>';
     html += '</div></div>';
@@ -921,9 +997,12 @@
   }
 
   function boot() {
-    fetch('./data/catalog.json', { cache: 'no-cache' })
+    var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function () { try { ctrl.abort(); } catch (e) {} }, 15000) : null;
+    fetch('./data/catalog.json', { cache: 'no-cache', signal: ctrl ? ctrl.signal : undefined })
       .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
       .then(function (data) {
+        if (timer) clearTimeout(timer);
         CATALOG = data;
         var fx = data.fx || {};
         fxBase100 = Math.round((Number(fx.jpy_to_krw) || 8.2416) * 100 * 100) / 100;
@@ -939,7 +1018,11 @@
         initCatalog();
       })
       .catch(function (err) {
-        $('catList').innerHTML = '<div class="empty"><strong>데이터를 불러오지 못했습니다</strong>data/catalog.json 파일을 확인해 주세요. (' + esc(err && err.message ? err.message : String(err)) + ')</div>';
+        if (timer) clearTimeout(timer);
+        $('catList').innerHTML = '<div class="empty"><strong>데이터를 불러오지 못했습니다</strong>data/catalog.json 파일을 확인해 주세요. (' + esc(err && err.message ? err.message : String(err)) + ')<br><button type="button" class="mini-btn" id="retryLoad" style="margin-top:10px">다시 불러오기</button></div>';
+        $('catalogMeta').textContent = '불러오기 실패 · 다시 시도해 주세요';
+        var rb = $('retryLoad');
+        if (rb) rb.addEventListener('click', function () { location.reload(); });
         initCalculator();
         calc();
       });
