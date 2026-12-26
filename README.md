@@ -33,6 +33,7 @@ python3 scripts/build_static_pages.py
 ```
 
 - **GitHub Actions 주간 자동 갱신** — `.github/workflows/weekly-sync.yml`이 매주 월요일 03:00 UTC(`cron: '0 3 * * 1'`)와 수동 실행(`workflow_dispatch`)으로 `scripts/sync_genrank.py` → `scripts/build_static_pages.py` → 변경이 있을 때만 자동 커밋·푸시를 실행합니다. 저장소 Settings → Secrets and variables → Actions에 `GENRANK_API_KEY`를 등록하면 켜지고, **미설정이면 오류 없이 건너뜁니다(graceful skip)**. 사람이 스크립트를 직접 돌리지 않아도 새 주 데이터로 정적 페이지·통계가 갱신됩니다.
+  - 이 저장소에 연결된 GitHub App 토큰에는 `workflows` 쓰기 권한이 없어 워크플로 파일을 `.github/workflows/`로 직접 푸시할 수 없었습니다. 같은 내용의 사본을 [`docs/weekly-sync.workflow.yml`](docs/weekly-sync.workflow.yml)에 보관하므로, `.github/workflows/weekly-sync.yml` 경로로 복사하거나 GitHub 웹(Add file → Create new file)에서 같은 경로에 붙여넣으면 바로 활성화됩니다.
 - **데이터 무변조** — `build_static_pages.py`는 `data/catalog.json`·`data/fx.json`을 읽기 전용 입력으로만 쓰고 수정하지 않습니다. 실제로 바뀌는 파일은 `c/*.html`, `sitemap.xml`, `data/insights.json`, `index.html` 마커 블록뿐입니다.
 - **요구 사항** — Python 3.10+ 표준 라이브러리만 사용(추가 설치 패키지 없음).
 
