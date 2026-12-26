@@ -1,0 +1,5 @@
+# 역전영수증 (Yeokjeon Receipt) — all crawlers, including major AI search bots, are allowed.
+User-agent: *
+Allow: /
+
+Sitemap: https://berserksts787-pixel.github.io/yeokjeon-receipt/sitemap.xml
