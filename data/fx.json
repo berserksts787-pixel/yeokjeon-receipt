@@ -1,0 +1,11 @@
+{
+  "base": "JPY",
+  "jpy_to_krw": 8.2416,
+  "jpy_to_usd": 0.006175,
+  "usd_to_krw": 1334.75,
+  "usd_to_jpy": 161.95,
+  "date": "2026-12-24",
+  "source": "ECB reference rates via frankfurter.dev",
+  "source_url": "https://api.frankfurter.dev/v1/latest?base=JPY&symbols=KRW,USD",
+  "fetched_at": "2026-12-26T06:36:10Z"
+}
