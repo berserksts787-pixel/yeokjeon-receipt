@@ -8,7 +8,16 @@
 
 > 정보 제공용 도구이며 법률·세무 조언이 아닙니다. 예시 품목 가격은 시뮬레이션용으로 실제 매장가·환율·환급 수수료·세관 판정에 따라 달라집니다.
 >
-> **데이터 안내** — 이 사이트는 실시간 API 호출이 아니라 **GenRank.com API v2 응답 스냅샷**(`ko 2026-12-20 주간 v7.2 / ja 2026-11-29 월간 v6.1` 캐시)으로 동작합니다. 순위는 **AI 모델 추천 순위이며 판매량·품질 순위가 아닙니다**. 역전·공통 교차 신호는 토큰·키워드 사전 기반 **참고 표시**이며, 브랜드 국적 전수 판정이나 품질·판매 순위가 아닙니다. 데이터 출처: GenRank.com.
+> **데이터 안내** — 이 사이트는 실시간 API 호출이 아니라 **GenRank.com API v2 응답 스냅샷**(`ko 2026-12-20 주간 v7.2 / ja 2026-11-29 월간 v6.1` 캐시, 157개 카테고리 × 3,140행)으로 동작합니다. 순위는 **AI 모델 추천 순위이며 판매량·품질 순위가 아닙니다**. 핵심 발견 지표는 `data/catalog.json` 전체 전수 집계값이며, 기존 도감 배지(역전·공통)는 토큰·키워드 사전 기반 보조 **참고 표시**로 구분해 표기합니다. 데이터 출처: GenRank.com.
+
+### 핵심 실측 발견 (157개 카테고리 · 3,140행 전수 집계)
+
+| 지표 | 실측값 |
+| --- | --- |
+| 한·일 AI **1위 표기 불일치** | **144 / 157개 (91.7%)** (1위 일치 13개) |
+| KO↔JA **TOP 10 평균 브랜드 일치** | **1.45 / 10개** |
+| **겹침 0건(‘별개 시장’ 후보)** | **74 / 157개 (47.1%)** |
+| **일본 TOP 10 단독 관측 후보 보유** | **150 / 157개** (표기 매칭 확인 기준, 미확인 7개) |
 
 ---
 
@@ -32,8 +41,7 @@ python3 scripts/build_static_pages.py
 #    http://localhost:8000/?debug_state=empty    → 빈 결과 안내 + '필터 초기화'
 ```
 
-- **GitHub Actions 주간 자동 갱신** — `.github/workflows/weekly-sync.yml`이 매주 월요일 03:00 UTC(`cron: '0 3 * * 1'`)와 수동 실행(`workflow_dispatch`)으로 `scripts/sync_genrank.py` → `scripts/build_static_pages.py` → 변경이 있을 때만 자동 커밋·푸시를 실행합니다. 저장소 Settings → Secrets and variables → Actions에 `GENRANK_API_KEY`를 등록하면 켜지고, **미설정이면 오류 없이 건너뜁니다(graceful skip)**. 사람이 스크립트를 직접 돌리지 않아도 새 주 데이터로 정적 페이지·통계가 갱신됩니다.
-  - 이 저장소에 연결된 GitHub App 토큰에는 `workflows` 쓰기 권한이 없어 워크플로 파일을 `.github/workflows/`로 직접 푸시할 수 없었습니다. 같은 내용의 사본을 [`docs/weekly-sync.workflow.yml`](docs/weekly-sync.workflow.yml)에 보관하므로, `.github/workflows/weekly-sync.yml` 경로로 복사하거나 GitHub 웹(Add file → Create new file)에서 같은 경로에 붙여넣으면 바로 활성화됩니다.
+- **GitHub Actions 주간 자동 갱신** — `.github/workflows/weekly-sync.yml`이 저장소에 활성화되어 매주 월요일 03:00 UTC(`cron: '0 3 * * 1'`)와 수동 실행(`workflow_dispatch`)으로 `scripts/sync_genrank.py --out data` → `scripts/build_static_pages.py` → 변경이 있을 때만 자동 커밋·푸시를 실행합니다. 저장소 Settings → Secrets and variables → Actions에 `GENRANK_API_KEY`를 등록하면 켜지고, **미설정이면 오류 없이 건너뜁니다(graceful skip)**. (기존 `top10` 157개 상세는 `sync_genrank.py`가 보존하며, 새 주 `top10` 재수집은 `--top10` 인자로 지정합니다.)
 - **데이터 무변조** — `build_static_pages.py`는 `data/catalog.json`·`data/fx.json`을 읽기 전용 입력으로만 쓰고 수정하지 않습니다. 실제로 바뀌는 파일은 `c/*.html`, `sitemap.xml`, `data/insights.json`, `index.html` 마커 블록뿐입니다.
 - **요구 사항** — Python 3.10+ 표준 라이브러리만 사용(추가 설치 패키지 없음).
 
