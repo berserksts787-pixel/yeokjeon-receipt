@@ -1,20 +1,30 @@
 #!/usr/bin/env python3
-"""역전영수증 (Yeokjeon Receipt) — 정적 카테고리 페이지 + sitemap + index 색인 빌더.
+"""역전영수증 (Yeokjeon Receipt) — 정적 카테고리 페이지 + 실측 발견 + index 정적 블록 빌더.
 
-data/catalog.json (GenRank.com API v2 응답 스냅샷, 읽기 전용)을 입력으로:
-  1) c/{key}.html  — 157개 카테고리 정적 HTML (JS 없이도 검색엔진·AI 크롤러가 전체 내용을 읽음)
-  2) sitemap.xml   — 메인 1 + 카테고리 157 = 158개 URL
-  3) index.html 의 <!-- STATIC_DIRECTORY:START --> ... <!-- STATIC_DIRECTORY:END --> 사이에
-     전체 157개 카테고리 정적 링크 목록(<section id="staticDirectory">) 주입
+data/catalog.json (GenRank.com API v2 응답 스냅샷, 읽기 전용)과 data/fx.json 을 입력으로:
 
-catalog.json / fx.json / index.html 외 다른 파일은 건드리지 않으며, 외부 API를 호출하지 않는다.
+  1) c/{key}.html          — 157개 카테고리 정적 HTML (JS 없이도 검색엔진·AI 크롤러가 전체 내용을 읽음)
+  2) sitemap.xml           — 메인 1 + 카테고리 157 = 158개 URL
+  3) data/insights.json    — 157개 카테고리 × 3,140행 전수 실측 집계 (1위 표기 일치율, TOP10 교차 일치,
+                             일본 TOP10 단독 관측 후보, 한쪽 AI 전용 브랜드, 한국 주간 급상승)
+  4) index.html 의 마커 블록 주입 (모두 idempotent — 같은 입력이면 같은 바이트):
+       <!-- STATIC_DIRECTORY:START/END --> 157개 카테고리 정적 색인 (+ GenRank.com KO/JA 카테고리 직링크)
+       <!-- STATIC_INSIGHTS:START/END -->  157개 카테고리 실측 발견 섹션
+       <!-- STATIC_VERDICT:START/END -->   기본 예시의 실제 판정·실측 근거·교차 프레임 (빌드 타임 계산)
+       <!-- STATIC_RULE:START/END -->      기본 예시의 리펀드·세관 체크 결과
+       <!-- STATIC_CROSS:START/END -->     카테고리 선택 + 교차 순위 근거 (기본 예시)
+       <!-- STATIC_ALT:START/END -->       일본 TOP10 단독 관측 대체 후보 + 손익분기 가격 (기본 예시)
+       <!-- STATIC_ACTIONS:START/END -->   다음 행동(일본 구매처/한국 최저가 검색) 링크 (기본 예시)
 
-외부 링크 규칙 (2026-12-27 확인):
-  - 카테고리 원본: catalog.json 의 ko.url / ja.url 그대로 사용
-    (https://www.genrank.com/ko-kr/c/{key}, https://www.genrank.com/ja-jp/c/{key})
-  - 브랜드 원본:   https://www.genrank.com/{ko-kr|ja-jp}/e/{encodeURIComponent(slug)}
-  두 형식 모두 실제 페이지 200 로드(페이지 제목 확인)와, 없는 slug 는 "찾을 수 없습니다"
-  soft-404 로 갈리는 것을 샘플 확인한 뒤에만 링크를 만든다. 형식이 다른 URL 은 링크하지 않는다.
+외부 API를 호출하지 않는다. catalog.json / fx.json 은 건드리지 않는다.
+
+교차 표기 매칭 규칙 (한·일 브랜드 표기 오집계 방지):
+  - 영문·숫자 토큰(3자 이상, 단위·일반어 제외)이 같은 이름에 등장하면 일치로 본다.
+  - 영문 토큰에 연결된 한글·가나·한자 별칭(ALIASES)이 상대 이름에 있으면 일치로 본다.
+  - 별칭 사전과 영문 토큰 어느 쪽으로도 확인되지 않으면 "표기 매칭 미확인"으로 표시하고
+    단독 추천으로 단정하지 않는다.
+  - ko 주간 v7.2 / ja 월간 v6.1 은 측정 주·버전이 달라 순위 차를 단정하지 않고
+    "TOP10 관측 여부 참고 비교"로만 표기한다. "TOP10 밖 ≠ 추천 안 함 / 품질 낮음".
 
 사용법:
   python3 scripts/build_static_pages.py
@@ -23,13 +33,14 @@ catalog.json / fx.json / index.html 외 다른 파일은 건드리지 않으며,
 from __future__ import annotations
 
 import argparse
+import hashlib
 import html
 import json
 import re
 import sys
-from datetime import date
+import unicodedata
 from pathlib import Path
-from urllib.parse import quote
+from urllib.parse import quote, quote_plus
 
 SITE_URL = "https://berserksts787-pixel.github.io/yeokjeon-receipt"
 GENRANK_BASE = "https://www.genrank.com"
@@ -38,6 +49,11 @@ DEFAULT_LASTMOD = "2026-12-27"
 LANG_PREFIX = {"ko": "ko-kr", "ja": "ja-jp"}
 LANG_LABEL = {"ko": "한국", "ja": "일본"}
 DEFAULT_TITLE = "역전영수증 · 한·일 AI 쇼핑 & 공항 리펀드 판정기"
+
+# 기본 예시 (index.html 입력 기본값과 동일: 일본 세전가 2700엔 · 한국가 21,900원 · 같은 매장 합계 5,400엔 ·
+# 총 입국 구매액 $320 · 소비세 10% · 출국 전 미개봉 유지)
+DEFAULT_CAT_KEY = "products-beauty-base-makeup"
+DEFAULT_INPUT = {"jp": 2700, "kr": 21900, "bag": 5400, "usd": 320, "tax": 0.10, "open": False}
 
 # 2026-12-27 curl/브라우저 샘플 확인된 GenRank.com 원본 URL 형식
 VERIFIED_CATEGORY_URL = re.compile(r"^https://www\.genrank\.com/(ko-kr|ja-jp)/c/([a-z0-9-]+)$")
@@ -54,6 +70,978 @@ ICON_SVG = (
 )
 FAVICON = '<link rel="icon" href="' + ICON_SVG + '">'
 
+# ---------------------------------------------------------------------------
+# 교차 표기 매칭 (영문 토큰 + 한글/가나/한자 별칭)
+# ---------------------------------------------------------------------------
+STOP_TOKENS = {
+    "the", "and", "for", "pro", "plus", "max", "mini", "air", "set", "new",
+    "pack", "white", "black", "series", "gen", "edition", "size", "premium",
+    "ex", "sp", "na", "uv", "ii", "iii", "iv", "ring", "switch", "extreme",
+    "deco", "apple", "mx", "neo", "dji", "pcx", "ezone", "100", "200", "300",
+    "500", "45w", "20w", "65w", "wifi", "usb", "type", "color", "soft",
+}
+
+# 영문 단일 토큰 키 → 한국어/일본어(가나·한자) 표기 별칭.
+# 영문 별칭은 단어 경계 검사 + 3자 이상, 한/일 별칭은 2자 이상만 유효.
+ALIASES = {
+    "tirtir": ["티르티르", "ティルティル"],
+    "ohora": ["오호라", "オホーラ"],
+    "torriden": ["토리든", "トリデン"],
+    "medicube": ["메디큐브", "メディキューブ"],
+    "innisfree": ["이니스프리", "イニスフリー"],
+    "cosrx": ["코스알엑스"],
+    "laneige": ["라네즈", "ラネージュ"],
+    "anua": ["아누아"],
+    "romand": ["로만드", "ロムアンド"],
+    "roundlab": ["라운드랩", "ラウンドラブ"],
+    "daiso": ["다이소", "ダイソー"],
+    "uniqlo": ["유니클로", "ユニクロ"],
+    "canon": ["캐논", "キヤノン"],
+    "nikon": ["니콘", "ニコン"],
+    "sony": ["소니", "ソニー"],
+    "shiseido": ["시세이도", "資生堂"],
+    "dhc": ["디에이치씨", "ディーエイチシー"],
+    "yamaha": ["야마하", "ヤマハ"],
+    "honda": ["혼다", "ホンダ"],
+    "seiko": ["세이코", "セイコー"],
+    "casio": ["카시오", "カシオ"],
+    "citizen": ["시티즌", "シチズン"],
+    "asics": ["아식스", "アシックス"],
+    "mizuno": ["미즈노", "ミズノ"],
+    "shimano": ["시마노", "シマノ"],
+    "daiwa": ["다이와", "ダイワ"],
+    "dyson": ["다이슨", "ダイソン"],
+    "yonex": ["요넥스", "ヨネックス"],
+    "panasonic": ["파나소닉", "パナソニック"],
+    "sharp": ["샤프", "シャープ"],
+    "toshiba": ["도시바", "東芝"],
+    "hitachi": ["히타치", "日立"],
+    "nitori": ["니토리", "ニトリ"],
+    "samsung": ["삼성", "サムスン"],
+    "nike": ["나이키", "ナイキ"],
+    "adidas": ["아디다스", "アディダス"],
+    "salomon": ["살로몬", "サロモン"],
+    "anker": ["앤커", "アンカー"],
+    "bose": ["보스", "ボーズ"],
+    "logitech": ["로지텍", "ロジクール"],
+    "logicool": ["로지텍", "ロジクール"],
+    "switchbot": ["스위치봇"],
+    "kate": ["케이트", "ケイト"],
+    "cezanne": ["세잔느", "セザンヌ"],
+    "sofina": ["소피나", "ソフィーナ"],
+    "elixir": ["엘릭서", "エリクシール"],
+    "pola": ["폴라", "ポーラ"],
+    "haku": ["하쿠"],
+    "orbis": ["오르비스", "オルビス"],
+    "jins": ["진스", "ジンズ"],
+    "toto": ["토토"],
+    "lixil": ["리퀴실"],
+    "sandisk": ["샌디스크", "サンディスク"],
+    "bridgestone": ["브리지스톤", "ブリヂストン"],
+    "mytrex": ["마이트렉스"],
+    "aladdin": ["알라딘", "アラジン"],
+    "pixel": ["픽셀", "ピクセル"],
+    "aquos": ["아쿠오스"],
+    "omron": ["오므론", "オムロン"],
+    "suntory": ["산토리", "サントリー"],
+    "asahi": ["아사히", "アサヒ"],
+    "kirin": ["기린", "キリン"],
+    "meiji": ["메이지"],
+    "morinaga": ["모리나가"],
+    "calbee": ["칼비"],
+    "kikkoman": ["키코만"],
+    "nissin": ["닛신", "日清"],
+    "toyota": ["토요타", "トヨタ"],
+    "nissan": ["닛산", "日産"],
+    "suzuki": ["스즈키", "スズキ"],
+    "mazda": ["마쓰다", "マツダ"],
+    "subaru": ["스바루", "スバル"],
+    "mitsubishi": ["미쓰비시", "三菱"],
+    "daikin": ["다이킨", "ダイキン"],
+    "zebra": ["제브라", "ゼブラ"],
+    "pilot": ["파일럿", "パイロット"],
+    "muji": ["무인양품", "無印良品"],
+    "snowpeak": ["스노우피크", "スノーピーク"],
+    "coleman": ["콜맨", "コールマン"],
+    "stanley": ["스탠리", "スタンレー"],
+    "garmin": ["가민", "ガーミン"],
+    "airpods": ["에어팟"],
+    "galaxy": ["갤럭시", "ギャラクシー"],
+    "macbook": ["맥북"],
+    "lenovo": ["레노버", "レノボ"],
+    "dell": ["델"],
+    "brother": ["브라더", "ブラザー"],
+    "epson": ["엡손", "エプソン"],
+    "echo": ["에코", "エコー"],
+    "kindle": ["킨들", "キンドル"],
+    "kobo": ["코보"],
+    "fujifilm": ["후지필름", "フジフイルム"],
+    "ricoh": ["리코", "リコー"],
+    "leica": ["라이카", "ライカ"],
+    "sigma": ["시그마", "シグマ"],
+    "tamron": ["탐론", "タムロン"],
+    "nintendo": ["닌텐도", "ニンテンドー"],
+    "playstation": ["플레이스테이션", "プレイステーション"],
+    "xbox": ["엑스박스"],
+    "microsoft": ["마이크로소프트", "マイクロソフト"],
+    "razer": ["레이저"],
+    "corsair": ["커세어"],
+    "asus": ["에이수스", "エイスー"],
+    "acer": ["에이서", "エイサー"],
+    "xiaomi": ["샤오미", "シャオミ"],
+    "huawei": ["화웨이", "ファーウェイ"],
+    "motorola": ["모토로라"],
+    "olay": ["올레이"],
+    "loreal": ["로레알", "ロレアル"],
+    "maybelline": ["메이블린", "メイベリン"],
+    "clio": ["클리오"],
+    "hera": ["헤라"],
+    "iope": ["아이오페"],
+    "sulwhasoo": ["설화수"],
+    "missha": ["미샤"],
+    "etude": ["에뛰드"],
+    "skin1004": ["스킨천사"],
+    "numbuzin": ["넘버즈인"],
+    "isntree": ["이즈앤트리"],
+    "abib": ["아비브"],
+    "aestura": ["에스트라"],
+    "kundal": ["쿤달"],
+    "elastine": ["엘라스틴"],
+    "ryo": ["려"],
+    "goodal": ["구달"],
+    "manyo": ["마녀공장"],
+    "dalba": ["달바", "ダルバ"],
+    "belif": ["빌리프"],
+    "primera": ["프리메라"],
+    "hanyul": ["한율"],
+    "mamonde": ["마몽드"],
+    "holika": ["홀리카홀리카"],
+    "peripera": ["페리페라"],
+    "dasique": ["데이지크"],
+    "amuse": ["아뮤즈"],
+    "hince": ["힌스"],
+    "wakemake": ["웨이크메이크"],
+    "espoir": ["에스쁘아"],
+    "banila": ["바닐라코"],
+    "tonymoly": ["토니모리"],
+    "mediheal": ["메디힐"],
+    "apieu": ["어퓨"],
+    "milktouch": ["밀크터치"],
+    "laka": ["라카"],
+    "fwee": ["퓌"],
+    "celimax": ["셀리맥스"],
+    "skinfood": ["스킨푸드"],
+    "newbalance": ["뉴발란스", "ニューバランス"],
+    "underarmour": ["언더아머", "アンダーアーマー"],
+    "northface": ["노스페이스", "ノースフェイス"],
+    "patagonia": ["파타고니아", "パタゴニア"],
+    "columbia": ["컬럼비아", "コロンビア"],
+    "blackyak": ["블랙야크"],
+    "montbell": ["몽벨", "モンベル"],
+    "eider": ["아이더"],
+    "nepa": ["네파"],
+    "descente": ["데상트", "デサント"],
+    "fila": ["휠라"],
+    "puma": ["푸마", "プーマ"],
+    "reebok": ["리복", "リーボック"],
+    "converse": ["컨버스", "コンバース"],
+    "vans": ["반스", "ヴァンズ"],
+    "crocs": ["크록스", "クロックス"],
+    "birkenstock": ["버켄스탁", "ビルケンシュトック"],
+    "clarks": ["클락스"],
+    "zara": ["자라"],
+    "stussy": ["스투시"],
+    "carhartt": ["카하트"],
+    "dickies": ["디키즈"],
+    "champion": ["챔피언"],
+    "coach": ["코치"],
+    "gucci": ["구찌", "グッチ"],
+    "prada": ["프라다", "プラダ"],
+    "miumiu": ["미우미우"],
+    "loewe": ["로에베"],
+    "celine": ["셀린느"],
+    "dior": ["디올", "ディオール"],
+    "chanel": ["샤넬", "シャネル"],
+    "hermes": ["에르메스"],
+    "cartier": ["카르티에", "カルティエ", "까르띠에"],
+    "rolex": ["롤렉스", "ロレックス"],
+    "omega": ["오메가", "オメガ"],
+    "tissot": ["티쏘"],
+    "swatch": ["스와치"],
+    "amazon": ["아마존", "アマゾン"],
+    "wacom": ["와콤"],
+    "canva": ["캔바"],
+    "ikea": ["이케아", "イケア"],
+    "lowya": ["로위아"],
+    "thermos": ["서모스", "サーモス"],
+    "zojirushi": ["조지루시", "象印"],
+    "balmuda": ["발뮤다", "バルミューダ"],
+    "recolte": ["레콜테", "レコルト"],
+    "shiro": ["시로"],
+    "celvoke": ["셀복크"],
+    "addiction": ["어딕션", "アディクション"],
+    "lunasol": ["루나솔", "ルナソル"],
+    "majolica": ["마죠리카", "マジョリカ"],
+    "visee": ["비세", "ヴィセ"],
+    "kose": ["고세", "コーセー"],
+    "albion": ["알비온", "アルビオン"],
+    "dejavu": ["데자뷰", "デジャヴ"],
+    "fujiko": ["후지코", "フジコ"],
+    "canmake": ["캔메이크", "キャンメイク"],
+    "mudspa": ["머드스파"],
+    "ottogi": ["오뚜기"],
+    "nongshim": ["농심"],
+    "lotte": ["롯데"],
+    "haitai": ["해태"],
+    "binggrae": ["빙그레"],
+    "orion": ["오리온"],
+    "emart": ["이마트"],
+    "coupang": ["쿠팡"],
+    "costco": ["코스트코", "コストコ"],
+    "listerine": ["리스테린", "リステリン"],
+    "colgate": ["콜게이트", "コルゲート"],
+    "sensodyne": ["센소다인", "センソダイン"],
+    "gillette": ["질레트", "ジレット"],
+    "schick": ["쉬크", "シック"],
+    "braun": ["브라운", "ブラウン"],
+    "philips": ["필립스", "フィリップス"],
+    "oralb": ["오랄비"],
+    "downy": ["다우니", "ダウニー"],
+    "ariel": ["아리엘", "アリエール"],
+    "pigeon": ["피존", "ピジョン"],
+    "medela": ["메델라"],
+    "combi": ["콤비", "コンビ"],
+    "aprica": ["아프리카", "アップリカ"],
+    "graco": ["그라코"],
+    "chicco": ["치코", "チッコ"],
+    "pampers": ["팸퍼스", "パンパース"],
+    "huggies": ["하기스", "ハギーズ"],
+    "moony": ["무니", "ムーニー"],
+    "merries": ["메리즈", "メリーズ"],
+    "purina": ["퓨리나", "ピュリナ"],
+    "orijen": ["오리젠", "オリジン"],
+    "acana": ["아카나"],
+    "royalcanin": ["로얄캐닌", "ロイヤルカナン"],
+    "ciao": ["차오"],
+    "irobot": ["아이로봇", "アイロボット"],
+    "roomba": ["룸바", "ルンバ"],
+    "hanssem": ["한샘"],
+    "iloom": ["일룸"],
+    "acebed": ["에이스침대"],
+    "simons": ["시몬스"],
+    "tempur": ["템퍼", "テンピュール"],
+    "3m": ["쓰리엠"],
+    "goodsmile": ["good smile", "グッドスマイル", "굿스마일"],
+    "bandai": ["반다이", "バンダイ", "バンダイスピリッツ"],
+    "jellycat": ["젤리캣", "ジェリーキャット"],
+    "banpresto": ["반프레스토", "バンプレスト"],
+    "barbie": ["바비", "バービー"],
+    "pokemon": ["포켓몬", "ポケモン"],
+    "takara": ["타카라", "タカラ"],
+    "tamiya": ["타미야", "タミヤ"],
+    "kotobukiya": ["코토부키야", "コトブキヤ"],
+    "steiff": ["슈타이프", "シュタイフ"],
+    "hasegawa": ["하세가와", "ハセガワ"],
+    "sanrio": ["산리오", "サンリオ"],
+    "popmart": ["팝마트", "ポップマート"],
+    "labubu": ["라부부", "ラブブ"],
+    "melchan": ["메루짱", "メルちゃん"],
+    "nishimatsuya": ["니시마쓰야", "西松屋"],
+    "familiar": ["파밀리아", "ファミリア"],
+    "mikihouse": ["미키하우스", "ミキハウス"],
+    "petitbateau": ["쁘띠바토", "プチバトー"],
+    "bornelund": ["보네룬드", "ボーネルンド"],
+    "seiban": ["세이반", "セイバン"],
+    "magformers": ["맥포머스", "マグフォーマー"],
+    "toryburch": ["토리버치", "トリーバーチ"],
+    "converse": ["컨버스", "コンバース"],
+    "rockport": ["락포트", "ロックポート"],
+    "regal": ["리갈", "リーガル"],
+    "hushpuppies": ["허시파피", "ハッシュパピー"],
+    "camper": ["캠퍼", "カンペール"],
+    "moomin": ["무민", "ムーミン"],
+    "disney": ["디즈니", "ディズニー"],
+    "marvel": ["마블", "マーベル"],
+    "lego": ["레고", "レゴ"],
+    "holbein": ["홀베인", "ホルベイン"],
+    "craypas": ["사쿠라크레파스", "サクラクレパス"],
+    "kokuyo": ["코쿠요", "コクヨ"],
+    "mitsubishi": ["미쓰비시", "三菱"],
+    "tombow": ["톰보", "トンボ"],
+    "pentel": ["펜텔", "ぺんてる"],
+    "lamy": ["라미", "ラミー"],
+    "midori": ["미도리", "ミドリ"],
+    "pilot": ["파일럿", "パイロット"],
+    "winsor": ["윈저", "ウィンザー"],
+    "newton": ["뉴턴", "ニュートン"],
+    "danielsmith": ["대니얼 스미스"],
+    "shinhan": ["신한", "신한화구"],
+    "morningglory": ["모닝글로리"],
+    "ergotron": ["에르고트론", "エルゴトロン"],
+    "curel": ["큐렐", "キュレル"],
+    "naturie": ["나츄리에", "ナチュリエ"],
+    "cosmedecorte": ["코스메데코르테", "コスメデコルテ"],
+    "illiyoon": ["일리윤"],
+    "laroche": ["라로슈포제", "ラ ロッシュ ポゼ", "ラロッシュポゼ"],
+    "oliveyoung": ["올리브영"],
+    "phonak": ["포낙", "フォナック"],
+    "oticon": ["오티콘", "オーティコン"],
+    "signia": ["시그니아", "シグニア"],
+    "starkey": ["스타키", "スターキー"],
+    "dexcom": ["덱스콤", "デックスコム"],
+    "tylenol": ["타이레놀"],
+    "loxin": ["록소닌", "ロキソニン"],
+    "allegra": ["알레그라", "アレグラ"],
+    "fanc": ["팡켈", "ファンケル"],
+    "otsuka": ["오츠카", "大塚製薬"],
+    "dianatura": ["디아나추라", "ディアナチュラ"],
+    "naturemade": ["네이처메이드", "ネイチャーメイド"],
+    "dailies": ["데일리즈", "デイリーズ"],
+}
+
+# 한쪽 AI TOP10 전용 브랜드 집계에서 제외하는 일반어·품목어·모델명 토큰
+NON_BRAND_KEYS = {
+    "electronics", "cream", "ultra", "day", "atobarrier", "evo", "link", "lite", "baby",
+    "tokyo", "japan", "auto", "one", "select", "power", "snow", "suit", "bank", "fine",
+    "bubble", "gps", "phev", "ssd", "portable", "mechanical", "value", "magic", "sky",
+    "ice", "pet", "work", "pod", "duo", "bar", "dot", "s10", "apparel", "oled", "led",
+    "amd", "ryzen", "kitten", "science", "diet", "indoor", "classic", "express", "bambino",
+    "original", "bean", "brand", "coding", "age", "mle", "oasys", "castell", "faber",
+    "galaxy", "sony", "samsung",
+}
+# 히어로·인사이트 카드에서 쓰는 대표 브랜드 표기 (없으면 키 대문자)
+BRAND_LABEL = {
+    "samsung": "Samsung", "daiso": "다이소", "roundlab": "Round Lab", "torriden": "Torriden",
+    "aestura": "Aestura", "northface": "The North Face", "philips": "Philips",
+    "adidas": "Adidas", "nike": "Nike", "clio": "CLIO", "tonymoly": "TONYMOLY",
+    "panasonic": "Panasonic", "muji": "MUJI (無印良品)", "orbis": "ORBIS", "cezanne": "CEZANNE",
+    "montbell": "mont-bell", "nitori": "Nitori", "shiseido": "SHISEIDO", "canmake": "CANMAKE",
+    "pigeon": "Pigeon", "uniqlo": "UNIQLO", "suntory": "Suntory", "mitsubishi": "Mitsubishi",
+    "honda": "Honda", "dior": "Dior", "elixir": "ELIXIR", "dhc": "DHC", "kate": "KATE",
+    "schick": "Schick", "mizuno": "Mizuno", "amazon": "Amazon", "tirtir": "TIRTIR",
+    "torriden": "Torriden", "innisfree": "innisfree", "medicube": "Medicube", "ohora": "ohora",
+}
+
+
+def _norm(s: str) -> str:
+    s = unicodedata.normalize("NFKD", s or "")
+    s = "".join(ch for ch in s if not unicodedata.combining(ch))
+    s = unicodedata.normalize("NFKC", s).lower()
+    return s
+
+
+def token_set(name: str) -> set:
+    s = _norm(name)
+    s = re.sub(r"[^a-z0-9]+", " ", s)
+    out = set()
+    for t in s.split():
+        if len(t) < 3 or t.isdigit():
+            continue
+        if re.fullmatch(r"\d+[a-z]+", t):
+            continue
+        if t in STOP_TOKENS:
+            continue
+        out.add(t)
+    return out
+
+
+def _variant_ok(v: str) -> bool:
+    n = _norm(v)
+    if re.search(r"[a-z]", n):
+        return len(n.replace(" ", "")) >= 3 and re.fullmatch(r"[a-z0-9' \-]+", n) is not None
+    return len(n) >= 2
+
+
+SAFE_ALIASES: dict[str, list[str]] = {}
+for _k, _vs in ALIASES.items():
+    _kk = _k.lower()
+    if not re.fullmatch(r"[a-z0-9'\-]+", _kk) or len(_kk) < 3:
+        continue
+    SAFE_ALIASES[_kk] = [_norm(v) for v in _vs if _variant_ok(v)]
+
+
+def variant_in(v: str, low: str) -> bool:
+    if re.search(r"[a-z]", v):
+        return re.search(r"(?<![a-z0-9])" + re.escape(v) + r"(?![a-z0-9])", low) is not None
+    return v in low
+
+
+def match_pair(a: str, b: str) -> bool:
+    """두 제품/브랜드 이름이 같은 브랜드로 볼 수 있는지 (영문 토큰 또는 별칭 양방향)."""
+    ka, kb = brand_keys(a), brand_keys(b)
+    return bool(ka & kb)
+
+
+def brand_keys(name: str) -> set:
+    """이름에서 확인 가능한 브랜드 키: 영문 토큰 + 별칭 사전에 걸린 키."""
+    ks = set(token_set(name))
+    low = _norm(name)
+    for k, vs in SAFE_ALIASES.items():
+        for v in vs:
+            if variant_in(v, low):
+                ks.add(k)
+                break
+    return ks
+
+
+def key_in_name(k: str, low: str) -> bool:
+    if re.search(r"(?<![a-z0-9])" + re.escape(k) + r"(?![a-z0-9])", low):
+        return True
+    for v in SAFE_ALIASES.get(k, ()):
+        if variant_in(v, low):
+            return True
+    return False
+
+
+def brand_label(k: str) -> str:
+    return BRAND_LABEL.get(k, k.upper() if k.isascii() else k)
+
+
+def r10(cat: dict, lang: str) -> list:
+    return (((cat.get("top10") or {}).get(lang) or {}).get("rankings") or [])
+
+
+def fmt_int(n) -> str:
+    try:
+        return f"{int(round(float(n))):,}"
+    except (TypeError, ValueError):
+        return "0"
+
+
+def rank_move(prev, rank) -> str:
+    if prev is None:
+        return "NEW"
+    try:
+        p, r = int(prev), int(rank)
+    except (TypeError, ValueError):
+        return "—"
+    if p > r:
+        return f"▲{p - r}"
+    if p < r:
+        return f"▼{r - p}"
+    return "유지"
+
+
+# ---------------------------------------------------------------------------
+# 실측 집계
+# ---------------------------------------------------------------------------
+def analyze_category(cat: dict) -> dict:
+    ko, ja = r10(cat, "ko"), r10(cat, "ja")
+    ko_lows = [_norm(x.get("name")) for x in ko]
+    ja_lows = [_norm(y.get("name")) for y in ja]
+
+    match_count = 0
+    ko_unmatched = []
+    for x in ko:
+        if any(match_pair(x.get("name", ""), y.get("name", "")) for y in ja):
+            match_count += 1
+        else:
+            ko_unmatched.append(x)
+    ja_unmatched = [y for y in ja if not any(match_pair(x.get("name", ""), y.get("name", "")) for x in ko)]
+    r1_match = bool(ko and ja and match_pair(ko[0].get("name", ""), ja[0].get("name", "")))
+
+    # 일본 TOP10에만 관측되는 후보: 영문 토큰/별칭으로 한국 TOP10에 없음을 확인할 수 있는 첫 항목
+    ja_only = None
+    unverified_candidate = None
+    for y in ja:
+        ks = brand_keys(y.get("name", ""))
+        if not ks:
+            if unverified_candidate is None:
+                unverified_candidate = y
+            continue
+        if all(not key_in_name(k, low) for k in ks for low in ko_lows):
+            ja_only = {
+                "rank": y.get("rank"),
+                "name": y.get("name"),
+                "slug": y.get("slug"),
+                "score": y.get("score"),
+                "keys": sorted(ks),
+                "verified": True,
+            }
+            break
+    if ja_only is None:
+        ref = ja[0] if ja else None
+        if ref is not None:
+            ja_only = {
+                "rank": ref.get("rank"),
+                "name": ref.get("name"),
+                "slug": ref.get("slug"),
+                "score": ref.get("score"),
+                "keys": sorted(brand_keys(ref.get("name", ""))),
+                "verified": False,
+            }
+
+    ko1 = ko[0] if ko else {}
+    ja1 = ja[0] if ja else {}
+    return {
+        "match": match_count,
+        "r1Match": r1_match,
+        "ko1": {
+            "name": ko1.get("name"), "slug": ko1.get("slug"), "score": ko1.get("score"),
+            "prev": ko1.get("previous_rank"), "move": rank_move(ko1.get("previous_rank"), ko1.get("rank")),
+        },
+        "ja1": {"name": ja1.get("name"), "slug": ja1.get("slug"), "score": ja1.get("score")},
+        "jaOnly": ja_only,
+        "koUnmatchedKeys": sorted({k for x in ko_unmatched for k in brand_keys(x.get("name", ""))} - NON_BRAND_KEYS),
+        "jaUnmatchedKeys": sorted({k for y in ja_unmatched for k in brand_keys(y.get("name", ""))} - NON_BRAND_KEYS),
+    }
+
+
+def compute_insights(catalog: dict, catalog_bytes: bytes) -> tuple[dict, dict]:
+    cats = catalog.get("categories") or []
+    meta = catalog.get("meta") or {}
+    ed = meta.get("editions") or {}
+    analyses: dict[str, dict] = {}
+    r1_match = 0
+    match_sum = 0
+    zero_cats = []
+    gainers = []
+    ja_only_cats = 0
+    ja_only_unverified = 0
+    ko_brand_cats: dict[str, set] = {}
+    ja_brand_cats: dict[str, set] = {}
+
+    for c in cats:
+        a = analyze_category(c)
+        analyses[c["key"]] = a
+        if a["r1Match"]:
+            r1_match += 1
+        match_sum += a["match"]
+        if a["match"] == 0:
+            zero_cats.append(c)
+        if a["jaOnly"] and a["jaOnly"]["verified"]:
+            ja_only_cats += 1
+        elif a["jaOnly"]:
+            ja_only_unverified += 1
+        for k in a["koUnmatchedKeys"]:
+            ko_brand_cats.setdefault(k, set()).add(c.get("name_ko") or c["key"])
+        for k in a["jaUnmatchedKeys"]:
+            ja_brand_cats.setdefault(k, set()).add(c.get("name_ko") or c["key"])
+        for x in r10(c, "ko"):
+            prev, rank = x.get("previous_rank"), x.get("rank")
+            if isinstance(prev, (int, float)) and isinstance(rank, (int, float)) and prev > rank:
+                if x.get("slug") and VERIFIED_BRAND_SLUG.match(x["slug"]):
+                    brand_url = f"{GENRANK_BASE}/ko-kr/e/{quote(x['slug'], safe='')}"
+                else:
+                    brand_url = None
+                gainers.append({
+                    "key": c["key"], "name_ko": c.get("name_ko"), "cat_url": f"{SITE_URL}/c/{c['key']}.html",
+                    "genrank_url": category_url_verified(c, "ko"),
+                    "item": x.get("name"), "slug": x.get("slug"), "rank": int(rank), "prev": int(prev),
+                    "gain": int(prev - rank), "score": x.get("score"), "brand_url": brand_url,
+                })
+
+    total = len(cats)
+    r1_mismatch = total - r1_match
+
+    zero_cats.sort(key=lambda c: -((c.get("ko") or {}).get("brands") or 0) - ((c.get("ja") or {}).get("brands") or 0))
+    zero_top = []
+    for c in zero_cats[:5]:
+        a = analyses[c["key"]]
+        zero_top.append({
+            "key": c["key"], "name_ko": c.get("name_ko"), "name_ja": c.get("name_ja"),
+            "ko1": a["ko1"]["name"], "ko1_score": a["ko1"]["score"],
+            "ja1": a["ja1"]["name"], "ja1_score": a["ja1"]["score"],
+            "ko_brands": (c.get("ko") or {}).get("brands"), "ja_brands": (c.get("ja") or {}).get("brands"),
+            "ko_url": category_url_verified(c, "ko"), "ja_url": category_url_verified(c, "ja"),
+            "page": f"c/{c['key']}.html",
+        })
+
+    gainers.sort(key=lambda g: (-g["gain"], g["key"], g["rank"]))
+    gainers_top = gainers[:5]
+
+    def top_brands(store: dict[str, set], n: int = 5) -> list:
+        items = sorted(store.items(), key=lambda kv: (-len(kv[1]), kv[0]))
+        return [{
+            "key": k, "label": brand_label(k), "count": len(v),
+            "categories": sorted(v)[:5],
+        } for k, v in items[:n]]
+
+    insights = {
+        "meta": {
+            "source": "GenRank.com API v2 snapshot (data/catalog.json)",
+            "catalog_md5": hashlib.md5(catalog_bytes).hexdigest(),
+            "categories": total,
+            "rows": sum(len(r10(c, "ko")) + len(r10(c, "ja")) for c in cats),
+            "ko": {"edition": (ed.get("ko") or {}).get("week_start"), "version": (ed.get("ko") or {}).get("methodology_version"), "cadence": (ed.get("ko") or {}).get("cadence")},
+            "ja": {"edition": (ed.get("ja") or {}).get("week_start"), "version": (ed.get("ja") or {}).get("methodology_version"), "cadence": (ed.get("ja") or {}).get("cadence")},
+            "method": "영문·숫자 토큰(3자 이상, 단위·일반어 제외) + 한글·가나·한자 별칭 사전 매칭. 별칭·토큰으로 확인되지 않으면 '표기 매칭 미확인'.",
+            "caveat": "ko 주간 v7.2 / ja 월간 v6.1 — 측정 주·버전이 달라 'TOP10 관측 여부 참고 비교'이며 순위 차 단정이 아님. TOP10 밖이라도 추천하지 않는다거나 품질이 낮다는 뜻이 아님.",
+        },
+        "r1": {"total": total, "match": r1_match, "mismatch": r1_mismatch, "mismatch_pct": round(r1_mismatch / total * 100, 1) if total else 0},
+        "top10": {
+            "avg_matched": round(match_sum / total, 2) if total else 0,
+            "zero_categories": len(zero_cats),
+            "zero_pct": round(len(zero_cats) / total * 100, 1) if total else 0,
+        },
+        "ja_only": {"categories": ja_only_cats, "unverified": ja_only_unverified},
+        "zero_top": zero_top,
+        "gainers_top": gainers_top,
+        "one_sided_brands": {"ko_only": top_brands(ko_brand_cats), "ja_only": top_brands(ja_brand_cats)},
+        "categories": analyses,
+    }
+    return insights, analyses
+
+
+# ---------------------------------------------------------------------------
+# 정적 판정 (기본 예시)
+# ---------------------------------------------------------------------------
+def calc_verdict(jp: float, kr: float, bag: float, usd: float, tax: float, opened: bool, fx100: float) -> dict:
+    fx = fx100 / 100.0
+    jp_tax_in = jp * (1 + tax)
+    eligible = bag >= 5000 and not opened
+    refund = jp * tax if eligible else 0.0
+    jp_eff = jp if eligible else jp_tax_in
+    jp_eff_krw = jp_eff * fx
+    jp_tax_in_krw = jp_tax_in * fx
+    diff = kr - jp_eff_krw
+    if abs(diff) < 300:
+        stamp_cls, title = "stamp jp", f"가격 거의 동일 (±₩{fmt_int(abs(diff))})"
+    elif diff > 0:
+        stamp_cls, title = "stamp", f"일본 구매 유리 (+₩{fmt_int(diff)})"
+    else:
+        stamp_cls, title = "stamp warn", f"한국 구매 유리 (+₩{fmt_int(abs(diff))})"
+    breakeven = kr / fx if eligible else kr / (fx * (1 + tax))
+    notes, bad = [], False
+    if opened:
+        bad = True
+        notes.append("여행 중 개봉·사용 시 소모품은 해당 영수증 전체 환급 취소 — 출국 전까지 미개봉 유지 필요")
+    elif bag < 5000:
+        bad = True
+        notes.append(f"동일 매장·같은 날 세전 기준 ¥5,000 미달 — 세전 ¥{fmt_int(5000 - bag)} 더 담아야 리펀드 대상")
+    else:
+        notes.append(f"리펀드 조건 충족: 같은 매장·같은 날 세전 ¥{fmt_int(bag)} (≥¥5,000) · 수하물 위탁 전 공항 단말기 여권 스캔(90일 내)")
+    if usd > 800:
+        bad = True
+        notes.append(f"한국 기본 면세 $800 초과 (+${fmt_int(usd - 800)}) · 자진신고 시 관세 30% 감면(20만 원 한도) / 미신고 적발 시 가산세 40%(2년 내 2회 이상 60%)")
+        notes.append("별도 면세(1인): 술 2L·$400 / 담배 200개비 / 향수 100ml — 관세·부가세율은 품목별로 달라요")
+    else:
+        notes.append(f"한국 기본 면세 여유 ${fmt_int(800 - usd)} (1인 $800 이내) · 별도 면세: 술 2L·$400 / 담배 200개비 / 향수 100ml")
+    return {
+        "stamp_cls": stamp_cls, "title": title, "eligible": eligible, "refund": refund, "jp_tax_in": jp_tax_in,
+        "jp_eff_krw": jp_eff_krw, "jp_tax_in_krw": jp_tax_in_krw, "diff": diff, "breakeven": breakeven,
+        "bad": bad, "notes": notes, "jp_favorable": diff > 300, "tax": tax, "fx": fx,
+    }
+
+
+def _editions(insights: dict) -> dict:
+    return insights["meta"]
+
+
+def frame_label(a: dict, v: dict) -> tuple[str, str]:
+    """'일본 AI만 미는 물건인가?' 1줄 프레임. (배지 라벨, 근거 문장)"""
+    jo = a.get("jaOnly")
+    jp_fav = bool(v["jp_favorable"])
+    if jo and jo.get("verified") and jp_fav:
+        return ("일본에서 살 후보", f"일본 TOP10에만 관측 후보({jo['name']}, JA {jo['rank']}위) 있음 · 한국 TOP10에 동일 표기 없음(매칭 확인) · 가격 계산 일본 유리 → 일본에서 살 후보")
+    if a.get("match", 0) > 0 and not jp_fav:
+        return ("한국에서 구매 권장", f"한·일 TOP10에 같은 브랜드 {a['match']}/10개 함께 관측 · 가격 계산은 한국 유리 → 한국에서 구매 권장")
+    if jo and jo.get("verified"):
+        return ("순위로는 갈리지 않음 · 표기 매칭 확인 필요",
+                f"일본 TOP10에만 관측: {jo['name']} (JA {jo['rank']}위) — 한국 TOP10에 동일 표기 없음(매칭 확인) · 현재 가격은 한국 +₩{fmt_int(abs(v['diff']))} 유리 → 손익분기 ¥{fmt_int(v['breakeven'])} 이하이면 '일본에서 살 후보'로 전환")
+    if jo:
+        return ("순위로는 갈리지 않음 · 표기 매칭 확인 필요",
+                f"일본 TOP10 1위 {jo['name']} — 한국 TOP10과의 표기 매칭 미확인(단독 추천 단정 안 함) · 손익분기 ¥{fmt_int(v['breakeven'])} 이하이면 일본 구매 유리")
+    return ("순위로는 갈리지 않음 · 표기 매칭 확인 필요", f"한·일 TOP10 브랜드 일치 {a.get('match', 0)}/10 · 손익분기 ¥{fmt_int(v['breakeven'])}")
+
+
+def build_static_verdict_html(cat: dict, a: dict, ins: dict, fx: dict) -> str:
+    fx100 = round(float(fx.get("jpy_to_krw") or 8.2416) * 100, 2)
+    d = DEFAULT_INPUT
+    v = calc_verdict(d["jp"], d["kr"], d["bag"], d["usd"], d["tax"], d["open"], fx100)
+    ed = ins["meta"]
+    r1 = ins["r1"]
+    label, reason = frame_label(a, v)
+    detail = (
+        f"일본 실부담 ₩{fmt_int(v['jp_eff_krw'])} ({'리펀드 후 세전가' if v['eligible'] else '환급 불가 · 세금 포함가'})<br>"
+        f"선결제 ¥{fmt_int(v['jp_tax_in'])} (₩{fmt_int(v['jp_tax_in_krw'])}) · 예상 환급 ¥{fmt_int(v['refund'])}"
+        f"{' (₩' + fmt_int(v['refund'] * v['fx']) + ')' if v['refund'] > 0 else ''}"
+        f"<br>손익분기 일본 세전가 ¥{fmt_int(v['breakeven'])} (리펀드 조건 충족 기준)"
+        f"<br><span class=\"vd-disc\">※ 예시 가격은 시뮬레이션 · 기준일: ko {esc(ed['ko']['edition'])} {esc(ed['ko']['cadence'])} v{esc(ed['ko']['version'])} · ja {esc(ed['ja']['edition'])} {esc(ed['ja']['cadence'])} v{esc(ed['ja']['version'])} 캐시 · AI 모델 추천 순위이며 판매량·품질 순위가 아님</span>"
+    )
+    evidence = (
+        f'<strong>실측 근거</strong> · 157개 쇼핑 카테고리 중 KO/JA 1위 표기 불일치 <strong>{r1["mismatch"]}개({r1["mismatch_pct"]}%)</strong>'
+        f' · 이 카테고리({esc(cat.get("name_ko"))}) TOP10 브랜드 일치 <strong>{a["match"]}/10</strong>'
+        f' · ko {esc(ed["ko"]["edition"])} / ja {esc(ed["ja"]["edition"])}'
+        f' · <a href="#staticInsights">157개 교차 분석 보기 ↓</a>'
+    )
+    frame_html = f'<span class="frame-badge">{esc(label)}</span> {esc(reason)}'
+    return (
+        f'<div class="{v["stamp_cls"]}" id="stampBox">\n'
+        f'          <div class="big" id="verdictTitle">{esc(v["title"])}</div>\n'
+        f'          <div class="detail" id="verdictDetail">{detail}</div>\n'
+        f'          <p class="evidence-line" id="evidenceLine">{evidence}</p>\n'
+        f'          <div class="frame-line" id="crossFrame" data-label="{esc(label)}">{frame_html}</div>\n'
+        f'        </div>'
+    )
+
+
+def build_static_rule_html(cat: dict, fx: dict) -> str:
+    fx100 = round(float(fx.get("jpy_to_krw") or 8.2416) * 100, 2)
+    d = DEFAULT_INPUT
+    v = calc_verdict(d["jp"], d["kr"], d["bag"], d["usd"], d["tax"], d["open"], fx100)
+    notes = "".join(f'<div class="note">{esc(n)}</div>' for n in v["notes"])
+    title = "RED FLAG · 환급/세관 주의" if v["bad"] else "GREEN · 리펀드·면세 통과"
+    cls = "rule-box" if v["bad"] else "rule-box ok"
+    return (
+        f'<div class="{cls}" id="ruleBox">\n'
+        f'          <strong id="ruleTitle">{esc(title)}</strong>\n'
+        f'          <div id="ruleDetail">{notes}</div>\n'
+        f'        </div>'
+    )
+
+
+def _store_links(cat: dict, a: dict) -> dict:
+    jo = a.get("jaOnly") or {}
+    q_ja = jo.get("name") or cat.get("name_ja") or cat.get("name_ko") or ""
+    q_ko = (a.get("ko1") or {}).get("name") or cat.get("name_ko") or ""
+    q_ja_plus = quote_plus(q_ja)
+    q_ko_plus = quote_plus(q_ko)
+    return {
+        "q_ja": q_ja, "q_ko": q_ko,
+        "jp": [
+            ("돈키호테", f"https://www.donki.com/search/?q={q_ja_plus}"),
+            ("라쿠텐", f"https://search.rakuten.co.jp/search/mall/{quote(q_ja, safe='')}/"),
+            ("아마존JP", f"https://www.amazon.co.jp/s?k={q_ja_plus}"),
+            ("Google 쇼핑", f"https://www.google.com/search?tbm=shop&q={q_ja_plus}"),
+        ],
+        "kr": [
+            ("네이버쇼핑", f"https://search.shopping.naver.com/search/all?query={q_ko_plus}"),
+            ("쿠팡", f"https://www.coupang.com/np/search?q={q_ko_plus}"),
+            ("올리브영", f"https://www.oliveyoung.co.kr/store/search/getSearchMain.do?query={q_ko_plus}"),
+        ],
+    }
+
+
+def _brand_link(lang: str, slug: str | None) -> str | None:
+    slug = (slug or "").strip()
+    if not slug or not VERIFIED_BRAND_SLUG.match(slug):
+        return None
+    return f"{GENRANK_BASE}/{LANG_PREFIX[lang]}/e/{quote(slug, safe='')}"
+
+
+def build_static_cross_html(cat: dict, a: dict, catalog: dict, ins: dict) -> str:
+    cats = catalog.get("categories") or []
+    opts = []
+    for c in cats:
+        sel = " selected" if c["key"] == cat["key"] else ""
+        opts.append(f'<option value="{esc(c["key"])}"{sel}>{esc(c.get("name_ko") or c["key"])} ({esc(c.get("name_ja") or "")})</option>')
+    ko1 = a["ko1"]
+    ja1 = a["ja1"]
+    jo = a.get("jaOnly") or {}
+    ko_url = category_url_verified(cat, "ko")
+    ja_url = category_url_verified(cat, "ja")
+    kl = _brand_link("ko", ko1.get("slug"))
+    jl = _brand_link("ja", ja1.get("slug"))
+    r1_txt = "1위 일치" if a["r1Match"] else "1위 불일치"
+    if jo:
+        jo_txt = (
+            f"일본 TOP10에만 관측 후보: {esc(jo.get('name'))} (JA {jo.get('rank')}위 · 점수 {jo.get('score')}) — "
+            + ("한국 TOP10에 동일 영문 표기·한글 별칭 없음(표기 매칭 확인)" if jo.get("verified") else "표기 매칭 미확인(단독 추천 단정 안 함)")
+        )
+    else:
+        jo_txt = "일본 TOP10에만 관측 후보 없음(표기 매칭 기준)"
+    links = []
+    links.append(f'<a href="c/{esc(cat["key"])}.html">카테고리 시트 →</a>')
+    if ko_url:
+        links.append(f'<a href="{esc(ko_url)}" target="_blank" rel="noopener noreferrer">GenRank KO 원본 ↗</a>')
+    if ja_url:
+        links.append(f'<a href="{esc(ja_url)}" target="_blank" rel="noopener noreferrer">GenRank JA 원본 ↗</a>')
+    links.append('<a href="#staticInsights">157개 교차 분석 ↓</a>')
+    cross_ev = (
+        f'<div class="cross-line"><strong>{esc(cat.get("name_ko"))}</strong> · TOP10 브랜드 표기 일치 <strong>{a["match"]}/10</strong> · {r1_txt}'
+        f' · ko {esc(ins["meta"]["ko"]["edition"])} 주간 v{esc(ins["meta"]["ko"]["version"])} / ja {esc(ins["meta"]["ja"]["edition"])} 월간 v{esc(ins["meta"]["ja"]["version"])}</div>'
+        f'<div>한국 1위 {("<a href=\"" + esc(kl) + "\" target=\"_blank\" rel=\"noopener noreferrer\">" + esc(ko1.get("name")) + "</a>") if kl else esc(ko1.get("name"))} (KO 점수 {ko1.get("score")} · 전주 대비 {esc(ko1.get("move"))})</div>'
+        f'<div>일본 1위 {("<a href=\"" + esc(jl) + "\" target=\"_blank\" rel=\"noopener noreferrer\">" + esc(ja1.get("name")) + "</a>") if jl else esc(ja1.get("name"))} (JA 점수 {ja1.get("score")})</div>'
+        f'<div class="cross-note">{jo_txt}</div>'
+        f'<div class="cross-links">{" · ".join(links)}</div>'
+    )
+    return (
+        '<div class="cross-head">'
+        '<label for="catSelect">교차 비교 카테고리</label>'
+        f'<select id="catSelect" aria-label="교차 비교 카테고리 선택">{"".join(opts)}</select>'
+        '</div>\n'
+        f'      <div id="crossEvidence" class="cross-evidence">{cross_ev}</div>'
+    )
+
+
+def build_alt_html(cat: dict, a: dict, ins: dict, fx: dict) -> str:
+    fx100 = round(float(fx.get("jpy_to_krw") or 8.2416) * 100, 2)
+    d = DEFAULT_INPUT
+    v = calc_verdict(d["jp"], d["kr"], d["bag"], d["usd"], d["tax"], d["open"], fx100)
+    ko1, ja1, jo = a["ko1"], a["ja1"], a.get("jaOnly") or {}
+    kl = _brand_link("ko", ko1.get("slug"))
+    jl = _brand_link("ja", ja1.get("slug"))
+    jo_label = (
+        "일본 TOP10에만 관측 (한국 TOP10에 동일 표기 없음 · 매칭 확인)"
+        if jo.get("verified") else "표기 매칭 미확인 참고 후보 (단독 추천 단정 안 함)"
+    )
+    orig_name = esc(ko1.get("name"))
+    orig_html = f'<a href="{esc(kl)}" target="_blank" rel="noopener noreferrer">{orig_name}</a>' if kl else orig_name
+    sub_name = esc(jo.get("name") or ja1.get("name"))
+    sub_html = f'<a href="{esc(jl)}" target="_blank" rel="noopener noreferrer">{sub_name}</a>' if jl else sub_name
+    ko_url = category_url_verified(cat, "ko")
+    ja_url = category_url_verified(cat, "ja")
+    src_links = []
+    if ko_url:
+        src_links.append(f'<a href="{esc(ko_url)}" target="_blank" rel="noopener noreferrer">GenRank KO 카테고리 ↗</a>')
+    if ja_url:
+        src_links.append(f'<a href="{esc(ja_url)}" target="_blank" rel="noopener noreferrer">GenRank JA 카테고리 ↗</a>')
+    be_ok = v["breakeven"]
+    be_bad = d["kr"] / (v["fx"] * (1 + v["tax"]))
+    body = (
+        '<div class="alt-grid">\n'
+        '  <article class="alt-card" id="altOriginal">\n'
+        f'    <div class="alt-tag">원래 후보 · 한국 AI TOP10 | 1위 (KO {ko1.get("score")})</div>\n'
+        f'    <h3>{orig_html}</h3>\n'
+        f'    <p class="alt-sub">KO 전주 대비: {esc(ko1.get("move"))} · 입력가 ¥{fmt_int(d["jp"])} / ₩{fmt_int(d["kr"])} 기준</p>\n'
+        f'    <div class="alt-receipt">일본 실부담 ₩{fmt_int(v["jp_eff_krw"])} → <strong>{esc(v["title"])}</strong></div>\n'
+        '  </article>\n'
+        '  <article class="alt-card" id="altSubstitute">\n'
+        f'    <div class="alt-tag">대체 후보 · {esc(jo_label)} | JA {jo.get("rank")}위 (JA {jo.get("score")})</div>\n'
+        f'    <h3>{sub_html}</h3>\n'
+        f'    <p class="alt-sub">같은 입력가를 적용한 시뮬레이션 · 손익분기 일본 세전가 ¥{fmt_int(be_ok)} 이하이면 일본 구매 유리</p>\n'
+        f'    <div class="alt-receipt">현재 ¥{fmt_int(d["jp"])} → 일본 실부담 ₩{fmt_int(v["jp_eff_krw"])} · 한국가 ₩{fmt_int(d["kr"])} 대비 '
+        f'{"일본 +₩" + fmt_int(v["diff"]) if v["diff"] > 0 else ("한국 +₩" + fmt_int(abs(v["diff"])) if v["diff"] < 0 else "±₩0")}</div>\n'
+        '  </article>\n'
+        '</div>\n'
+        f'<p class="alt-breakeven" id="altBreakeven"><strong>손익분기 일본 세전가 ¥{fmt_int(be_ok)}</strong> — 리펀드 조건(같은 매장·같은 날 세전 ¥5,000 이상 · 미개봉) 충족 시 이 가격 이하이면 일본 구매 유리. '
+        f'환급 불가(합계 미달·개봉) 시 손익분기 ¥{fmt_int(be_bad)}. 현재 입력 ¥{fmt_int(d["jp"])}는 {esc(v["title"])}.</p>\n'
+        f'<p class="alt-meta" id="altMeta">가격은 입력값을 두 후보에 똑같이 적용한 시뮬레이션이며 실제 매장가가 아닙니다. 손익분기 = 한국 구매가 ÷ 적용 환율(100 JPY = ₩{fx100}). '
+        f'측정 주·버전 차이(ko {esc(ins["meta"]["ko"]["edition"])} 주간 v{esc(ins["meta"]["ko"]["version"])} / ja {esc(ins["meta"]["ja"]["edition"])} 월간 v{esc(ins["meta"]["ja"]["version"])})로 '
+        f'<strong>TOP10 관측 여부 참고 비교</strong>이며 순위 차 단정이 아닙니다. TOP10 밖이라도 추천하지 않거나 품질이 낮다는 뜻이 아닙니다. '
+        f'{" · ".join(src_links)}</p>'
+    )
+    return '<div id="altBody">' + body + '</div>'
+
+
+def build_actions_html(cat: dict, a: dict) -> str:
+    lk = _store_links(cat, a)
+    jp = "".join(
+        f'<a class="na-link" href="{esc(u)}" target="_blank" rel="noopener noreferrer">{esc(n)} ↗</a>' for n, u in lk["jp"]
+    )
+    kr = "".join(
+        f'<a class="na-link" href="{esc(u)}" target="_blank" rel="noopener noreferrer">{esc(n)} ↗</a>' for n, u in lk["kr"]
+    )
+    return '<div id="naBody">' + (
+        f'<div class="na-query">일본 검색어: <strong>{esc(lk["q_ja"])}</strong> · 한국 검색어: <strong>{esc(lk["q_ko"])}</strong></div>\n'
+        '<div class="na-grid">\n'
+        f'  <div class="na-group"><div class="na-label">일본 구매처 검색 (새 창)</div><div class="na-links">{jp}</div></div>\n'
+        f'  <div class="na-group"><div class="na-label">한국 최저가 비교 (새 창)</div><div class="na-links">{kr}</div></div>\n'
+        '  <div class="na-group"><div class="na-label">이 영수증 이어가기</div><div class="na-links">'
+        '<button type="button" class="na-link na-btn" id="cartAddBtn">내 장바구니에 담기 ($800 누적)</button>'
+        '<a class="na-link" href="#cartSection">공항 리펀드 체크리스트 &amp; .ics 알림</a>'
+        '</div></div>\n'
+        '</div>'
+    ) + '</div>'
+
+
+def build_insights_html(ins: dict) -> str:
+    r1 = ins["r1"]
+    t10 = ins["top10"]
+    jo = ins["ja_only"]
+    m = ins["meta"]
+    out = []
+    out.append('  <section id="staticInsights" class="insights" aria-labelledby="insightsTitle">')
+    out.append('    <div class="list-head">')
+    out.append('      <h2 id="insightsTitle">02 · 157개 카테고리 실측 발견 — 한·일 AI가 엇갈린 지점</h2>')
+    out.append(f'      <span>catalog.json {m["categories"]}개 × {m["rows"]:,}행 전수 집계 · GenRank.com API v2 스냅샷</span>')
+    out.append('    </div>')
+    out.append(
+        f'    <p class="dir-lead">키워드 추측이 아니라 <strong>실제 API 응답 {m["rows"]:,}행을 전수 집계</strong>한 값입니다. '
+        f'표기 매칭은 영문·숫자 토큰과 한글·가나·한자 별칭 사전으로 확인하고, 확인되지 않으면 ‘표기 매칭 미확인’으로 남깁니다. '
+        f'측정 주·버전이 다른 두 인덱스(ko {esc(m["ko"]["edition"])} 주간 v{esc(m["ko"]["version"])} / ja {esc(m["ja"]["edition"])} 월간 v{esc(m["ja"]["version"])})라 '
+        f'<strong>TOP10 관측 여부 참고 비교</strong>이며 순위 차 단정이 아닙니다. TOP10 밖이라도 추천하지 않거나 품질이 낮다는 뜻이 아닙니다.</p>'
+    )
+    out.append('    <div class="stat-row">')
+    out.append(
+        f'      <div class="stat"><span class="k">KO·JA 1위 표기 불일치</span><span class="v">{r1["mismatch"]} / {r1["total"]}</span>'
+        f'<span class="d">{r1["mismatch_pct"]}% · 1위 일치 {r1["match"]}개</span></div>'
+    )
+    out.append(
+        f'      <div class="stat"><span class="k">KO↔JA TOP10 평균 브랜드 일치</span><span class="v">{t10["avg_matched"]} / 10</span>'
+        f'<span class="d">KO TOP10 항목 중 JA TOP10에 같은 브랜드가 관측된 수</span></div>'
+    )
+    out.append(
+        f'      <div class="stat"><span class="k">TOP10 완전 별개 카테고리</span><span class="v">{t10["zero_categories"]}개</span>'
+        f'<span class="d">{t10["zero_pct"]}% · 표기 매칭 기준</span></div>'
+    )
+    out.append(
+        f'      <div class="stat"><span class="k">일본 TOP10에만 관측 후보 있는 카테고리</span><span class="v">{jo["categories"]} / {r1["total"]}</span>'
+        f'<span class="d">표기 매칭 확인 {jo["categories"]}개 · 미확인 {jo["unverified"]}개</span></div>'
+    )
+    out.append('    </div>')
+
+    # ① 완전 별개 시장 TOP 5
+    out.append('    <div class="insight-block">')
+    out.append('      <h3>① TOP10 겹침 0/10 ‘별개 시장’ 후보 TOP 5 <small>별칭 사전 기준 일치 0/10 · 브랜드 풀 합계 큰 순</small></h3>')
+    out.append('      <div class="insight-cards">')
+    for z in ins["zero_top"]:
+        links = [f'<a href="{esc(z["page"])}">카테고리 시트 →</a>']
+        if z["ko_url"]:
+            links.append(f'<a href="{esc(z["ko_url"])}" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a>')
+        if z["ja_url"]:
+            links.append(f'<a href="{esc(z["ja_url"])}" target="_blank" rel="noopener noreferrer">GenRank JA ↗</a>')
+        out.append(
+            '        <article class="ins-card">'
+            f'<div class="ins-badge">일치 0/10 · 1위 불일치</div>'
+            f'<h4>{esc(z["name_ko"])}</h4>'
+            f'<div class="ins-vs"><span class="ins-side">KO 1위 <strong>{esc(z["ko1"])}</strong> ({z["ko1_score"]})</span>'
+            f'<span class="ins-side">JA 1위 <strong>{esc(z["ja1"])}</strong> ({z["ja1_score"]})</span></div>'
+            f'<div class="ins-meta">브랜드 수 KO {fmt_int(z["ko_brands"])} · JA {fmt_int(z["ja_brands"])} · {" · ".join(links)}</div>'
+            '</article>'
+        )
+    out.append('      </div>')
+    out.append('    </div>')
+
+    # ② 한쪽 AI TOP10에만 관측된 브랜드
+    out.append('    <div class="insight-block">')
+    out.append('      <h3>② 한쪽 AI TOP10에만 관측된 브랜드 TOP 5 <small>카테고리 관측 수 · 영문 토큰·별칭 매칭 기준</small></h3>')
+    out.append('      <div class="insight-cols">')
+    for side_key, side_title in (("ko_only", "한국 AI TOP10에만"), ("ja_only", "일본 AI TOP10에만")):
+        out.append(f'        <div class="ins-col"><div class="ins-col-t">{side_title}</div><ol class="ins-rank">')
+        for b in ins["one_sided_brands"][side_key]:
+            cats_txt = " · ".join(b["categories"])
+            out.append(
+                f'<li><span class="rk">{b["count"]}개 카테고리</span> <strong>{esc(b["label"])}</strong> '
+                f'<span class="ins-cats">예: {esc(cats_txt)}</span></li>'
+            )
+        out.append('        </ol></div>')
+    out.append('      </div>')
+    out.append('    </div>')
+
+    # ③ 한국 주간 급상승 TOP 5
+    out.append('    <div class="insight-block">')
+    out.append('      <h3>③ 한국 주간 순위 급상승 TOP 5 <small>previous_rank → rank · ko 주간 v7.2</small></h3>')
+    out.append('      <ol class="gain-list">')
+    for g in ins["gainers_top"]:
+        g_links = []
+        if g["brand_url"]:
+            g_links.append(f'<a href="{esc(g["brand_url"])}" target="_blank" rel="noopener noreferrer">GenRank 브랜드 페이지 ↗</a>')
+        if g["genrank_url"]:
+            g_links.append(f'<a href="{esc(g["genrank_url"])}" target="_blank" rel="noopener noreferrer">GenRank 카테고리 ↗</a>')
+        g_links.append(f'<a href="{esc(g["cat_url"])}">카테고리 시트 →</a>')
+        out.append(
+            f'<li><div class="gain-top"><strong>{esc(g["item"])}</strong> — {esc(g["name_ko"])} '
+            f'<span class="gain-num">▲{g["gain"]}</span> ({g["prev"]}위 → {g["rank"]}위 · 점수 {g["score"]})</div>'
+            f'<div class="ins-meta">{" · ".join(g_links)}</div></li>'
+        )
+    out.append('      </ol>')
+    out.append('    </div>')
+    out.append(
+        '    <p class="fine">집계 정의: ① “일치”는 KO TOP10 항목 이름과 JA TOP10 항목 이름 사이에 같은 영문·숫자 토큰(3자 이상) 또는 별칭(한글·가나·한자)이 있을 때만 셉니다. '
+        '두 언어 표기 특성상 실제 같은 브랜드라도 표기가 다르면 일치로 잡히지 않을 수 있어 <strong>보수적</strong>이며, ‘0/10’은 “별칭 사전 기준으로 겹침이 확인된 브랜드가 없다”는 뜻으로 완전한 시장 분리를 증명하지 않습니다. '
+        '② “한쪽 TOP10에만 관측”은 그 카테고리 TOP10 안에서만의 관측이며 다른 카테고리나 TOP10 밖에서 그 브랜드를 추천하지 않는다는 뜻이 아닙니다. '
+        '③ 급상승은 한국 주간 인덱스가 제공하는 previous_rank 값 그대로이며 일본 월간 인덱스는 전월 순위를 제공하지 않아 비교하지 않습니다. '
+        f'데이터 출처: <a href="https://www.genrank.com" target="_blank" rel="noopener noreferrer">GenRank.com</a> · {esc(FIXED_DISCLOSURE)}</p>'
+    )
+    out.append('  </section>')
+    return "\n".join(out)
+
+
+# ---------------------------------------------------------------------------
+# 카테고리 정적 페이지 (c/*.html)
+# ---------------------------------------------------------------------------
 PAGE_CSS = """
   :root {
     --paper: #F4EFE4;
@@ -113,6 +1101,7 @@ PAGE_CSS = """
   .memo { padding: 10px 16px; border-bottom: 1.5px dashed var(--ink); font-size: 12.5px; line-height: 1.5; display: grid; gap: 4px; }
   .memo strong { font-family: var(--mono); font-size: 10.5px; margin-right: 6px; }
   .memo .r { color: var(--red); }
+  .memo.cross { background: var(--paper); font-family: var(--mono); font-size: 11.5px; }
   .board { display: grid; grid-template-columns: minmax(0, 1fr); padding: 12px 16px 6px; }
   @media (min-width: 640px) { .board { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; } }
   .col { padding-bottom: 10px; }
@@ -350,8 +1339,8 @@ def page_title(cat: dict) -> str:
 def page_description(cat: dict, meta: dict) -> str:
     nk = clean(cat.get("name_ko") or cat.get("key"))
     nj = clean(cat.get("name_ja") or "")
-    ko_r = (((cat.get("top10") or {}).get("ko") or {}).get("rankings") or [])
-    ja_r = (((cat.get("top10") or {}).get("ja") or {}).get("rankings") or [])
+    ko_r = r10(cat, "ko")
+    ja_r = r10(cat, "ja")
     ko1 = clip(ko_r[0].get("name"), 34) if ko_r else "-"
     ja1 = clip(ja_r[0].get("name"), 34) if ja_r else "-"
     return clean(
@@ -361,7 +1350,7 @@ def page_description(cat: dict, meta: dict) -> str:
     )
 
 
-def build_category_page(cat: dict, meta: dict) -> str:
+def build_category_page(cat: dict, meta: dict, cross: dict) -> str:
     key = cat["key"]
     canonical = f"{SITE_URL}/c/{key}.html"
     title = page_title(cat)
@@ -393,18 +1382,34 @@ def build_category_page(cat: dict, meta: dict) -> str:
         memo_rows.append(f'<div class="r"><strong>규정 주의</strong>{esc(cat.get("rule"))}</div>')
     memo_html = f'<div class="memo">{"".join(memo_rows)}</div>' if memo_rows else ""
 
+    jo = cross.get("jaOnly") or {}
+    if jo:
+        jo_txt = (
+            f'일본 TOP10에만 관측 후보: {esc(jo.get("name"))} (JA {jo.get("rank")}위 · 점수 {jo.get("score")}) — '
+            + ("한국 TOP10에 동일 영문 표기·한글 별칭 없음(표기 매칭 확인)" if jo.get("verified") else "표기 매칭 미확인(단독 추천 단정 안 함)")
+        )
+    else:
+        jo_txt = "일본 TOP10에만 관측 후보 없음(표기 매칭 기준)"
+    cross_html = (
+        '    <section class="memo cross" aria-label="교차 관측">'
+        f'<div><strong>교차 관측</strong>TOP10 브랜드 표기 일치 {cross.get("match", 0)}/10 · 1위 '
+        f'{"일치" if cross.get("r1Match") else "불일치"} · {jo_txt}</div>'
+        f'<div><strong>참고</strong>{esc(ko_ed)} / {esc(ja_ed)} — 측정 주·버전이 달라 TOP10 관측 여부 참고 비교이며 순위 차 단정이 아님. '
+        'TOP10 밖이라도 추천하지 않거나 품질이 낮다는 뜻이 아님.</div>'
+        '</section>'
+    )
+
     ko_url = category_url_verified(cat, "ko")
     ja_url = category_url_verified(cat, "ja")
     ctas = ['<a class="cta solid" href="../index.html">역전영수증 계산기에서 비교하기 →</a>']
+    ctas.append('<a class="cta ghost" href="../index.html#cartSection">내 장바구니·저장함</a>')
     if ko_url:
         ctas.append(f'<a class="cta ghost" href="{esc(ko_url)}" target="_blank" rel="noopener noreferrer">KO 원본 카테고리 ↗</a>')
     if ja_url:
         ctas.append(f'<a class="cta ghost" href="{esc(ja_url)}" target="_blank" rel="noopener noreferrer">JA 원본 카테고리 ↗</a>')
     ctas.append('<a class="cta ghost" href="../index.html#staticDirectory">전체 157개 카테고리 색인</a>')
 
-    details = (
-        f"기준일: {esc(ko_ed)} · {esc(ja_ed)} 캐시"
-    )
+    details = f"기준일: {esc(ko_ed)} · {esc(ja_ed)} 캐시"
     return f"""<!doctype html>
 <html lang="ko">
 <head>
@@ -458,6 +1463,7 @@ def build_category_page(cat: dict, meta: dict) -> str:
       <strong>고지</strong> {esc(FIXED_DISCLOSURE)} · {esc(details)} · 예시 가격은 시뮬레이션입니다. · 실시간 API 호출이 아닌 GenRank.com API v2 응답 스냅샷입니다. · 주기·버전이 달라 두 순위를 합산하지 않고 각각 표기합니다.
     </section>
     {memo_html}
+{cross_html}
     <section class="board" aria-label="한국·일본 AI 추천 TOP 10">
       {rank_table(cat, meta, "ko")}
       {rank_table(cat, meta, "ja")}
@@ -496,13 +1502,14 @@ def build_directory_html(catalog: dict) -> str:
     parts = []
     parts.append('  <section id="staticDirectory" class="directory" aria-labelledby="dirTitle">')
     parts.append('    <div class="list-head">')
-    parts.append('      <h2 id="dirTitle">03 · 전체 카테고리 정적 색인</h2>')
-    parts.append(f'      <span>{len(cats)}개 카테고리 · JS 없이 열리는 카테고리 시트</span>')
+    parts.append('      <h2 id="dirTitle">06 · 전체 카테고리 정적 색인</h2>')
+    parts.append(f'      <span>{len(cats)}개 카테고리 · JS 없이 열리는 카테고리 시트 · GenRank.com 직링크 {len(cats) * 2}개</span>')
     parts.append("    </div>")
     parts.append(
         f'    <p class="dir-lead">한·일 AI 추천 {len(cats)}개 카테고리를 대분류별로 정리했습니다. '
-        "각 링크는 JavaScript 없이도 읽히는 정적 HTML 페이지로 연결되며, 한국·일본 TOP 10 실측 표와 "
-        "측정 주·기준일을 담고 있습니다. "
+        "각 항목은 JavaScript 없이도 읽히는 정적 HTML 페이지로 연결되며, 한국·일본 TOP 10 실측 표와 "
+        "측정 주·기준일을 담고 있습니다. 함께 붙은 <strong>GenRank KO / JA</strong> 링크는 이 카테고리 순위가 나온 "
+        "GenRank.com 원본 카테고리 페이지 직링크입니다. "
         f"{esc(FIXED_DISCLOSURE)} · "
         f'{esc(edition_line(meta, "ko"))} / {esc(edition_line(meta, "ja"))} 캐시 · 예시 가격은 시뮬레이션입니다.</p>'
     )
@@ -510,14 +1517,24 @@ def build_directory_html(catalog: dict) -> str:
         items = by_group.get(g) or []
         if not items:
             continue
-        lis = "".join(
-            f'<li><a href="c/{esc(c["key"])}.html">{esc(c.get("name_ko") or c["key"])}</a>'
-            f'<span class="dir-ja">{esc(c.get("name_ja") or "")}</span></li>'
-            for c in items
-        )
+        lis = []
+        for c in items:
+            key = c["key"]
+            sm = re.fullmatch(r"[a-z0-9-]+", key)
+            ko_url = category_url_verified(c, "ko") if sm else None
+            ja_url = category_url_verified(c, "ja") if sm else None
+            src = ""
+            if ko_url:
+                src += f'<a class="dir-src" href="{esc(ko_url)}" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a>'
+            if ja_url:
+                src += f'<a class="dir-src" href="{esc(ja_url)}" target="_blank" rel="noopener noreferrer">JA ↗</a>'
+            lis.append(
+                f'<li><a href="c/{esc(key)}.html">{esc(c.get("name_ko") or key)}</a>'
+                f'<span class="dir-ja">{esc(c.get("name_ja") or "")}</span>{src}</li>'
+            )
         parts.append(f'    <div class="dir-group">')
         parts.append(f'      <h3>{esc(g)} <small>{len(items)}</small></h3>')
-        parts.append(f'      <ul class="dir-list">{lis}</ul>')
+        parts.append(f'      <ul class="dir-list">{"".join(lis)}</ul>')
         parts.append("    </div>")
     parts.append("  </section>")
     return "\n".join(parts)
@@ -553,41 +1570,49 @@ START_MARK = "<!-- STATIC_DIRECTORY:START -->"
 END_MARK = "<!-- STATIC_DIRECTORY:END -->"
 
 
-def inject_directory(index_path: Path, directory_html: str) -> bool:
+def inject_between(index_path: Path, start_mark: str, end_mark: str, inner: str) -> tuple[bool, bool]:
+    """마커 사이 내용을 inner 로 교체. 반환: (마커 존재, 변경 여부)."""
     text = index_path.read_text(encoding="utf-8")
-    if START_MARK not in text or END_MARK not in text:
-        print("  ! index.html 에 STATIC_DIRECTORY 마커가 없어 색인 주입을 건너뜁니다", file=sys.stderr)
-        return False
-    a = text.index(START_MARK) + len(START_MARK)
-    b = text.index(END_MARK)
+    if start_mark not in text or end_mark not in text:
+        return False, False
+    a = text.index(start_mark) + len(start_mark)
+    b = text.index(end_mark)
     if b < a:
-        print("  ! index.html STATIC_DIRECTORY 마커 순서가 잘못되었습니다", file=sys.stderr)
-        return False
-    new_text = text[:a] + "\n" + directory_html + "\n  " + text[b:]
+        return False, False
+    new_text = text[:a] + "\n" + inner + "\n  " + text[b:]
     if new_text != text:
         index_path.write_text(new_text, encoding="utf-8")
-        return True
-    return False
+        return True, True
+    return True, False
 
 
 def main() -> int:
     root = Path(__file__).resolve().parent.parent
-    ap = argparse.ArgumentParser(description="역전영수증 정적 카테고리 페이지·sitemap·index 색인 생성")
+    ap = argparse.ArgumentParser(description="역전영수증 정적 카테고리 페이지·실측 발견·index 블록 생성")
     ap.add_argument("--catalog", default=str(root / "data" / "catalog.json"), help="입력 catalog.json 경로")
+    ap.add_argument("--fx", default=str(root / "data" / "fx.json"), help="입력 fx.json 경로")
     ap.add_argument("--out", default=str(root / "c"), help="c/*.html 출력 디렉터리")
     ap.add_argument("--sitemap", default=str(root / "sitemap.xml"), help="sitemap.xml 출력 경로")
-    ap.add_argument("--index", default=str(root / "index.html"), help="색인을 주입할 index.html 경로")
+    ap.add_argument("--insights", default=str(root / "data" / "insights.json"), help="insights.json 출력 경로")
+    ap.add_argument("--index", default=str(root / "index.html"), help="정적 블록을 주입할 index.html 경로")
     ap.add_argument("--lastmod", default=DEFAULT_LASTMOD, help="sitemap lastmod (YYYY-MM-DD)")
-    ap.add_argument("--no-index", action="store_true", help="index.html 색인 주입 생략")
+    ap.add_argument("--no-index", action="store_true", help="index.html 주입 생략")
     args = ap.parse_args()
 
     cat_path = Path(args.catalog)
-    catalog = json.loads(cat_path.read_text(encoding="utf-8"))
+    catalog_bytes = cat_path.read_bytes()
+    catalog = json.loads(catalog_bytes.decode("utf-8"))
+    fx_path = Path(args.fx)
+    fx = json.loads(fx_path.read_text(encoding="utf-8"))
     cats = catalog.get("categories") or []
     meta = catalog.get("meta") or {}
     if not cats:
         print("catalog.json 에 categories 가 없습니다", file=sys.stderr)
         return 1
+
+    insights, analyses = compute_insights(catalog, catalog_bytes)
+    ins_path = Path(args.insights)
+    ins_path.write_text(json.dumps(insights, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
     out_dir = Path(args.out)
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -600,13 +1625,12 @@ def main() -> int:
             print(f"  ! 안전하지 않은 key 건너뜀: {key!r}", file=sys.stderr)
             continue
         keys.add(key)
-        (out_dir / f"{key}.html").write_text(build_category_page(c, meta), encoding="utf-8")
+        (out_dir / f"{key}.html").write_text(build_category_page(c, meta, analyses[key]), encoding="utf-8")
         for lang in ("ko", "ja"):
-            for r in (((c.get("top10") or {}).get(lang) or {}).get("rankings") or []):
+            for r in r10(c, lang):
                 if not brand_url(lang, r.get("slug")):
                     skipped_slug += 1
 
-    # 이전 실행에서 남은 고아 페이지 정리 (catalog 에 없는 key)
     removed = 0
     for p in out_dir.glob("*.html"):
         if p.stem not in keys:
@@ -617,13 +1641,38 @@ def main() -> int:
     Path(args.sitemap).write_text(sitemap_txt, encoding="utf-8")
     n_urls = sitemap_txt.count("<loc>")
 
-    changed = False
+    changed = {"directory": False, "insights": False, "verdict": False, "rule": False, "cross": False, "alt": False, "actions": False}
+    missing = []
     if not args.no_index:
-        changed = inject_directory(Path(args.index), build_directory_html(catalog))
+        index_path = Path(args.index)
+        default_cat = next((c for c in cats if c["key"] == DEFAULT_CAT_KEY), cats[0])
+        default_a = analyses[default_cat["key"]]
+        blocks = [
+            ("STATIC_DIRECTORY", build_directory_html(catalog)),
+            ("STATIC_INSIGHTS", build_insights_html(insights)),
+            ("STATIC_VERDICT", build_static_verdict_html(default_cat, default_a, insights, fx)),
+            ("STATIC_RULE", build_static_rule_html(default_cat, fx)),
+            ("STATIC_CROSS", build_static_cross_html(default_cat, default_a, catalog, insights)),
+            ("STATIC_ALT", build_alt_html(default_cat, default_a, insights, fx)),
+            ("STATIC_ACTIONS", build_actions_html(default_cat, default_a)),
+        ]
+        for name, inner in blocks:
+            ok, ch = inject_between(index_path, f"<!-- {name}:START -->", f"<!-- {name}:END -->", inner)
+            if not ok:
+                missing.append(name)
+            if name == "STATIC_DIRECTORY":
+                changed["directory"] = ch
+            else:
+                changed[name.replace("STATIC_", "").lower()] = ch
 
     print(f"built {len(keys)} category pages -> {out_dir}")
     print(f"sitemap: {n_urls} urls -> {args.sitemap} (lastmod {args.lastmod})")
-    print(f"index directory: {'updated' if changed else ('skipped' if args.no_index else 'unchanged')}")
+    print(f"insights: {ins_path} — 1위 불일치 {insights['r1']['mismatch']}/{insights['r1']['total']} ({insights['r1']['mismatch_pct']}%), "
+          f"TOP10 평균 일치 {insights['top10']['avg_matched']}/10, 완전 별개 {insights['top10']['zero_categories']}개 ({insights['top10']['zero_pct']}%), "
+          f"일본 단독 후보 {insights['ja_only']['categories']}개 (미확인 {insights['ja_only']['unverified']})")
+    print("index blocks: " + ", ".join(f"{k}={'updated' if v else 'unchanged'}" for k, v in changed.items()))
+    if missing:
+        print(f"  ! index.html 에 없는 마커: {', '.join(missing)}", file=sys.stderr)
     if removed:
         print(f"removed {removed} orphan pages")
     if skipped_slug:

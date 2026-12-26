@@ -12,6 +12,32 @@
 
 ---
 
+## 실행 방법 (Quick Start)
+
+```bash
+# 1) 로컬 정적 서버로 바로 열기 (별도 빌드 단계 없음 — 정적 HTML/JSON)
+cd yeokjeon-receipt
+python3 -m http.server 8000
+# 브라우저: http://localhost:8000/
+# 카테고리 시트 예: http://localhost:8000/c/products-beauty-base-makeup.html
+
+# 2) GenRank.com API v2 스냅샷 동기화 (키는 환경변수로만 전달, 파일·로그에 기록하지 않음)
+GENRANK_API_KEY=... python3 scripts/sync_genrank.py --out data
+
+# 3) 정적 페이지(157)·실측 통계(insights.json)·index.html 정적 블록·sitemap 재생성 (외부 API 호출 없음, idempotent)
+python3 scripts/build_static_pages.py
+
+# 4) 오류·빈 결과 상태 UI 확인용 로컬 훅
+#    http://localhost:8000/?debug_state=error    → 오류 안내 + '다시 불러오기'
+#    http://localhost:8000/?debug_state=empty    → 빈 결과 안내 + '필터 초기화'
+```
+
+- **GitHub Actions 주간 자동 갱신** — `.github/workflows/weekly-sync.yml`이 매주 월요일 03:00 UTC(`cron: '0 3 * * 1'`)와 수동 실행(`workflow_dispatch`)으로 `scripts/sync_genrank.py` → `scripts/build_static_pages.py` → 변경이 있을 때만 자동 커밋·푸시를 실행합니다. 저장소 Settings → Secrets and variables → Actions에 `GENRANK_API_KEY`를 등록하면 켜지고, **미설정이면 오류 없이 건너뜁니다(graceful skip)**. 사람이 스크립트를 직접 돌리지 않아도 새 주 데이터로 정적 페이지·통계가 갱신됩니다.
+- **데이터 무변조** — `build_static_pages.py`는 `data/catalog.json`·`data/fx.json`을 읽기 전용 입력으로만 쓰고 수정하지 않습니다. 실제로 바뀌는 파일은 `c/*.html`, `sitemap.xml`, `data/insights.json`, `index.html` 마커 블록뿐입니다.
+- **요구 사항** — Python 3.10+ 표준 라이브러리만 사용(추가 설치 패키지 없음).
+
+---
+
 ## 왜 이 도구인가
 
 "한국서 살까, 일본서 살까?"를 묻는 순간은 보통 **일본 여행 전날 밤**입니다. 기존의 순위 대시보드는 "무엇이 몇 위인지"만 보여 주고, 정작 그 브랜드를 어디서 사야 하는지는 계산해 주지 않습니다. 역전영수증은 두 가지를 결합합니다.
@@ -35,6 +61,12 @@
   - 같은 매장·같은 날 세전 ¥5,000 미달, 개봉 시 영수증 전체 환급 취소, $800 초과 시 자진신고 30% 감면·미신고 40%(반복 60%) 가산세 경고
 - **영수증 판정 복사**와 **공유 링크 복사** — 현재 입력값이 쿼리 파라미터(`?jp=&kr=&bag=&usd=&tax=&open=&fx=`)로 URL에 복원됩니다.
 - 예시 프리셋 4종(더미/시뮬레이션 예시 표기)
+- **정적 기본 판정 (JS 미실행 첫 HTML)** — 첫 HTML에 실제 `catalog.json`·`fx.json`으로 빌드 타임에 계산한 기본 예시(베이스 메이크업 · ¥2,700 / ₩21,900 / 합계 ¥5,400 / $320)의 판정 `한국 구매 유리 (+₩352)`, 실부담·환급·손익분기(¥2,657)가 직접 박혀 있습니다. `계산 중…` 같은 로딩 문구는 첫 HTML에 0건입니다.
+- **첫 5초 실측 근거 1줄 + ‘일본 AI만 미는 물건인가?’ 프레임** — 판정 카드 안에 `실측 근거: 157개 쇼핑 카테고리 중 KO/JA 1위 표기 불일치 144개(91.7%) · 이 카테고리 TOP10 브랜드 일치 0/10 · ko 2026-12-20 / ja 2026-11-29` 배지와 `157개 교차 분석 보기 ↓` 앵커가 붙습니다. 판정 규칙: ① 일본 TOP10에만 관측(표기 매칭 확인) + 가격 계산 일본 유리 → `일본에서 살 후보` ② 한·일 TOP10에 같은 브랜드 함께 관측 + 가격 계산 불리 → `한국에서 구매 권장` ③ 나머지·표기 매칭 불확실 → `순위로는 갈리지 않음 · 표기 매칭 확인 필요`. 표기 매칭은 영문·숫자 토큰 + 한글·가나·한자 별칭 사전으로 확인하고, 확인되지 않으면 단독 추천으로 단정하지 않습니다.
+- **교차 순위 근거 박스** — 157개 카테고리 선택(`#catSelect`)으로 그 카테고리의 실제 KO↔JA TOP10 브랜드 일치(X/10), 1위 일치/불일치, KO 1위·JA 1위 비교, KO 전주 대비 순위 변동, ‘일본 TOP10에만 관측 후보’와 GenRank KO/JA 원본 직링크를 바로 조회합니다.
+- **대체품 발견 (일본 TOP10 비교 영수증)** — 판정 아래 `대체품 발견` 섹션에서 같은 카테고리의 일본 TOP10 단독 관측 후보(기본 예시: 베이스 메이크업 JA 1위 **TIRTIR**)를 원래 후보(한국 AI 1위)와 나란히 비교하고 **손익분기 일본 세전가**(현재 입력 기준 ¥2,657 이하이면 일본 구매 유리, 환급 불가 시 ¥2,416)를 계산합니다. 가격은 두 후보에 같은 입력가를 적용한 시뮬레이션입니다.
+- **다음 행동 바(Next Action)** — 판정 직후 ① 일본 구매처 검색(돈키호테·라쿠텐·아마존JP·Google 쇼핑, 카테고리·후보명 동적 검색어) ② 한국 최저가 비교(네이버쇼핑·쿠팡·올리브영) ③ 내 장바구니에 담기($800 누적) ④ 공항 리펀드 체크리스트 & .ics 알림 ⑤ 영수증 판정 복사·공유 링크. 외부 검색 링크는 모두 `target="_blank" rel="noopener noreferrer"`입니다.
+- **상태 UI (안정성)** — `#dataStatusBanner`(loading / loading-slow 5초 / ready / empty / error), `#emptySearchState`(검색 0건 + 필터 초기화), `#errorRetryState`(오류 안내 + `다시 불러오기`), fetch 타임아웃 15초(AbortController), `?debug_state=error|empty` 로컬 확인 훅.
 
 ### 02 · 한·일 AI 추천 교차 도감 (157개)
 - 키워드 검색(한국어·日本語·English·브랜드명) + 대분류 필터(뷰티·향수·패션·전자·식품·음료·건강·생활·키즈·반려·기타)
@@ -43,7 +75,23 @@
 - 순위 변동 배지(`▲`/`▼`/`NEW`)는 해당 언어의 TOP 10 데이터에 `previous_rank`가 하나라도 수치로 있을 때만 표시: 한국(주간)은 전량 제공되어 그대로 표시, 일본(월간)은 전량 미제공이라 변동 배지 없이 순위·이름·점수만 표시하고 헤더에 `월간 인덱스 · 전월 대비 미제공`이라 안내
 - 대표 16개 카테고리의 교차 메모·규정 주의 표시
 - 카드의 `카테고리 시트 →` 링크로 JS 없이 열리는 정적 페이지(`c/{key}.html`)에 바로 이동
-- 데이터 불러오기 실패 시 오류 문구 + `다시 불러오기` 버튼 표시, 검색 결과 0건이면 빈 결과 안내 표시
+- 데이터 불러오기 실패 시 `#errorRetryState` 오류 안내 + `다시 불러오기` 버튼, 검색 결과 0건이면 `#emptySearchState` 빈 결과 안내 + `필터 초기화` 표시 (`?debug_state=error`, `?debug_state=empty`로 로컬 확인 가능)
+
+### 05 · 157개 카테고리 실측 발견 (`#staticInsights`) — 데이터의 새 쓰임
+- `scripts/build_static_pages.py`가 `data/catalog.json` **157개 카테고리 × 3,140행을 전수 집계**해 `data/insights.json`을 만들고, index.html 첫 HTML의 `#staticInsights` 섹션에 직접 렌더링합니다(클라이언트 계산·키워드 추측 아님).
+  - ① KO·JA 1위 표기 불일치: **144 / 157 (91.7%)** (1위 일치 13개)
+  - ② KO↔JA TOP10 평균 브랜드 일치: **1.45 / 10** · TOP10 겹침 0건(별개 시장 후보) **74개 (47.1%)** → ‘별개 시장’ 후보 TOP 5 카드(실제 KO 1위·JA 1위·브랜드 수 + GenRank KO/JA 직링크)
+  - ③ 한쪽 AI TOP10에만 관측된 브랜드 TOP 5 (한국: 다이소 9·Round Lab 8·Torriden 7·Aestura 5·ILLIYOON 5 / 일본: Panasonic 16·MUJI 11·CUREL 10·ORBIS 7·CEZANNE 6)
+  - ④ 한국 주간 순위 급상승 TOP 5 (`previous_rank` → `rank`: 아디다스 아디제로 드롭셋 프로 132→9 ▲123 등, GenRank 브랜드·카테고리 직링크 포함)
+  - ⑤ 일본 TOP10에만 관측 후보가 있는 카테고리 **150 / 157** (표기 매칭 확인 150 · 미확인 7)
+- 집계 정의와 한계를 화면에 명시: 표기 매칭은 영문·숫자 토큰(3자 이상)과 한글·가나·한자 별칭 사전 기준이라 **보수적**이며, ‘0/10’은 “별칭 사전 기준으로 겹침이 확인된 브랜드가 없다”는 뜻입니다. **ko 2026-12-20 주간 v7.2 / ja 2026-11-29 월간 v6.1 측정 주·버전 차이** 때문에 순위 차 몇 등 단정이 아니라 **TOP10 관측 여부 참고 비교**이며, **TOP10 밖이라도 추천하지 않거나 품질이 낮다는 뜻이 아닙니다.**
+- 기존 키워드 사전 기반 `역전·공통` 배지는 교차 도감 카드의 **보조 참고 표시**로만 남기고, 주 분석은 실측 교차 통계로 대체했습니다.
+
+### 06 · 내 쇼핑 장바구니 · 귀국 영수증 저장함 (`#cartSection`, localStorage)
+- `내 장바구니에 담기 ($800 누적)`로 현재 판정 품목(카테고리·원래/대체 후보·일본가·한국가·개봉 여부·실부담·차액·저장 당시 기준일 ko/ja)을 누적 저장. 첫 HTML에도 구조·버튼·$0 / $800 바·.ics 버튼이 그대로 보입니다(숨김 아님).
+- $800 면세 한도 대비 누적 사용액/잔여액 실시간 바, 품목별 **개봉/미개봉 체크**(환급 가능액 재계산), 개별 삭제·전체 비우기, **새 주 데이터 갱신 시 저장 당시 기준일과 비교한 순위 변동 알림 배지**.
+- **출국·환급 체크 알림(.ics)** — 출국일(기본값 오늘+7일)을 고르고 `.ics` 저장 → ① 출국일 아침 리펀드 체크(여권·영수증·미개봉·면세 봉투 유지 · $800 한도) ② 다음 주 월요일 09:00 AI 추천 순위 갱신 확인 일정이 캘린더 파일로 내려받아집니다.
+- **공항 리펀드 체크리스트 4항목**(여권·영수증·미개봉·면세 봉투 유지) 체크 상태 localStorage 유지.
 
 ### 03 · 정적 카테고리 페이지 (c/*.html, 157개)
 - 카테고리마다 `c/{key}.html` 정적 HTML **157개**. JavaScript 없이도 첫 HTML에서 전체 내용을 검색엔진·AI 심사위원이 그대로 읽습니다.
@@ -133,12 +181,14 @@ GET https://www.genrank.com/api/v2/categories/{key}/rankings?language=ja&limit=1
 ## 아키텍처
 
 ```
-index.html                 정적 단일 페이지(인라인 CSS/JS, 외부 CDN·추적 스크립트 0건) — 첫 HTML에 정적 요약·157개 카테고리 색인 포함
-c/{key}.html               157개 정적 카테고리 페이지 (scripts/build_static_pages.py 생성, JS 없이 읽힘)
+index.html                 정적 단일 페이지(인라인 CSS/JS, 외부 CDN·추적 스크립트 0건) — 첫 HTML에 정적 판정·실측 발견·장바구니 구조·157개 카테고리 색인 포함
+c/{key}.html               157개 정적 카테고리 페이지 (교차 관측·원본 링크 포함, scripts/build_static_pages.py 생성, JS 없이 읽힘)
 data/catalog.json          GenRank.com API v2 응답 스냅샷 157개 카테고리 (순위·브랜드 수·신호·TOP 10 상세, 빌더는 읽기 전용)
+data/insights.json         전수 실측 집계 (1위 표기 일치율·TOP10 교차 일치·일본 단독 후보·한쪽 AI 전용 브랜드·급상승, build_static_pages.py 생성)
 data/fx.json               ECB 환율 스냅샷
 scripts/sync_genrank.py    스냅샷 재생성 스크립트 (API 키는 환경변수에서만 읽음)
-scripts/build_static_pages.py  c/*.html 157개 + sitemap.xml(158 URL) + index.html 정적 색인 생성 (외부 API 호출 없음)
+scripts/build_static_pages.py  c/*.html 157개 + sitemap.xml(158 URL) + data/insights.json + index.html 정적 블록 7개 생성 (외부 API 호출 없음)
+.github/workflows/weekly-sync.yml  매주 월요일 03:00 UTC + 수동 실행 주간 스냅샷·정적 페이지 자동 갱신 (GENRANK_API_KEY 미설정 시 graceful skip)
 sitemap.xml                메인 1 + 카테고리 157 = 158개 URL
 robots.txt                 크롤러 허용 + Sitemap (프로젝트 페이지 경로 /yeokjeon-receipt/ 기준; 도메인 루트 robots.txt는 GitHub Pages 프로젝트 페이지라 제어 범위 밖)
 assets/og-yeokjeon-receipt.png  OG 이미지 (1200×630)
@@ -176,7 +226,7 @@ python3 scripts/build_static_pages.py
 # index.html 색인 주입만 생략: --no-index
 ```
 
-`index.html` 의 `<!-- STATIC_DIRECTORY:START -->` 와 `<!-- STATIC_DIRECTORY:END -->` 사이가 자동 치환됩니다. 스크립트는 카테고리 원본 링크를 catalog.json의 `ko.url`/`ja.url`에서 그대로 쓰고, 브랜드 링크는 검증된 형식(`/ko-kr/e/{slug}`, `/ja-jp/e/{slug}`)에 맞을 때만 생성합니다.
+`index.html`의 마커 블록 7곳(`STATIC_DIRECTORY`, `STATIC_INSIGHTS`, `STATIC_VERDICT`, `STATIC_RULE`, `STATIC_CROSS`, `STATIC_ALT`, `STATIC_ACTIONS`)이 자동 치환되며, 같은 입력이면 두 번 돌려도 같은 바이트(idempotent)입니다. 카테고리 원본 링크는 catalog.json의 `ko.url`/`ja.url` 검증 형식(`/ko-kr/c/{key}`, `/ja-jp/c/{key}`)을 쓰고, 브랜드 링크는 `/ko-kr/e/{slug}`, `/ja-jp/e/{slug}` 형식이 검증될 때만 생성합니다. `index.html` 첫 HTML에는 157개 카테고리 각각의 GenRank KO/JA 카테고리 직링크가 들어갑니다.
 
 ### 로컬 실행
 
@@ -211,6 +261,8 @@ python3 -m http.server 8000
 ```
 
 > GitHub Actions 워크플로(`actions/deploy-pages`)로 배포하고 싶다면 저장소 Settings → Pages → Source를 `GitHub Actions`로 바꾸고 `actions/configure-pages` + `actions/upload-pages-artifact`(path: `.`) + `actions/deploy-pages` 3단계 워크플로를 추가하면 됩니다. 기본 구성은 브랜치 게시만으로 동작합니다.
+>
+> 주간 데이터 갱신은 `.github/workflows/weekly-sync.yml`이 담당합니다(배포는 기존 `main` 브랜치 GitHub Pages 빌드로 자동 반영).
 
 ## English
 

@@ -324,6 +324,172 @@
   .dir-list a { font-size: 12.5px; font-weight: 700; text-decoration: none; }
   .dir-list a:hover { border-bottom: 1px solid var(--ink); }
   .dir-ja { font-size: 10.5px; color: var(--muted); }
+  .dir-src {
+    font-family: var(--mono); font-size: 9.5px; font-weight: 700; text-decoration: none;
+    border: 1px solid var(--line); background: var(--paper); padding: 1px 4px; color: var(--muted); white-space: nowrap;
+  }
+  .dir-src:hover { border-color: var(--ink); color: var(--ink); }
+
+  /* ---------- v2: status banner / state panels ---------- */
+  .status-banner {
+    margin: 0; padding: 9px 16px; border-bottom: 1.5px dashed var(--ink);
+    background: var(--paper); font-family: var(--mono); font-size: 11.5px; line-height: 1.55; color: #2F2B25; word-break: keep-all;
+  }
+  .status-banner strong { margin-right: 4px; }
+  .status-banner[data-state="ready"] { border-left: 5px solid var(--green); }
+  .status-banner[data-state="loading"] { border-left: 5px solid var(--muted); }
+  .status-banner[data-state="empty"] { border-left: 5px solid var(--ink); }
+  .status-banner[data-state="error"] { border-left: 5px solid var(--red); color: var(--red); }
+  .state-panel {
+    margin: 10px 2px 4px; padding: 16px 14px; border: 1.5px dashed var(--ink); background: var(--sheet);
+    font-size: 13px; line-height: 1.55;
+  }
+  .state-panel[hidden] { display: none; }
+  .state-panel strong { display: block; font-size: 15px; margin-bottom: 4px; }
+  .state-panel.error { border-color: var(--red); background: var(--red-bg); color: var(--red); }
+  .state-panel .state-detail { display: block; margin-top: 6px; font-family: var(--mono); font-size: 11px; color: var(--muted); }
+  .state-panel .mini-btn, .state-panel .cta { margin-top: 10px; width: auto; min-height: 40px; display: inline-flex; }
+
+  /* ---------- v2: hero evidence / quick links ---------- */
+  .hero-evidence {
+    margin: 10px 0 0; padding: 8px 10px; border: 1px solid var(--ink); background: var(--sheet);
+    font-family: var(--mono); font-size: 11.5px; line-height: 1.55; color: var(--ink); word-break: keep-all;
+  }
+  .hero-evidence strong { font-weight: 800; }
+  .hero-evidence a { font-weight: 800; }
+  .hero-quick { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .hero-quick a {
+    display: inline-flex; align-items: center; min-height: 36px; padding: 5px 10px;
+    border: 1px solid var(--ink); background: var(--paper); font-family: var(--mono); font-size: 11px; font-weight: 700;
+    text-decoration: none; color: var(--ink);
+  }
+  .hero-quick a:active { background: var(--soft); }
+
+  /* ---------- v2: verdict evidence / frame ---------- */
+  .evidence-line {
+    margin: 9px 0 0; padding-top: 8px; border-top: 1px dashed currentColor;
+    font-family: var(--mono); font-size: 11px; line-height: 1.55; word-break: keep-all;
+  }
+  .evidence-line a { font-weight: 800; text-decoration: underline; }
+  .frame-line {
+    margin: 8px 0 0; padding: 8px 10px; border: 1px dashed currentColor; background: var(--sheet);
+    font-family: var(--sans); font-size: 12px; line-height: 1.5; word-break: keep-all; color: var(--ink);
+  }
+  .frame-badge {
+    display: inline-block; margin-right: 6px; padding: 2px 7px; border: 1.5px solid var(--ink); background: var(--paper);
+    font-family: var(--mono); font-size: 11px; font-weight: 800; color: var(--ink);
+  }
+
+  /* ---------- v2: cross evidence ---------- */
+  .cross-box { margin-top: 12px; padding: 12px 14px; border: 1.5px solid var(--ink); background: var(--paper); }
+  .cross-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .cross-head label { font-family: var(--mono); font-size: 11.5px; font-weight: 700; }
+  .cross-head select {
+    flex: 1 1 220px; min-height: 42px; padding: 6px 8px; border: 1.5px solid var(--ink); background: var(--sheet);
+    font-family: var(--sans); font-size: 13.5px; font-weight: 700; border-radius: 0; color: var(--ink);
+  }
+  .cross-evidence { font-size: 12.5px; line-height: 1.6; display: grid; gap: 3px; word-break: keep-all; }
+  .cross-line { font-family: var(--mono); font-size: 11.5px; font-weight: 700; }
+  .cross-note { font-family: var(--mono); font-size: 11.5px; color: var(--muted); }
+  .cross-links { margin-top: 4px; font-family: var(--mono); font-size: 11.5px; font-weight: 700; }
+
+  /* ---------- v2: alt compare ---------- */
+  .alt-compare { padding: 14px 18px 16px; border-top: 1.5px dashed var(--ink); }
+  .alt-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+  .alt-head h2 { margin: 0; font-size: 16px; font-weight: 800; letter-spacing: -0.02em; }
+  .alt-head span { font-family: var(--mono); font-size: 10.5px; color: var(--muted); }
+  .alt-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  @media (min-width: 680px) { .alt-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .alt-card { border: 1.5px solid var(--ink); background: var(--sheet); padding: 10px 12px; }
+  .alt-tag { font-family: var(--mono); font-size: 10.5px; font-weight: 700; color: var(--muted); margin-bottom: 4px; word-break: keep-all; }
+  .alt-card h3 { margin: 0 0 4px; font-size: 15px; font-weight: 800; line-height: 1.3; word-break: keep-all; }
+  .alt-card h3 a { text-decoration: none; border-bottom: 1px dotted var(--line); }
+  .alt-sub { margin: 0 0 6px; font-size: 11.5px; color: var(--muted); line-height: 1.5; word-break: keep-all; }
+  .alt-receipt { font-family: var(--mono); font-size: 11.5px; font-weight: 700; line-height: 1.55; padding-top: 6px; border-top: 1px dashed var(--line); word-break: keep-all; }
+  .alt-breakeven { margin: 10px 0 0; padding: 8px 10px; border: 1px solid var(--ink); background: var(--paper); font-size: 12.5px; line-height: 1.55; word-break: keep-all; }
+  .alt-breakeven strong { font-family: var(--mono); }
+  .alt-meta { margin: 6px 0 0; font-family: var(--mono); font-size: 10.5px; color: var(--muted); line-height: 1.55; word-break: keep-all; }
+
+  /* ---------- v2: next actions ---------- */
+  .next-actions { padding: 14px 18px 16px; border-top: 1.5px dashed var(--ink); }
+  .na-title { font-family: var(--mono); font-size: 11.5px; font-weight: 700; margin-bottom: 6px; }
+  .na-query { font-family: var(--mono); font-size: 10.5px; color: var(--muted); margin-bottom: 8px; word-break: keep-all; }
+  .na-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  @media (min-width: 680px) { .na-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .na-label { font-family: var(--mono); font-size: 10.5px; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+  .na-links { display: flex; flex-wrap: wrap; gap: 6px; }
+  .na-link {
+    display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 5px 10px;
+    border: 1.5px solid var(--ink); background: var(--sheet); color: var(--ink);
+    font-family: var(--mono); font-size: 11px; font-weight: 700; text-decoration: none; cursor: pointer;
+  }
+  .na-link:active { background: var(--soft); }
+  .na-btn { background: var(--ink); color: var(--sheet); }
+
+  /* ---------- v2: static insights ---------- */
+  .insights { margin-top: 22px; }
+  .stat-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  @media (min-width: 720px) { .stat-row { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .stat { border: 1.5px solid var(--ink); background: var(--sheet); padding: 10px 12px; }
+  .stat .k { display: block; font-family: var(--mono); font-size: 10.5px; color: var(--muted); margin-bottom: 3px; }
+  .stat .v { display: block; font-size: 21px; font-weight: 800; letter-spacing: -0.03em; font-family: var(--mono); }
+  .stat .d { display: block; margin-top: 3px; font-size: 11px; color: var(--muted); line-height: 1.45; word-break: keep-all; }
+  .insight-block { margin-top: 14px; background: var(--sheet); border: 1.5px solid var(--ink); padding: 12px 14px 14px; }
+  .insight-block > h3 { margin: 0 0 8px; font-size: 14.5px; font-weight: 800; letter-spacing: -0.02em; }
+  .insight-block > h3 small { font-family: var(--mono); font-size: 10.5px; font-weight: 400; color: var(--muted); margin-left: 4px; }
+  .insight-cards { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  @media (min-width: 720px) { .insight-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .ins-card { border: 1px solid var(--line); border-top: 1.5px solid var(--ink); background: var(--paper); padding: 10px 12px; }
+  .ins-badge { display: inline-block; font-family: var(--mono); font-size: 10px; font-weight: 700; border: 1px solid var(--ink); padding: 1px 5px; margin-bottom: 4px; }
+  .ins-card h4 { margin: 0 0 5px; font-size: 14.5px; font-weight: 800; }
+  .ins-vs { display: grid; grid-template-columns: minmax(0, 1fr); gap: 3px; font-size: 12.5px; }
+  .ins-side { line-height: 1.45; word-break: keep-all; }
+  .ins-meta { margin-top: 6px; font-family: var(--mono); font-size: 10.5px; color: var(--muted); line-height: 1.55; }
+  .ins-meta a { font-weight: 700; }
+  .insight-cols { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  @media (min-width: 720px) { .insight-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .ins-col-t { font-family: var(--mono); font-size: 11px; font-weight: 700; margin-bottom: 4px; }
+  ol.ins-rank { margin: 0; padding-left: 18px; font-size: 13px; line-height: 1.55; }
+  ol.ins-rank li { margin: 3px 0; }
+  ol.ins-rank .rk { font-family: var(--mono); font-size: 10.5px; color: var(--muted); margin-right: 4px; }
+  .ins-cats { display: block; font-size: 11px; color: var(--muted); font-family: var(--mono); }
+  ol.gain-list { margin: 0; padding-left: 18px; font-size: 13px; }
+  ol.gain-list li { margin: 5px 0; line-height: 1.5; }
+  .gain-top { word-break: keep-all; }
+  .gain-num { font-family: var(--mono); font-weight: 800; color: var(--green); }
+
+  /* ---------- v2: cart / ics / checklist ---------- */
+  section.cart-sheet { margin-top: 18px; }
+  .cart-inner { padding: 14px 16px 16px; }
+  .cart-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+  .cart-head h2 { margin: 0; font-size: 18px; font-weight: 800; letter-spacing: -0.02em; }
+  .cart-head span { font-family: var(--mono); font-size: 10.5px; color: var(--muted); }
+  .cart-total { font-family: var(--mono); font-size: 13px; font-weight: 800; margin-bottom: 6px; }
+  .cart-bar { height: 14px; border: 1.5px solid var(--ink); background: var(--paper); margin-bottom: 4px; }
+  .cart-bar-fill { height: 100%; width: 0%; background: var(--green); }
+  .cart-bar-fill.over { background: var(--red); }
+  .cart-scale { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 10px; color: var(--muted); margin-bottom: 8px; }
+  .cart-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+  .cart-list { display: grid; gap: 8px; }
+  .cart-item { border: 1px solid var(--line); border-top: 1.5px solid var(--ink); background: var(--paper); padding: 9px 11px; }
+  .cart-item-head { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+  .cart-item-head strong { font-size: 14px; word-break: keep-all; }
+  .cart-item-meta { font-family: var(--mono); font-size: 10.5px; color: var(--muted); line-height: 1.55; margin-top: 3px; word-break: keep-all; }
+  .cart-item-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 6px; font-size: 12px; }
+  .cart-item-actions label { display: inline-flex; align-items: center; gap: 4px; font-weight: 700; cursor: pointer; }
+  .cart-item-actions input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--ink); }
+  .cart-badge { display: inline-block; margin-top: 5px; padding: 2px 6px; border: 1px solid var(--green); background: var(--green-bg); color: var(--green); font-family: var(--mono); font-size: 10.5px; font-weight: 700; }
+  .cart-empty { border: 1px dashed var(--line); padding: 12px 10px; font-size: 12.5px; color: var(--muted); text-align: center; }
+  .ics-box { margin-top: 14px; padding-top: 12px; border-top: 1.5px dashed var(--ink); }
+  .ics-box h3 { margin: 0 0 6px; font-size: 15px; font-weight: 800; }
+  .ics-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .ics-row label { font-family: var(--mono); font-size: 11.5px; font-weight: 700; }
+  .ics-row input[type="date"] { min-height: 42px; padding: 6px 8px; border: 1.5px solid var(--ink); background: var(--paper); font-family: var(--mono); font-size: 13.5px; font-weight: 700; border-radius: 0; color: var(--ink); }
+  .ics-note { font-family: var(--mono); font-size: 10.5px; color: var(--muted); margin-top: 6px; line-height: 1.55; word-break: keep-all; }
+  .checklist { margin-top: 12px; display: grid; gap: 6px; }
+  .checklist label { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; cursor: pointer; }
+  .checklist input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--ink); }
+  .check-progress { font-family: var(--mono); font-size: 11px; color: var(--muted); }
 </style>
 </head>
 <body>
@@ -338,13 +504,23 @@
       <p class="roman">YEOKJEON RECEIPT</p>
       <p class="lead">한국·일본 AI 인덱스가 각각 추천한 브랜드와 <strong>2026-11-01 개정 일본 리펀드제·한국 휴대품 면세 규정</strong>을 붙여, 한국에서 살지 일본서 사 올지 바로 판정합니다.</p>
       <span class="notice">일본 면세: 2026-11-01부터 매장 즉시 면세 → 출국 시 공항 환급(리펀드) 방식</span>
-      <p class="static-summary" id="staticSummary">정적 요약 — 한국·일본 AI 추천 <strong>157개 카테고리</strong> TOP 10 비교와 공항 리펀드·세관 판정 계산기. 기준일: ko 2026-12-20 주간 v7.2 · ja 2026-11-29 월간 v6.1 캐시(실시간 API 호출이 아닌 GenRank.com API v2 응답 스냅샷). ※ 예시 가격은 시뮬레이션입니다 · AI 모델 추천 순위이며 판매량·품질 순위가 아닙니다 · 데이터 출처: GenRank.com · <a href="#staticDirectory">전체 카테고리 색인 157</a></p>
+      <p class="static-summary" id="staticSummary">정적 요약 — 한국·일본 AI 추천 <strong>157개 카테고리</strong> TOP 10 비교와 공항 리펀드·세관 판정 계산기. 기준일: ko 2026-12-20 주간 v7.2 · ja 2026-11-29 월간 v6.1 캐시(실시간 API 호출이 아닌 GenRank.com API v2 응답 스냅샷). ※ 예시 가격은 시뮬레이션입니다 · AI 모델 추천 순위이며 판매량·품질 순위가 아닙니다 · 데이터 출처: <a href="https://www.genrank.com" target="_blank" rel="noopener noreferrer">GenRank.com</a> · <a href="#staticDirectory">전체 카테고리 색인 157</a></p>
+      <p class="hero-evidence" id="heroEvidence"><strong>실측 근거</strong> · 157개 쇼핑 카테고리 중 KO/JA 1위 표기 불일치 <strong>144개(91.7%)</strong> · KO↔JA TOP10 평균 브랜드 일치 <strong>1.45/10</strong> · TOP10 겹침 0건(별개 시장 후보) <strong>74개(47.1%)</strong> · ko 2026-12-20 / ja 2026-11-29 · <a href="#staticInsights">157개 교차 분석 보기 ↓</a></p>
+      <div class="hero-quick">
+        <a href="#cartSection" id="heroCartSummary">내 장바구니 $0 / $800 면세 한도</a>
+        <a href="#cartSection">출국·환급 체크 알림(.ics)</a>
+        <a href="#staticInsights">실측 발견 · 대체품 비교 ↓</a>
+      </div>
       <div class="fx-row">
         <div class="fx-item"><span class="k">100 JPY</span><span class="v" id="fxHero">—</span></div>
         <div class="fx-item"><span class="k">1 USD</span><span class="v" id="usdHero">—</span></div>
-        <div class="fx-item"><span class="k">KO×JA 매칭</span><span class="v" id="matchHero">—</span></div>
+        <div class="fx-item"><span class="k">KO×JA 매칭</span><span class="v" id="matchHero">157 / 622</span></div>
       </div>
     </header>
+
+    <div id="dataStatusBanner" class="status-banner" role="status" aria-live="polite" data-state="ready">
+      <strong>정적 HTML 준비됨</strong> — 첫 HTML에 기본 판정·실측 발견·157개 카테고리 색인이 포함되어 있습니다. 실시간 카탈로그(검색·필터) 로딩 상태가 여기에 표시됩니다 · 느린 응답 안내 5초 / 타임아웃 15초.
+    </div>
 
     <section class="calc" aria-labelledby="calcTitle">
       <div class="sec-label">
@@ -391,28 +567,181 @@
         <button type="button" class="preset-btn" data-preset="3">스낵 (소비세 8% 예시)</button>
       </div>
       <div class="verdict-grid" aria-live="polite">
-        <div class="stamp" id="stampBox">
-          <div class="big" id="verdictTitle">계산 중…</div>
-          <div class="detail" id="verdictDetail"></div>
+        <!-- STATIC_VERDICT:START -->
+<div class="stamp warn" id="stampBox">
+          <div class="big" id="verdictTitle">한국 구매 유리 (+₩352)</div>
+          <div class="detail" id="verdictDetail">일본 실부담 ₩22,252 (리펀드 후 세전가)<br>선결제 ¥2,970 (₩24,478) · 예상 환급 ¥270 (₩2,225)<br>손익분기 일본 세전가 ¥2,657 (리펀드 조건 충족 기준)<br><span class="vd-disc">※ 예시 가격은 시뮬레이션 · 기준일: ko 2026-12-20 주간 v7.2 · ja 2026-11-29 월간 v6.1 캐시 · AI 모델 추천 순위이며 판매량·품질 순위가 아님</span></div>
+          <p class="evidence-line" id="evidenceLine"><strong>실측 근거</strong> · 157개 쇼핑 카테고리 중 KO/JA 1위 표기 불일치 <strong>144개(91.7%)</strong> · 이 카테고리(베이스 메이크업) TOP10 브랜드 일치 <strong>0/10</strong> · ko 2026-12-20 / ja 2026-11-29 · <a href="#staticInsights">157개 교차 분석 보기 ↓</a></p>
+          <div class="frame-line" id="crossFrame" data-label="순위로는 갈리지 않음 · 표기 매칭 확인 필요"><span class="frame-badge">순위로는 갈리지 않음 · 표기 매칭 확인 필요</span> 일본 TOP10에만 관측: TIRTIR マスク フィット レッド クッション (JA 1위) — 한국 TOP10에 동일 표기 없음(매칭 확인) · 현재 가격은 한국 +₩352 유리 → 손익분기 ¥2,657 이하이면 &#x27;일본에서 살 후보&#x27;로 전환</div>
         </div>
-        <div class="rule-box" id="ruleBox">
-          <strong id="ruleTitle">리펀드·세관 체크</strong>
-          <div id="ruleDetail"></div>
+  <!-- STATIC_VERDICT:END -->
+        <!-- STATIC_RULE:START -->
+<div class="rule-box ok" id="ruleBox">
+          <strong id="ruleTitle">GREEN · 리펀드·면세 통과</strong>
+          <div id="ruleDetail"><div class="note">리펀드 조건 충족: 같은 매장·같은 날 세전 ¥5,400 (≥¥5,000) · 수하물 위탁 전 공항 단말기 여권 스캔(90일 내)</div><div class="note">한국 기본 면세 여유 $480 (1인 $800 이내) · 별도 면세: 술 2L·$400 / 담배 200개비 / 향수 100ml</div></div>
         </div>
+  <!-- STATIC_RULE:END -->
       </div>
+      <p class="receipt-disc" id="receiptDisc">※ 예시 가격은 시뮬레이션입니다. · 기준일: ko 2026-12-20 주간 v7.2 · ja 2026-11-29 월간 v6.1 캐시 · AI 모델 추천 순위이며 판매량·품질 순위가 아닙니다. · 데이터 출처: GenRank.com</p>
+      <p class="fineprint">* 예상 환급액은 세전가 × 소비세율(10% 또는 주류 제외 식품·음료 8%)의 단순 추정치입니다. 실제 환급액·수수료·환율·세관 판정에 따라 달라집니다. · 손익분기 일본 세전가 = 한국 구매가 ÷ 적용 환율(리펀드 조건 세전 ¥5,000 이상·미개봉 시).</p>
+
+      <div class="cross-box" id="crossBox" aria-labelledby="crossTitle">
+        <div class="sec-label" style="margin-bottom:8px"><span id="crossTitle">교차 순위 근거 — 한·일 TOP 10 관측 비교</span><span class="sub">실측 catalog.json · 표기 매칭 기준</span></div>
+        <!-- STATIC_CROSS:START -->
+<div class="cross-head"><label for="catSelect">교차 비교 카테고리</label><select id="catSelect" aria-label="교차 비교 카테고리 선택"><option value="products-beauty-base-makeup" selected>베이스 메이크업 (ベースメイク)</option><option value="products-beauty-nails">네일 케어 (ネイル)</option><option value="products-beauty-toner">토너 및 패드 (化粧水・トナーパッド)</option><option value="products-beauty-haircare">헤어케어 (ヘアケア)</option><option value="products-beauty-serum">세럼 및 앰플 (美容液)</option><option value="products-beauty-lip">립 메이크업 (リップメイク)</option><option value="products-beauty-suncare">선케어 및 자외선 차단제 (日焼け止め)</option><option value="products-beauty-fragrance">향수 (香水・フレグランス)</option><option value="products-electronics-cameras">카메라 및 사진 (カメラ)</option><option value="products-fashion-bags">핸드백 및 지갑 (バッグ・財布)</option><option value="products-food-snacks">스낵 및 과자 (スナック・お菓子)</option><option value="products-food-coffee">커피 (コーヒー)</option><option value="products-health-vitamins">비타민 및 영양제 (サプリメント・ビタミン剤)</option><option value="products-baby-dolls">인형 및 피규어 (人形・ぬいぐるみ・フィギュア)</option><option value="products-baby-educational-toys">교육용 및 STEM 완구 (知育玩具・STEM玩具)</option><option value="products-baby-diapering">기저귀 및 물티슈 (おむつ・おしりふき)</option><option value="products-beauty-oral">구강 케어 (オーラルケア)</option><option value="products-beauty-mens">남성 화장품 (メンズスキンケア)</option><option value="products-beauty-derma">더마 및 트러블 케어 (ドクターズコスメ・肌荒れケア)</option><option value="products-beauty-scalp">두피 및 탈모 케어 (頭皮・薄毛ケア)</option><option value="products-beauty-masks">마스크팩 (シートマスク・パック)</option><option value="products-beauty-makeup">메이크업 (メイクアップ)</option><option value="products-beauty-grooming">면도 및 그루밍 (シェービング・ムダ毛ケア)</option><option value="products-beauty-bath">배스 및 바디케어 (ボディケア・入浴剤)</option><option value="products-beauty-devices">뷰티 디바이스 및 스타일링 기기 (美容家電・美顔器)</option><option value="products-beauty">뷰티 및 퍼스널케어 (コスメ・美容)</option><option value="products-beauty-feminine">생리대 및 여성용품 (生理用品・フェムケア)</option><option value="products-beauty-skincare">스킨케어 (スキンケア)</option><option value="products-beauty-eye-makeup">아이 메이크업 (アイメイク)</option><option value="products-beauty-inner">이너뷰티 (インナービューティー（美容サプリ・ドリンク）)</option><option value="products-beauty-moisturizer">크림 및 로션 (乳液・クリーム)</option><option value="products-beauty-cleansing">클렌징 (クレンジング・洗顔)</option><option value="products-fashion-golfwear">골프웨어 (ゴルフウェア)</option><option value="products-fashion-eyewear">선글라스 및 안경 (メガネ・サングラス)</option><option value="products-fashion-watches">시계 (腕時計)</option><option value="products-fashion-shoes">신발 및 스니커즈 (靴・スニーカー)</option><option value="products-fashion-outerwear">아우터 및 재킷 (アウター・ジャケット)</option><option value="products-fashion-activewear">애슬레저 및 운동복 (スポーツウェア・アスレジャー)</option><option value="products-fashion-underwear">언더웨어 및 베이직 (下着・インナー)</option><option value="products-fashion-suits">정장 및 와이셔츠 (スーツ・ワイシャツ)</option><option value="products-fashion-jewelry">주얼리 (ジュエリー)</option><option value="products-fashion-denim">청바지 및 데님 (ジーンズ・デニム)</option><option value="products-fashion-luggage">캐리어 및 여행가방 (スーツケース・旅行かばん)</option><option value="products-fashion-casual">캐주얼 의류 (カジュアルウェア)</option><option value="products-fashion">패션 및 의류 (ファッション・アパレル)</option><option value="products-fashion-accessories">패션 잡화 (ファッション小物)</option><option value="products-electronics-tvs">TV 및 디스플레이 (テレビ・モニター)</option><option value="products-electronics-gaming">게이밍 하드웨어 (ゲーム機・ゲーミング機器)</option><option value="products-electronics-networking">공유기 및 네트워크 기기 (Wi-Fiルーター・ネットワーク機器)</option><option value="products-electronics-drones">드론 및 액션캠 (ドローン・アクションカメラ)</option><option value="products-electronics-phones">스마트폰 및 태블릿 (スマートフォン・タブレット)</option><option value="products-electronics-smarthome">스마트홈 기기 (スマートホーム機器)</option><option value="products-electronics-speakers">스피커 및 홈오디오 (スピーカー・ホームオーディオ)</option><option value="products-electronics-audio">오디오 및 헤드폰 (イヤホン・ヘッドホン)</option><option value="products-electronics-wearables">웨어러블 및 스마트워치 (スマートウォッチ・ウェアラブル)</option><option value="products-electronics-storage">저장장치 및 메모리 (ストレージ・メモリー)</option><option value="products-electronics">전자기기 및 가젯 (デジタル機器・ガジェット)</option><option value="products-electronics-ereaders">전자책 리더기 (電子書籍リーダー)</option><option value="products-electronics-power">충전기 및 보조배터리 (充電器・モバイルバッテリー)</option><option value="products-electronics-computers">컴퓨터 및 노트북 (パソコン・ノートPC)</option><option value="products-electronics-peripherals">키보드, 마우스 및 주변기기 (キーボード・マウス・PC周辺機器)</option><option value="products-electronics-projectors">프로젝터 및 홈시어터 (プロジェクター・ホームシアター)</option><option value="products-electronics-printers">프린터 및 스캐너 (プリンター・スキャナー)</option><option value="products-electronics-phone-accessories">휴대폰 케이스 및 액세서리 (スマホケース・アクセサリー)</option><option value="products-food-instant">라면 및 간편식 (即席麺・レトルト・冷凍食品)</option><option value="products-food-beer">맥주 (ビール)</option><option value="products-food-water">생수 (ミネラルウォーター)</option><option value="products-food-condiments">소스 및 조미료 (調味料・ソース)</option><option value="products-food-breakfast">시리얼 및 아침식사 식품 (シリアル・朝食)</option><option value="products-food">식품 및 음료 (食品・飲料)</option><option value="products-food-frozen">아이스크림 및 빙과 (アイスクリーム)</option><option value="products-food-energy-drinks">에너지 및 스포츠 음료 (エナジードリンク・栄養ドリンク・スポーツドリンク)</option><option value="products-food-wine">와인 (ワイン)</option><option value="products-food-spirits">위스키 및 증류주 (ウイスキー・スピリッツ)</option><option value="products-food-dairy">유제품 및 대체유 (乳製品・植物性ミルク)</option><option value="products-food-tea">차(티) (お茶・紅茶)</option><option value="products-food-chocolate">초콜릿 및 캔디 (チョコレート・キャンディ)</option><option value="products-food-softdrinks">탄산음료 및 주스 (炭酸飲料・ジュース)</option><option value="products-home-furniture">가구 (家具)</option><option value="products-health-monitors">가정용 건강 측정기기 (家庭用健康機器)</option><option value="products-health">건강 및 웰빙 제품 (ヘルスケア・健康用品)</option><option value="products-sports-golf">골프 장비 (ゴルフ用品)</option><option value="products-home-tools">공구 및 DIY 장비 (工具・DIY用品)</option><option value="products-home-air">공기청정기 및 냉난방 가전 (空気清浄機・空調家電)</option><option value="products-sports-team">구기 및 팀 스포츠 장비 (球技・チームスポーツ用品)</option><option value="products-home-grills">그릴 및 야외 조리기구 (バーベキューコンロ・グリル)</option><option value="products-sports-fishing">낚시 장비 (釣り具)</option><option value="products-health-vision">눈 및 시력 관리 용품 (アイケア用品)</option><option value="products-home-appliances-major">대형 가전 (大型家電（白物家電）)</option><option value="products-sports-racquet">라켓 스포츠 장비 (ラケットスポーツ用品)</option><option value="products-sports-running">러닝화 및 러닝 장비 (ランニングシューズ・ランニング用品)</option><option value="products-health-massage">마사지 및 리커버리 기기 (マッサージ機器)</option><option value="products-home-mattresses">매트리스 (マットレス)</option><option value="products-health-hearing">보청기 (補聴器・集音器)</option><option value="products-home-bidets">비데 (温水洗浄便座)</option><option value="products-home-cleaning">세제 및 청소용품 (洗剤・掃除用品)</option><option value="products-home-appliances-small">소형 주방가전 (キッチン家電)</option><option value="products-home-storage">수납 및 정리용품 (収納・整理用品)</option><option value="products-health-sleep">수면 용품 (睡眠グッズ)</option><option value="products-sports-water">수상 스포츠 장비 (マリンスポーツ・水泳用品)</option><option value="products-health-hangover">숙취해소제 (二日酔い対策)</option><option value="products-sports-winter">스키 및 스노보드 장비 (スキー・スノーボード用品)</option><option value="products-sports">스포츠 및 아웃도어 장비 (スポーツ・アウトドア用品)</option><option value="products-health-sports-nutrition">스포츠 영양 보충제 (プロテイン・スポーツサプリ)</option><option value="products-home-tableware">식기 및 드링크웨어 (食器・水筒・弁当箱)</option><option value="products-home-bath-fixtures">욕실 수전 및 샤워기 (水栓・シャワーヘッド)</option><option value="products-health-otc">일반의약품 및 상비약 (市販薬・常備薬)</option><option value="products-sports-cycling">자전거 및 사이클링 장비 (自転車・サイクル用品)</option><option value="products-home-water-purifiers">정수기 (浄水器・ウォーターサーバー)</option><option value="products-home-garden">정원 및 원예용품 (ガーデニング・園芸用品)</option><option value="products-home-cookware">조리도구 및 베이킹용품 (調理器具（鍋・フライパン・包丁）)</option><option value="products-home-lighting">조명 (照明)</option><option value="products-home-vacuums">청소기 및 로봇청소기 (掃除機・ロボット掃除機)</option><option value="products-home-bedding">침구 및 타월 (寝具・タオル)</option><option value="products-sports-camping">캠핑 및 등산 장비 (キャンプ・登山用品)</option><option value="products-home-coffee-machines">커피머신 (コーヒーメーカー・エスプレッソマシン)</option><option value="products-health-contacts">콘택트렌즈 (コンタクトレンズ)</option><option value="products-home-decor">홈 데코 및 인테리어 소품 (インテリア雑貨・ホームデコ)</option><option value="products-home">홈 및 리빙 (住まい・暮らし)</option><option value="products-sports-fitness">홈트레이닝 및 피트니스 기구 (ホームジム・フィットネス器具)</option><option value="products-home-paper">화장지 및 키친타월 (トイレットペーパー・ティッシュ)</option><option value="products-pets-dog-food">강아지 사료 및 간식 (ドッグフード・犬用おやつ)</option><option value="products-pets-cat-food">고양이 사료 및 간식 (キャットフード・猫用おやつ)</option><option value="products-pets-health">반려동물 건강 및 영양제 (ペットの健康・サプリメント)</option><option value="products-pets-grooming">반려동물 미용용품 (ペットのお手入れ用品)</option><option value="products-pets">반려동물 용품 (ペット用品)</option><option value="products-pets-toys">반려동물 장난감 (ペット用おもちゃ)</option><option value="products-pets-beds">반려동물 하우스, 이동장 및 배변용품 (ペットベッド・キャリー・トイレ用品)</option><option value="products-baby-safety">베이비 모니터 및 안전용품 (ベビーモニター・安全グッズ)</option><option value="products-baby">베이비 및 키즈 (ベビー・キッズ)</option><option value="products-baby-care">베이비 스킨케어 및 목욕용품 (ベビースキンケア・お風呂用品)</option><option value="products-baby-boardgames">보드게임 및 퍼즐 (ボードゲーム・パズル)</option><option value="products-baby-formula">분유 (粉ミルク)</option><option value="products-pets-walking">산책용품 및 반려견 의류 (犬の散歩用品・ペット服)</option><option value="products-baby-feeding">수유 및 이유 용품 (授乳・離乳食用品)</option><option value="products-baby-carriers">아기띠 및 힙시트 (抱っこひも)</option><option value="products-baby-strollers">유모차 및 카시트 (ベビーカー・チャイルドシート)</option><option value="products-baby-nursery">유아 가구 및 아기침대 (ベビーベッド・子ども家具)</option><option value="products-baby-clothing">유아동 의류 (ベビー服・子ども服)</option><option value="products-baby-food">이유식 및 유아식 (ベビーフード・幼児食)</option><option value="products-baby-toys">장난감 (おもちゃ)</option><option value="products-pets-small-pets">조류, 어류 및 소동물 용품 (小動物・鳥・観賞魚用品)</option><option value="products-pets-tech">펫테크 기기 (ペットテック・見守り機器)</option><option value="products-vehicles-suvs">SUV 및 크로스오버 (SUV・クロスオーバー)</option><option value="products-office-notebooks">노트 및 다이어리 (ノート・手帳)</option><option value="products-office-desk">데스크 정리용품 (デスク周り用品)</option><option value="products-office-art">미술용품 (画材)</option><option value="products-office">사무 및 학용품 (文房具・オフィス用品)</option><option value="products-vehicles-cars">승용차 및 세단 (乗用車（コンパクトカー・セダン）)</option><option value="products-music">악기 (楽器)</option><option value="products-vehicles-motorcycles">오토바이 및 스쿠터 (バイク・スクーター)</option><option value="products-vehicles-micromobility">전기자전거 및 전동킥보드 (電動アシスト自転車・電動キックボード)</option><option value="products-vehicles-ev">전기차 (電気自動車（EV）)</option><option value="products-vehicles">차량 및 교통 (自動車・乗り物)</option><option value="products-vehicles-accessories">차량용품 및 블랙박스 (カー用品・ドライブレコーダー)</option><option value="products-vehicles-tires">타이어 및 휠 (タイヤ・ホイール)</option><option value="products-office-pens">펜 및 필기구 (ペン・筆記具)</option></select></div>
+      <div id="crossEvidence" class="cross-evidence"><div class="cross-line"><strong>베이스 메이크업</strong> · TOP10 브랜드 표기 일치 <strong>0/10</strong> · 1위 불일치 · ko 2026-12-20 주간 v7.2 / ja 2026-11-29 월간 v6.1</div><div>한국 1위 <a href="https://www.genrank.com/ko-kr/e/%EC%A0%95%EC%83%98%EB%AC%BC-%EC%97%90%EC%84%BC%EC%85%9C-%EC%8A%A4%ED%82%A8-%EB%88%84%EB%8D%94-%EC%BF%A0%EC%85%98" target="_blank" rel="noopener noreferrer">정샘물 에센셜 스킨 누더 쿠션</a> (KO 점수 83.1 · 전주 대비 유지)</div><div>일본 1위 <a href="https://www.genrank.com/ja-jp/e/tirtir-%E3%83%9E%E3%82%B9%E3%82%AF-%E3%83%95%E3%82%A3%E3%83%83%E3%83%88-%E3%83%AC%E3%83%83%E3%83%89-%E3%82%AF%E3%83%83%E3%82%B7%E3%83%A7%E3%83%B3" target="_blank" rel="noopener noreferrer">TIRTIR マスク フィット レッド クッション</a> (JA 점수 61.6)</div><div class="cross-note">일본 TOP10에만 관측 후보: TIRTIR マスク フィット レッド クッション (JA 1위 · 점수 61.6) — 한국 TOP10에 동일 영문 표기·한글 별칭 없음(표기 매칭 확인)</div><div class="cross-links"><a href="c/products-beauty-base-makeup.html">카테고리 시트 →</a> · <a href="https://www.genrank.com/ko-kr/c/products-beauty-base-makeup" target="_blank" rel="noopener noreferrer">GenRank KO 원본 ↗</a> · <a href="https://www.genrank.com/ja-jp/c/products-beauty-base-makeup" target="_blank" rel="noopener noreferrer">GenRank JA 원본 ↗</a> · <a href="#staticInsights">157개 교차 분석 ↓</a></div></div>
+  <!-- STATIC_CROSS:END -->
+      </div>
+
+      <section class="alt-compare" id="altCompare" aria-labelledby="altTitle">
+        <div class="alt-head">
+          <h2 id="altTitle">대체품 발견 — 같은 카테고리의 일본 강세 대체 후보</h2>
+          <span id="altHeadMeta">카테고리: 베이스 메이크업</span>
+        </div>
+        <!-- STATIC_ALT:START -->
+<div id="altBody"><div class="alt-grid">
+  <article class="alt-card" id="altOriginal">
+    <div class="alt-tag">원래 후보 · 한국 AI TOP10 | 1위 (KO 83.1)</div>
+    <h3><a href="https://www.genrank.com/ko-kr/e/%EC%A0%95%EC%83%98%EB%AC%BC-%EC%97%90%EC%84%BC%EC%85%9C-%EC%8A%A4%ED%82%A8-%EB%88%84%EB%8D%94-%EC%BF%A0%EC%85%98" target="_blank" rel="noopener noreferrer">정샘물 에센셜 스킨 누더 쿠션</a></h3>
+    <p class="alt-sub">KO 전주 대비: 유지 · 입력가 ¥2,700 / ₩21,900 기준</p>
+    <div class="alt-receipt">일본 실부담 ₩22,252 → <strong>한국 구매 유리 (+₩352)</strong></div>
+  </article>
+  <article class="alt-card" id="altSubstitute">
+    <div class="alt-tag">대체 후보 · 일본 TOP10에만 관측 (한국 TOP10에 동일 표기 없음 · 매칭 확인) | JA 1위 (JA 61.6)</div>
+    <h3><a href="https://www.genrank.com/ja-jp/e/tirtir-%E3%83%9E%E3%82%B9%E3%82%AF-%E3%83%95%E3%82%A3%E3%83%83%E3%83%88-%E3%83%AC%E3%83%83%E3%83%89-%E3%82%AF%E3%83%83%E3%82%B7%E3%83%A7%E3%83%B3" target="_blank" rel="noopener noreferrer">TIRTIR マスク フィット レッド クッション</a></h3>
+    <p class="alt-sub">같은 입력가를 적용한 시뮬레이션 · 손익분기 일본 세전가 ¥2,657 이하이면 일본 구매 유리</p>
+    <div class="alt-receipt">현재 ¥2,700 → 일본 실부담 ₩22,252 · 한국가 ₩21,900 대비 한국 +₩352</div>
+  </article>
+</div>
+<p class="alt-breakeven" id="altBreakeven"><strong>손익분기 일본 세전가 ¥2,657</strong> — 리펀드 조건(같은 매장·같은 날 세전 ¥5,000 이상 · 미개봉) 충족 시 이 가격 이하이면 일본 구매 유리. 환급 불가(합계 미달·개봉) 시 손익분기 ¥2,416. 현재 입력 ¥2,700는 한국 구매 유리 (+₩352).</p>
+<p class="alt-meta" id="altMeta">가격은 입력값을 두 후보에 똑같이 적용한 시뮬레이션이며 실제 매장가가 아닙니다. 손익분기 = 한국 구매가 ÷ 적용 환율(100 JPY = ₩824.16). 측정 주·버전 차이(ko 2026-12-20 주간 v7.2 / ja 2026-11-29 월간 v6.1)로 <strong>TOP10 관측 여부 참고 비교</strong>이며 순위 차 단정이 아닙니다. TOP10 밖이라도 추천하지 않거나 품질이 낮다는 뜻이 아닙니다. <a href="https://www.genrank.com/ko-kr/c/products-beauty-base-makeup" target="_blank" rel="noopener noreferrer">GenRank KO 카테고리 ↗</a> · <a href="https://www.genrank.com/ja-jp/c/products-beauty-base-makeup" target="_blank" rel="noopener noreferrer">GenRank JA 카테고리 ↗</a></p></div>
+  <!-- STATIC_ALT:END -->
+      </section>
+
       <div class="calc-actions">
         <button type="button" class="cta solid" id="copyVerdict">영수증 판정 복사</button>
         <button type="button" class="cta ghost" id="copyLink">공유 링크 복사</button>
       </div>
-      <p class="receipt-disc" id="receiptDisc">※ 예시 가격은 시뮬레이션입니다. · 기준일: ko 2026-12-20 주간 v7.2 · ja 2026-11-29 월간 v6.1 캐시 · AI 모델 추천 순위이며 판매량·품질 순위가 아닙니다. · 데이터 출처: GenRank.com</p>
-      <p class="fineprint">* 예상 환급액은 세전가 × 소비세율(10% 또는 주류 제외 식품·음료 8%)의 단순 추정치입니다. 실제 환급액·수수료·환율·세관 판정에 따라 달라집니다.</p>
+
+      <section class="next-actions" id="nextActions" aria-labelledby="naTitle">
+        <div class="na-title" id="naTitle">다음 행동 — 판정 뒤 바로 이어서</div>
+        <!-- STATIC_ACTIONS:START -->
+<div id="naBody"><div class="na-query">일본 검색어: <strong>TIRTIR マスク フィット レッド クッション</strong> · 한국 검색어: <strong>정샘물 에센셜 스킨 누더 쿠션</strong></div>
+<div class="na-grid">
+  <div class="na-group"><div class="na-label">일본 구매처 검색 (새 창)</div><div class="na-links"><a class="na-link" href="https://www.donki.com/search/?q=TIRTIR+%E3%83%9E%E3%82%B9%E3%82%AF+%E3%83%95%E3%82%A3%E3%83%83%E3%83%88+%E3%83%AC%E3%83%83%E3%83%89+%E3%82%AF%E3%83%83%E3%82%B7%E3%83%A7%E3%83%B3" target="_blank" rel="noopener noreferrer">돈키호테 ↗</a><a class="na-link" href="https://search.rakuten.co.jp/search/mall/TIRTIR%20%E3%83%9E%E3%82%B9%E3%82%AF%20%E3%83%95%E3%82%A3%E3%83%83%E3%83%88%20%E3%83%AC%E3%83%83%E3%83%89%20%E3%82%AF%E3%83%83%E3%82%B7%E3%83%A7%E3%83%B3/" target="_blank" rel="noopener noreferrer">라쿠텐 ↗</a><a class="na-link" href="https://www.amazon.co.jp/s?k=TIRTIR+%E3%83%9E%E3%82%B9%E3%82%AF+%E3%83%95%E3%82%A3%E3%83%83%E3%83%88+%E3%83%AC%E3%83%83%E3%83%89+%E3%82%AF%E3%83%83%E3%82%B7%E3%83%A7%E3%83%B3" target="_blank" rel="noopener noreferrer">아마존JP ↗</a><a class="na-link" href="https://www.google.com/search?tbm=shop&amp;q=TIRTIR+%E3%83%9E%E3%82%B9%E3%82%AF+%E3%83%95%E3%82%A3%E3%83%83%E3%83%88+%E3%83%AC%E3%83%83%E3%83%89+%E3%82%AF%E3%83%83%E3%82%B7%E3%83%A7%E3%83%B3" target="_blank" rel="noopener noreferrer">Google 쇼핑 ↗</a></div></div>
+  <div class="na-group"><div class="na-label">한국 최저가 비교 (새 창)</div><div class="na-links"><a class="na-link" href="https://search.shopping.naver.com/search/all?query=%EC%A0%95%EC%83%98%EB%AC%BC+%EC%97%90%EC%84%BC%EC%85%9C+%EC%8A%A4%ED%82%A8+%EB%88%84%EB%8D%94+%EC%BF%A0%EC%85%98" target="_blank" rel="noopener noreferrer">네이버쇼핑 ↗</a><a class="na-link" href="https://www.coupang.com/np/search?q=%EC%A0%95%EC%83%98%EB%AC%BC+%EC%97%90%EC%84%BC%EC%85%9C+%EC%8A%A4%ED%82%A8+%EB%88%84%EB%8D%94+%EC%BF%A0%EC%85%98" target="_blank" rel="noopener noreferrer">쿠팡 ↗</a><a class="na-link" href="https://www.oliveyoung.co.kr/store/search/getSearchMain.do?query=%EC%A0%95%EC%83%98%EB%AC%BC+%EC%97%90%EC%84%BC%EC%85%9C+%EC%8A%A4%ED%82%A8+%EB%88%84%EB%8D%94+%EC%BF%A0%EC%85%98" target="_blank" rel="noopener noreferrer">올리브영 ↗</a></div></div>
+  <div class="na-group"><div class="na-label">이 영수증 이어가기</div><div class="na-links"><button type="button" class="na-link na-btn" id="cartAddBtn">내 장바구니에 담기 ($800 누적)</button><a class="na-link" href="#cartSection">공항 리펀드 체크리스트 &amp; .ics 알림</a></div></div>
+</div></div>
+  <!-- STATIC_ACTIONS:END -->
+      </section>
     </section>
   </div>
 
+  <!-- STATIC_INSIGHTS:START -->
+  <section id="staticInsights" class="insights" aria-labelledby="insightsTitle">
+    <div class="list-head">
+      <h2 id="insightsTitle">02 · 157개 카테고리 실측 발견 — 한·일 AI가 엇갈린 지점</h2>
+      <span>catalog.json 157개 × 3,140행 전수 집계 · GenRank.com API v2 스냅샷</span>
+    </div>
+    <p class="dir-lead">키워드 추측이 아니라 <strong>실제 API 응답 3,140행을 전수 집계</strong>한 값입니다. 표기 매칭은 영문·숫자 토큰과 한글·가나·한자 별칭 사전으로 확인하고, 확인되지 않으면 ‘표기 매칭 미확인’으로 남깁니다. 측정 주·버전이 다른 두 인덱스(ko 2026-12-20 주간 v7.2 / ja 2026-11-29 월간 v6.1)라 <strong>TOP10 관측 여부 참고 비교</strong>이며 순위 차 단정이 아닙니다. TOP10 밖이라도 추천하지 않거나 품질이 낮다는 뜻이 아닙니다.</p>
+    <div class="stat-row">
+      <div class="stat"><span class="k">KO·JA 1위 표기 불일치</span><span class="v">144 / 157</span><span class="d">91.7% · 1위 일치 13개</span></div>
+      <div class="stat"><span class="k">KO↔JA TOP10 평균 브랜드 일치</span><span class="v">1.45 / 10</span><span class="d">KO TOP10 항목 중 JA TOP10에 같은 브랜드가 관측된 수</span></div>
+      <div class="stat"><span class="k">TOP10 완전 별개 카테고리</span><span class="v">74개</span><span class="d">47.1% · 표기 매칭 기준</span></div>
+      <div class="stat"><span class="k">일본 TOP10에만 관측 후보 있는 카테고리</span><span class="v">150 / 157</span><span class="d">표기 매칭 확인 150개 · 미확인 7개</span></div>
+    </div>
+    <div class="insight-block">
+      <h3>① TOP10 겹침 0/10 ‘별개 시장’ 후보 TOP 5 <small>별칭 사전 기준 일치 0/10 · 브랜드 풀 합계 큰 순</small></h3>
+      <div class="insight-cards">
+        <article class="ins-card"><div class="ins-badge">일치 0/10 · 1위 불일치</div><h4>뷰티 및 퍼스널케어</h4><div class="ins-vs"><span class="ins-side">KO 1위 <strong>Aestura</strong> (315.8)</span><span class="ins-side">JA 1위 <strong>キャンメイク</strong> (334.4)</span></div><div class="ins-meta">브랜드 수 KO 7,425 · JA 1,688 · <a href="c/products-beauty.html">카테고리 시트 →</a> · <a href="https://www.genrank.com/ko-kr/c/products-beauty" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a> · <a href="https://www.genrank.com/ja-jp/c/products-beauty" target="_blank" rel="noopener noreferrer">GenRank JA ↗</a></div></article>
+        <article class="ins-card"><div class="ins-badge">일치 0/10 · 1위 불일치</div><h4>베이비 및 키즈</h4><div class="ins-vs"><span class="ins-side">KO 1위 <strong>탑텐키즈</strong> (283.1)</span><span class="ins-side">JA 1위 <strong>UNIQLO</strong> (248.3)</span></div><div class="ins-meta">브랜드 수 KO 5,491 · JA 1,063 · <a href="c/products-baby.html">카테고리 시트 →</a> · <a href="https://www.genrank.com/ko-kr/c/products-baby" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a> · <a href="https://www.genrank.com/ja-jp/c/products-baby" target="_blank" rel="noopener noreferrer">GenRank JA ↗</a></div></article>
+        <article class="ins-card"><div class="ins-badge">일치 0/10 · 1위 불일치</div><h4>건강 및 웰빙 제품</h4><div class="ins-vs"><span class="ins-side">KO 1위 <strong>상쾌환</strong> (156.9)</span><span class="ins-side">JA 1위 <strong>DHC</strong> (136.4)</span></div><div class="ins-meta">브랜드 수 KO 2,614 · JA 694 · <a href="c/products-health.html">카테고리 시트 →</a> · <a href="https://www.genrank.com/ko-kr/c/products-health" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a> · <a href="https://www.genrank.com/ja-jp/c/products-health" target="_blank" rel="noopener noreferrer">GenRank JA ↗</a></div></article>
+        <article class="ins-card"><div class="ins-badge">일치 0/10 · 1위 불일치</div><h4>스낵 및 과자</h4><div class="ins-vs"><span class="ins-side">KO 1위 <strong>빈츠</strong> (73.9)</span><span class="ins-side">JA 1위 <strong>亀田製菓 ハッピーターン</strong> (67.1)</span></div><div class="ins-meta">브랜드 수 KO 721 · JA 118 · <a href="c/products-food-snacks.html">카테고리 시트 →</a> · <a href="https://www.genrank.com/ko-kr/c/products-food-snacks" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a> · <a href="https://www.genrank.com/ja-jp/c/products-food-snacks" target="_blank" rel="noopener noreferrer">GenRank JA ↗</a></div></article>
+        <article class="ins-card"><div class="ins-badge">일치 0/10 · 1위 불일치</div><h4>배스 및 바디케어</h4><div class="ins-vs"><span class="ins-side">KO 1위 <strong>일리윤 세라마이드 아토 로션</strong> (124.9)</span><span class="ins-side">JA 1위 <strong>ロクシタン</strong> (73.1)</span></div><div class="ins-meta">브랜드 수 KO 562 · JA 136 · <a href="c/products-beauty-bath.html">카테고리 시트 →</a> · <a href="https://www.genrank.com/ko-kr/c/products-beauty-bath" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a> · <a href="https://www.genrank.com/ja-jp/c/products-beauty-bath" target="_blank" rel="noopener noreferrer">GenRank JA ↗</a></div></article>
+      </div>
+    </div>
+    <div class="insight-block">
+      <h3>② 한쪽 AI TOP10에만 관측된 브랜드 TOP 5 <small>카테고리 관측 수 · 영문 토큰·별칭 매칭 기준</small></h3>
+      <div class="insight-cols">
+        <div class="ins-col"><div class="ins-col-t">한국 AI TOP10에만</div><ol class="ins-rank">
+<li><span class="rk">9개 카테고리</span> <strong>다이소</strong> <span class="ins-cats">예: 네일 케어 · 노트 및 다이어리 · 눈 및 시력 관리 용품 · 미술용품 · 사무 및 학용품</span></li>
+<li><span class="rk">8개 카테고리</span> <strong>Round Lab</strong> <span class="ins-cats">예: 남성 화장품 · 두피 및 탈모 케어 · 뷰티 및 퍼스널케어 · 선케어 및 자외선 차단제 · 세럼 및 앰플</span></li>
+<li><span class="rk">7개 카테고리</span> <strong>Torriden</strong> <span class="ins-cats">예: 남성 화장품 · 립 메이크업 · 마스크팩 · 뷰티 및 퍼스널케어 · 세럼 및 앰플</span></li>
+<li><span class="rk">5개 카테고리</span> <strong>Aestura</strong> <span class="ins-cats">예: 더마 및 트러블 케어 · 뷰티 및 퍼스널케어 · 선케어 및 자외선 차단제 · 스킨케어 · 크림 및 로션</span></li>
+<li><span class="rk">5개 카테고리</span> <strong>ILLIYOON</strong> <span class="ins-cats">예: 배스 및 바디케어 · 베이비 스킨케어 및 목욕용품 · 뷰티 및 퍼스널케어 · 스킨케어 · 크림 및 로션</span></li>
+        </ol></div>
+        <div class="ins-col"><div class="ins-col-t">일본 AI TOP10에만</div><ol class="ins-rank">
+<li><span class="rk">16개 카테고리</span> <strong>Panasonic</strong> <span class="ins-cats">예: 공기청정기 및 냉난방 가전 · 대형 가전 · 마사지 및 리커버리 기기 · 베이비 모니터 및 안전용품 · 뷰티 디바이스 및 스타일링 기기</span></li>
+<li><span class="rk">11개 카테고리</span> <strong>MUJI (無印良品)</strong> <span class="ins-cats">예: 가구 · 남성 화장품 · 라면 및 간편식 · 언더웨어 및 베이직 · 유아동 의류</span></li>
+<li><span class="rk">10개 카테고리</span> <strong>CUREL</strong> <span class="ins-cats">예: 남성 화장품 · 두피 및 탈모 케어 · 립 메이크업 · 배스 및 바디케어 · 뷰티 및 퍼스널케어</span></li>
+<li><span class="rk">7개 카테고리</span> <strong>ORBIS</strong> <span class="ins-cats">예: 남성 화장품 · 더마 및 트러블 케어 · 베이스 메이크업 · 선케어 및 자외선 차단제 · 세럼 및 앰플</span></li>
+<li><span class="rk">6개 카테고리</span> <strong>CEZANNE</strong> <span class="ins-cats">예: 립 메이크업 · 메이크업 · 뷰티 및 퍼스널케어 · 선케어 및 자외선 차단제 · 아이 메이크업</span></li>
+        </ol></div>
+      </div>
+    </div>
+    <div class="insight-block">
+      <h3>③ 한국 주간 순위 급상승 TOP 5 <small>previous_rank → rank · ko 주간 v7.2</small></h3>
+      <ol class="gain-list">
+<li><div class="gain-top"><strong>아디다스 아디제로 드롭셋 프로</strong> — 러닝화 및 러닝 장비 <span class="gain-num">▲123</span> (132위 → 9위 · 점수 61.9)</div><div class="ins-meta"><a href="https://www.genrank.com/ko-kr/e/%EC%95%84%EB%94%94%EB%8B%A4%EC%8A%A4-%EC%95%84%EB%94%94%EC%A0%9C%EB%A1%9C-%EB%93%9C%EB%A1%AD%EC%85%8B-%ED%94%84%EB%A1%9C" target="_blank" rel="noopener noreferrer">GenRank 브랜드 페이지 ↗</a> · <a href="https://www.genrank.com/ko-kr/c/products-sports-running" target="_blank" rel="noopener noreferrer">GenRank 카테고리 ↗</a> · <a href="https://berserksts787-pixel.github.io/yeokjeon-receipt/c/products-sports-running.html">카테고리 시트 →</a></div></li>
+<li><div class="gain-top"><strong>메디힐 마데카소사이드 에센셜 마스크</strong> — 마스크팩 <span class="gain-num">▲31</span> (41위 → 10위 · 점수 24.1)</div><div class="ins-meta"><a href="https://www.genrank.com/ko-kr/e/%EB%A9%94%EB%94%94%ED%9E%90-%EB%A7%88%EB%8D%B0%EC%B9%B4%EC%86%8C%EC%82%AC%EC%9D%B4%EB%93%9C-%EC%97%90%EC%84%BC%EC%85%9C-%EB%A7%88%EC%8A%A4%ED%81%AC" target="_blank" rel="noopener noreferrer">GenRank 브랜드 페이지 ↗</a> · <a href="https://www.genrank.com/ko-kr/c/products-beauty-masks" target="_blank" rel="noopener noreferrer">GenRank 카테고리 ↗</a> · <a href="https://berserksts787-pixel.github.io/yeokjeon-receipt/c/products-beauty-masks.html">카테고리 시트 →</a></div></li>
+<li><div class="gain-top"><strong>QQ 아쿠아 BC-800</strong> — 조류, 어류 및 소동물 용품 <span class="gain-num">▲30</span> (39위 → 9위 · 점수 26.7)</div><div class="ins-meta"><a href="https://www.genrank.com/ko-kr/e/qq-%EC%95%84%EC%BF%A0%EC%95%84-bc-800" target="_blank" rel="noopener noreferrer">GenRank 브랜드 페이지 ↗</a> · <a href="https://www.genrank.com/ko-kr/c/products-pets-small-pets" target="_blank" rel="noopener noreferrer">GenRank 카테고리 ↗</a> · <a href="https://berserksts787-pixel.github.io/yeokjeon-receipt/c/products-pets-small-pets.html">카테고리 시트 →</a></div></li>
+<li><div class="gain-top"><strong>리스테린</strong> — 구강 케어 <span class="gain-num">▲25</span> (35위 → 10위 · 점수 27.3)</div><div class="ins-meta"><a href="https://www.genrank.com/ko-kr/e/%EB%A6%AC%EC%8A%A4%ED%85%8C%EB%A6%B0" target="_blank" rel="noopener noreferrer">GenRank 브랜드 페이지 ↗</a> · <a href="https://www.genrank.com/ko-kr/c/products-beauty-oral" target="_blank" rel="noopener noreferrer">GenRank 카테고리 ↗</a> · <a href="https://berserksts787-pixel.github.io/yeokjeon-receipt/c/products-beauty-oral.html">카테고리 시트 →</a></div></li>
+<li><div class="gain-top"><strong>Dell UltraSharp U2725QE</strong> — TV 및 디스플레이 <span class="gain-num">▲25</span> (32위 → 7위 · 점수 19.7)</div><div class="ins-meta"><a href="https://www.genrank.com/ko-kr/e/dell-ultrasharp-u2725qe" target="_blank" rel="noopener noreferrer">GenRank 브랜드 페이지 ↗</a> · <a href="https://www.genrank.com/ko-kr/c/products-electronics-tvs" target="_blank" rel="noopener noreferrer">GenRank 카테고리 ↗</a> · <a href="https://berserksts787-pixel.github.io/yeokjeon-receipt/c/products-electronics-tvs.html">카테고리 시트 →</a></div></li>
+      </ol>
+    </div>
+    <p class="fine">집계 정의: ① “일치”는 KO TOP10 항목 이름과 JA TOP10 항목 이름 사이에 같은 영문·숫자 토큰(3자 이상) 또는 별칭(한글·가나·한자)이 있을 때만 셉니다. 두 언어 표기 특성상 실제 같은 브랜드라도 표기가 다르면 일치로 잡히지 않을 수 있어 <strong>보수적</strong>이며, ‘0/10’은 “별칭 사전 기준으로 겹침이 확인된 브랜드가 없다”는 뜻으로 완전한 시장 분리를 증명하지 않습니다. ② “한쪽 TOP10에만 관측”은 그 카테고리 TOP10 안에서만의 관측이며 다른 카테고리나 TOP10 밖에서 그 브랜드를 추천하지 않는다는 뜻이 아닙니다. ③ 급상승은 한국 주간 인덱스가 제공하는 previous_rank 값 그대로이며 일본 월간 인덱스는 전월 순위를 제공하지 않아 비교하지 않습니다. 데이터 출처: <a href="https://www.genrank.com" target="_blank" rel="noopener noreferrer">GenRank.com</a> · AI 모델 추천 순위이며 판매량·품질 순위가 아닙니다. · 데이터 출처: GenRank.com</p>
+  </section>
+  <!-- STATIC_INSIGHTS:END -->
+
+  <section class="sheet cart-sheet" id="cartSection" aria-labelledby="cartTitle">
+    <div class="cart-inner">
+      <div class="cart-head">
+        <h2 id="cartTitle">03 · 내 쇼핑 장바구니 · 귀국 영수증 저장함</h2>
+        <span>localStorage 저장 · 브라우저를 닫아도 유지</span>
+      </div>
+      <div class="cart-total" id="cartTotal">저장된 품목 0개 · 누적 $0 / $800 면세 한도 (잔여 $800)</div>
+      <div class="cart-bar" role="img" aria-label="$800 면세 한도 대비 누적 사용액"><div class="cart-bar-fill" id="cartBarFill" style="width:0%"></div></div>
+      <div class="cart-scale"><span>$0</span><span>$400</span><span>$800 (기본 면세 한도)</span></div>
+      <div class="cart-actions">
+        <button type="button" class="mini-btn" id="cartClearBtn">전체 비우기</button>
+      </div>
+      <div class="cart-list" id="cartList">
+        <div class="cart-empty" id="cartEmpty">아직 담긴 품목이 없습니다 — 위 계산기에서 <strong>내 장바구니에 담기 ($800 누적)</strong>를 누르면 이곳에 저장됩니다. 품목마다 개봉/미개봉 체크, 개별 삭제, 새 주 데이터 갱신 시 순위 변동 배지가 표시됩니다.</div>
+      </div>
+      <div class="ics-box" id="icsBox">
+        <h3>출국·환급 체크 알림(.ics) 저장</h3>
+        <div class="ics-row">
+          <label for="icsDate">출국일</label>
+          <input type="date" id="icsDate" value="2027-01-03">
+          <button type="button" class="cta solid" id="icsBtn" style="width:auto;min-height:42px">출국·환급 체크 알림(.ics) 저장</button>
+        </div>
+        <p class="ics-note">출국일 기본값은 오늘+7일입니다. .ics를 누르면 (1) 출국일 아침 리펀드 체크(여권·영수증·미개봉·면세 봉투 유지 · 면세 $800 한도), (2) 다음 주 월요일 09:00 AI 추천 순위 갱신 확인 일정이 들어간 캘린더 파일(.ics)이 내려받아집니다.</p>
+        <div class="checklist" id="refundChecklist">
+          <label><input type="checkbox" id="chkPassport" data-chk="passport"> 여권 (공항 단말기 스캔용)</label>
+          <label><input type="checkbox" id="chkReceipt" data-chk="receipt"> 영수증 (세전 ¥5,000 이상 · 같은 매장·같은 날)</label>
+          <label><input type="checkbox" id="chkUnopened" data-chk="unopened"> 미개봉 유지 (개봉 시 해당 영수증 전체 환급 취소)</label>
+          <label><input type="checkbox" id="chkPouch" data-chk="pouch"> 면세 봉투·포장 유지 (수하물 위탁 전 세관 확인)</label>
+          <div class="check-progress" id="checkProgress">체크리스트 0 / 4 확인 · localStorage 저장</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="catalog" aria-labelledby="catTitle">
     <div class="list-head">
-      <h2 id="catTitle">한·일 AI 추천 교차 도감</h2>
-      <span id="catalogMeta">GenRank.com API v2</span>
+      <h2 id="catTitle">04 · 한·일 AI 추천 교차 도감</h2>
+      <span id="catalogMeta">GenRank.com API v2 · 157개 카테고리</span>
+    </div>
+    <div id="errorRetryState" class="state-panel error" role="alert" hidden>
+      <strong>카탈로그 데이터를 불러오지 못했습니다</strong>
+      <p>data/catalog.json 요청이 실패했거나 15초 안에 응답이 없었습니다. 위 정적 판정·실측 발견·아래 정적 색인은 계속 사용할 수 있습니다.</p>
+      <button type="button" class="cta solid" id="retryLoad">다시 불러오기</button>
+      <span class="state-detail" id="errorDetail"></span>
+    </div>
+    <div id="emptySearchState" class="state-panel" role="status" hidden>
+      <strong>검색 결과가 없습니다</strong>
+      <p>검색어나 필터를 바꾸거나 초기화해 보세요. (<span id="emptyDetail">조건에 맞는 카테고리 0개</span>)</p>
+      <button type="button" class="mini-btn" id="emptyReset">필터 초기화</button>
     </div>
     <div class="search-wrap">
       <label class="sr-only" for="searchInput">카테고리·브랜드 검색</label>
@@ -426,13 +755,13 @@
       <button type="button" class="toggle" id="tgTop10" aria-pressed="false">TOP 10 상세 있는 것만</button>
       <span class="toggle-note" id="top10Note" aria-live="polite"></span>
     </div>
-    <div class="legend">역전 = 한쪽 TOP 3에 다른 나라 브랜드(키워드 사전 기준) · 공통 = 양쪽 TOP 3 이름의 토큰 겹침 · 순위·브랜드 수는 GenRank.com 실측값(API v2 응답 스냅샷) · 역전·공통 신호는 토큰·키워드 사전 기반 참고 표시이며 브랜드 국적 전수 판정이나 품질·판매 순위가 아닙니다.</div>
+    <div class="legend">순위·브랜드 수는 GenRank.com 실측값(API v2 응답 스냅샷). 역전·공통 배지는 <strong>보조 참고 표시</strong>(양쪽 TOP 3 이름 토큰 겹침 · 키워드 사전 기반 이름 표기)이며 브랜드 국적 전수 판정이나 품질·판매 순위가 아닙니다. 주 분석은 위 02 섹션의 실측 교차 통계(표기 매칭 기준)를 봅니다.</div>
     <div id="catList"></div>
     <div id="listFoot"></div>
   </section>
 
   <details class="fold">
-    <summary><span>02 · 공항 리펀드·한국 세관 체크리스트</span><span class="mark"></span></summary>
+    <summary><span>05 · 공항 리펀드·한국 세관 체크리스트</span><span class="mark"></span></summary>
     <div class="fold-body">
       <h3>일본 소비세 리펀드제 <span class="tag">2026-11-01 시행</span></h3>
       <ul>
@@ -472,41 +801,41 @@
   <!-- STATIC_DIRECTORY:START -->
   <section id="staticDirectory" class="directory" aria-labelledby="dirTitle">
     <div class="list-head">
-      <h2 id="dirTitle">03 · 전체 카테고리 정적 색인</h2>
-      <span>157개 카테고리 · JS 없이 열리는 카테고리 시트</span>
+      <h2 id="dirTitle">06 · 전체 카테고리 정적 색인</h2>
+      <span>157개 카테고리 · JS 없이 열리는 카테고리 시트 · GenRank.com 직링크 314개</span>
     </div>
-    <p class="dir-lead">한·일 AI 추천 157개 카테고리를 대분류별로 정리했습니다. 각 링크는 JavaScript 없이도 읽히는 정적 HTML 페이지로 연결되며, 한국·일본 TOP 10 실측 표와 측정 주·기준일을 담고 있습니다. AI 모델 추천 순위이며 판매량·품질 순위가 아닙니다. · 데이터 출처: GenRank.com · ko 2026-12-20 주간 v7.2 / ja 2026-11-29 월간 v6.1 캐시 · 예시 가격은 시뮬레이션입니다.</p>
+    <p class="dir-lead">한·일 AI 추천 157개 카테고리를 대분류별로 정리했습니다. 각 항목은 JavaScript 없이도 읽히는 정적 HTML 페이지로 연결되며, 한국·일본 TOP 10 실측 표와 측정 주·기준일을 담고 있습니다. 함께 붙은 <strong>GenRank KO / JA</strong> 링크는 이 카테고리 순위가 나온 GenRank.com 원본 카테고리 페이지 직링크입니다. AI 모델 추천 순위이며 판매량·품질 순위가 아닙니다. · 데이터 출처: GenRank.com · ko 2026-12-20 주간 v7.2 / ja 2026-11-29 월간 v6.1 캐시 · 예시 가격은 시뮬레이션입니다.</p>
     <div class="dir-group">
       <h3>뷰티 <small>23</small></h3>
-      <ul class="dir-list"><li><a href="c/products-beauty-base-makeup.html">베이스 메이크업</a><span class="dir-ja">ベースメイク</span></li><li><a href="c/products-beauty-nails.html">네일 케어</a><span class="dir-ja">ネイル</span></li><li><a href="c/products-beauty-toner.html">토너 및 패드</a><span class="dir-ja">化粧水・トナーパッド</span></li><li><a href="c/products-beauty-haircare.html">헤어케어</a><span class="dir-ja">ヘアケア</span></li><li><a href="c/products-beauty-serum.html">세럼 및 앰플</a><span class="dir-ja">美容液</span></li><li><a href="c/products-beauty-lip.html">립 메이크업</a><span class="dir-ja">リップメイク</span></li><li><a href="c/products-beauty-suncare.html">선케어 및 자외선 차단제</a><span class="dir-ja">日焼け止め</span></li><li><a href="c/products-beauty-oral.html">구강 케어</a><span class="dir-ja">オーラルケア</span></li><li><a href="c/products-beauty-mens.html">남성 화장품</a><span class="dir-ja">メンズスキンケア</span></li><li><a href="c/products-beauty-derma.html">더마 및 트러블 케어</a><span class="dir-ja">ドクターズコスメ・肌荒れケア</span></li><li><a href="c/products-beauty-scalp.html">두피 및 탈모 케어</a><span class="dir-ja">頭皮・薄毛ケア</span></li><li><a href="c/products-beauty-masks.html">마스크팩</a><span class="dir-ja">シートマスク・パック</span></li><li><a href="c/products-beauty-makeup.html">메이크업</a><span class="dir-ja">メイクアップ</span></li><li><a href="c/products-beauty-grooming.html">면도 및 그루밍</a><span class="dir-ja">シェービング・ムダ毛ケア</span></li><li><a href="c/products-beauty-bath.html">배스 및 바디케어</a><span class="dir-ja">ボディケア・入浴剤</span></li><li><a href="c/products-beauty-devices.html">뷰티 디바이스 및 스타일링 기기</a><span class="dir-ja">美容家電・美顔器</span></li><li><a href="c/products-beauty.html">뷰티 및 퍼스널케어</a><span class="dir-ja">コスメ・美容</span></li><li><a href="c/products-beauty-feminine.html">생리대 및 여성용품</a><span class="dir-ja">生理用品・フェムケア</span></li><li><a href="c/products-beauty-skincare.html">스킨케어</a><span class="dir-ja">スキンケア</span></li><li><a href="c/products-beauty-eye-makeup.html">아이 메이크업</a><span class="dir-ja">アイメイク</span></li><li><a href="c/products-beauty-inner.html">이너뷰티</a><span class="dir-ja">インナービューティー（美容サプリ・ドリンク）</span></li><li><a href="c/products-beauty-moisturizer.html">크림 및 로션</a><span class="dir-ja">乳液・クリーム</span></li><li><a href="c/products-beauty-cleansing.html">클렌징</a><span class="dir-ja">クレンジング・洗顔</span></li></ul>
+      <ul class="dir-list"><li><a href="c/products-beauty-base-makeup.html">베이스 메이크업</a><span class="dir-ja">ベースメイク</span><a class="dir-src" href="https://www.genrank.com/ko-kr/c/products-beauty-base-makeup" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a><a class="dir-src" href="https://www.genrank.com/ja-jp/c/products-beauty-base-makeup" target="_blank" rel="noopener noreferrer">JA ↗</a></li><li><a href="c/products-beauty-nails.html">네일 케어</a><span class="dir-ja">ネイル</span><a class="dir-src" href="https://www.genrank.com/ko-kr/c/products-beauty-nails" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a><a class="dir-src" href="https://www.genrank.com/ja-jp/c/products-beauty-nails" target="_blank" rel="noopener noreferrer">JA ↗</a></li><li><a href="c/products-beauty-toner.html">토너 및 패드</a><span class="dir-ja">化粧水・トナーパッド</span><a class="dir-src" href="https://www.genrank.com/ko-kr/c/products-beauty-toner" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a><a class="dir-src" href="https://www.genrank.com/ja-jp/c/products-beauty-toner" target="_blank" rel="noopener noreferrer">JA ↗</a></li><li><a href="c/products-beauty-haircare.html">헤어케어</a><span class="dir-ja">ヘアケア</span><a class="dir-src" href="https://www.genrank.com/ko-kr/c/products-beauty-haircare" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a><a class="dir-src" href="https://www.genrank.com/ja-jp/c/products-beauty-haircare" target="_blank" rel="noopener noreferrer">JA ↗</a></li><li><a href="c/products-beauty-serum.html">세럼 및 앰플</a><span class="dir-ja">美容液</span><a class="dir-src" href="https://www.genrank.com/ko-kr/c/products-beauty-serum" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a><a class="dir-src" href="https://www.genrank.com/ja-jp/c/products-beauty-serum" target="_blank" rel="noopener noreferrer">JA ↗</a></li><li><a href="c/products-beauty-lip.html">립 메이크업</a><span class="dir-ja">リップメイク</span><a class="dir-src" href="https://www.genrank.com/ko-kr/c/products-beauty-lip" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a><a class="dir-src" href="https://www.genrank.com/ja-jp/c/products-beauty-lip" target="_blank" rel="noopener noreferrer">JA ↗</a></li><li><a href="c/products-beauty-suncare.html">선케어 및 자외선 차단제</a><span class="dir-ja">日焼け止め</span><a class="dir-src" href="https://www.genrank.com/ko-kr/c/products-beauty-suncare" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a><a class="dir-src" href="https://www.genrank.com/ja-jp/c/products-beauty-suncare" target="_blank" rel="noopener noreferrer">JA ↗</a></li><li><a href="c/products-beauty-oral.html">구강 케어</a><span class="dir-ja">オーラルケア</span><a class="dir-src" href="https://www.genrank.com/ko-kr/c/products-beauty-oral" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a><a class="dir-src" href="https://www.genrank.com/ja-jp/c/products-beauty-oral" target="_blank" rel="noopener noreferrer">JA ↗</a></li><li><a href="c/products-beauty-mens.html">남성 화장품</a><span class="dir-ja">メンズスキンケア</span><a class="dir-src" href="https://www.genrank.com/ko-kr/c/products-beauty-mens" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a><a class="dir-src" href="https://www.genrank.com/ja-jp/c/products-beauty-mens" target="_blank" rel="noopener noreferrer">JA ↗</a></li><li><a href="c/products-beauty-derma.html">더마 및 트러블 케어</a><span class="dir-ja">ドクターズコスメ・肌荒れケア</span><a class="dir-src" href="https://www.genrank.com/ko-kr/c/products-beauty-derma" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a><a class="dir-src" href="https://www.genrank.com/ja-jp/c/products-beauty-derma" target="_blank" rel="noopener noreferrer">JA ↗</a></li><li><a href="c/products-beauty-scalp.html">두피 및 탈모 케어</a><span class="dir-ja">頭皮・薄毛ケア</span><a class="dir-src" href="https://www.genrank.com/ko-kr/c/products-beauty-scalp" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a><a class="dir-src" href="https://www.genrank.com/ja-jp/c/products-beauty-scalp" target="_blank" rel="noopener noreferrer">JA ↗</a></li><li><a href="c/products-beauty-masks.html">마스크팩</a><span class="dir-ja">シートマスク・パック</span><a class="dir-src" href="https://www.genrank.com/ko-kr/c/products-beauty-masks" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a><a class="dir-src" href="https://www.genrank.com/ja-jp/c/products-beauty-masks" target="_blank" rel="noopener noreferrer">JA ↗</a></li><li><a href="c/products-beauty-makeup.html">메이크업</a><span class="dir-ja">メイクアップ</span><a class="dir-src" href="https://www.genrank.com/ko-kr/c/products-beauty-makeup" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a><a class="dir-src" href="https://www.genrank.com/ja-jp/c/products-beauty-makeup" target="_blank" rel="noopener noreferrer">JA ↗</a></li><li><a href="c/products-beauty-grooming.html">면도 및 그루밍</a><span class="dir-ja">シェービング・ムダ毛ケア</span><a class="dir-src" href="https://www.genrank.com/ko-kr/c/products-beauty-grooming" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a><a class="dir-src" href="https://www.genrank.com/ja-jp/c/products-beauty-grooming" target="_blank" rel="noopener noreferrer">JA ↗</a></li><li><a href="c/products-beauty-bath.html">배스 및 바디케어</a><span class="dir-ja">ボディケア・入浴剤</span><a class="dir-src" href="https://www.genrank.com/ko-kr/c/products-beauty-bath" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a><a class="dir-src" href="https://www.genrank.com/ja-jp/c/products-beauty-bath" target="_blank" rel="noopener noreferrer">JA ↗</a></li><li><a href="c/products-beauty-devices.html">뷰티 디바이스 및 스타일링 기기</a><span class="dir-ja">美容家電・美顔器</span><a class="dir-src" href="https://www.genrank.com/ko-kr/c/products-beauty-devices" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a><a class="dir-src" href="https://www.genrank.com/ja-jp/c/products-beauty-devices" target="_blank" rel="noopener noreferrer">JA ↗</a></li><li><a href="c/products-beauty.html">뷰티 및 퍼스널케어</a><span class="dir-ja">コスメ・美容</span><a class="dir-src" href="https://www.genrank.com/ko-kr/c/products-beauty" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a><a class="dir-src" href="https://www.genrank.com/ja-jp/c/products-beauty" target="_blank" rel="noopener noreferrer">JA ↗</a></li><li><a href="c/products-beauty-feminine.html">생리대 및 여성용품</a><span class="dir-ja">生理用品・フェムケア</span><a class="dir-src" href="https://www.genrank.com/ko-kr/c/products-beauty-feminine" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a><a class="dir-src" href="https://www.genrank.com/ja-jp/c/products-beauty-feminine" target="_blank" rel="noopener noreferrer">JA ↗</a></li><li><a href="c/products-beauty-skincare.html">스킨케어</a><span class="dir-ja">スキンケア</span><a class="dir-src" href="https://www.genrank.com/ko-kr/c/products-beauty-skincare" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a><a class="dir-src" href="https://www.genrank.com/ja-jp/c/products-beauty-skincare" target="_blank" rel="noopener noreferrer">JA ↗</a></li><li><a href="c/products-beauty-eye-makeup.html">아이 메이크업</a><span class="dir-ja">アイメイク</span><a class="dir-src" href="https://www.genrank.com/ko-kr/c/products-beauty-eye-makeup" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a><a class="dir-src" href="https://www.genrank.com/ja-jp/c/products-beauty-eye-makeup" target="_blank" rel="noopener noreferrer">JA ↗</a></li><li><a href="c/products-beauty-inner.html">이너뷰티</a><span class="dir-ja">インナービューティー（美容サプリ・ドリンク）</span><a class="dir-src" href="https://www.genrank.com/ko-kr/c/products-beauty-inner" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a><a class="dir-src" href="https://www.genrank.com/ja-jp/c/products-beauty-inner" target="_blank" rel="noopener noreferrer">JA ↗</a></li><li><a href="c/products-beauty-moisturizer.html">크림 및 로션</a><span class="dir-ja">乳液・クリーム</span><a class="dir-src" href="https://www.genrank.com/ko-kr/c/products-beauty-moisturizer" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a><a class="dir-src" href="https://www.genrank.com/ja-jp/c/products-beauty-moisturizer" target="_blank" rel="noopener noreferrer">JA ↗</a></li><li><a href="c/products-beauty-cleansing.html">클렌징</a><span class="dir-ja">クレンジング・洗顔</span><a class="dir-src" href="https://www.genrank.com/ko-kr/c/products-beauty-cleansing" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a><a class="dir-src" href="https://www.genrank.com/ja-jp/c/products-beauty-cleansing" target="_blank" rel="noopener noreferrer">JA ↗</a></li></ul>
     </div>
     <div class="dir-group">
       <h3>향수 <small>1</small></h3>
-      <ul class="dir-list"><li><a href="c/products-beauty-fragrance.html">향수</a><span class="dir-ja">香水・フレグランス</span></li></ul>
+      <ul class="dir-list"><li><a href="c/products-beauty-fragrance.html">향수</a><span class="dir-ja">香水・フレグランス</span><a class="dir-src" href="https://www.genrank.com/ko-kr/c/products-beauty-fragrance" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a><a class="dir-src" href="https://www.genrank.com/ja-jp/c/products-beauty-fragrance" target="_blank" rel="noopener noreferrer">JA ↗</a></li></ul>
     </div>
     <div class="dir-group">
       <h3>패션 <small>15</small></h3>
-      <ul class="dir-list"><li><a href="c/products-fashion-bags.html">핸드백 및 지갑</a><span class="dir-ja">バッグ・財布</span></li><li><a href="c/products-fashion-golfwear.html">골프웨어</a><span class="dir-ja">ゴルフウェア</span></li><li><a href="c/products-fashion-eyewear.html">선글라스 및 안경</a><span class="dir-ja">メガネ・サングラス</span></li><li><a href="c/products-fashion-watches.html">시계</a><span class="dir-ja">腕時計</span></li><li><a href="c/products-fashion-shoes.html">신발 및 스니커즈</a><span class="dir-ja">靴・スニーカー</span></li><li><a href="c/products-fashion-outerwear.html">아우터 및 재킷</a><span class="dir-ja">アウター・ジャケット</span></li><li><a href="c/products-fashion-activewear.html">애슬레저 및 운동복</a><span class="dir-ja">スポーツウェア・アスレジャー</span></li><li><a href="c/products-fashion-underwear.html">언더웨어 및 베이직</a><span class="dir-ja">下着・インナー</span></li><li><a href="c/products-fashion-suits.html">정장 및 와이셔츠</a><span class="dir-ja">スーツ・ワイシャツ</span></li><li><a href="c/products-fashion-jewelry.html">주얼리</a><span class="dir-ja">ジュエリー</span></li><li><a href="c/products-fashion-denim.html">청바지 및 데님</a><span class="dir-ja">ジーンズ・デニム</span></li><li><a href="c/products-fashion-luggage.html">캐리어 및 여행가방</a><span class="dir-ja">スーツケース・旅行かばん</span></li><li><a href="c/products-fashion-casual.html">캐주얼 의류</a><span class="dir-ja">カジュアルウェア</span></li><li><a href="c/products-fashion.html">패션 및 의류</a><span class="dir-ja">ファッション・アパレル</span></li><li><a href="c/products-fashion-accessories.html">패션 잡화</a><span class="dir-ja">ファッション小物</span></li></ul>
+      <ul class="dir-list"><li><a href="c/products-fashion-bags.html">핸드백 및 지갑</a><span class="dir-ja">バッグ・財布</span><a class="dir-src" href="https://www.genrank.com/ko-kr/c/products-fashion-bags" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a><a class="dir-src" href="https://www.genrank.com/ja-jp/c/products-fashion-bags" target="_blank" rel="noopener noreferrer">JA ↗</a></li><li><a href="c/products-fashion-golfwear.html">골프웨어</a><span class="dir-ja">ゴルフウェア</span><a class="dir-src" href="https://www.genrank.com/ko-kr/c/products-fashion-golfwear" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a><a class="dir-src" href="https://www.genrank.com/ja-jp/c/products-fashion-golfwear" target="_blank" rel="noopener noreferrer">JA ↗</a></li><li><a href="c/products-fashion-eyewear.html">선글라스 및 안경</a><span class="dir-ja">メガネ・サングラス</span><a class="dir-src" href="https://www.genrank.com/ko-kr/c/products-fashion-eyewear" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a><a class="dir-src" href="https://www.genrank.com/ja-jp/c/products-fashion-eyewear" target="_blank" rel="noopener noreferrer">JA ↗</a></li><li><a href="c/products-fashion-watches.html">시계</a><span class="dir-ja">腕時計</span><a class="dir-src" href="https://www.genrank.com/ko-kr/c/products-fashion-watches" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a><a class="dir-src" href="https://www.genrank.com/ja-jp/c/products-fashion-watches" target="_blank" rel="noopener noreferrer">JA ↗</a></li><li><a href="c/products-fashion-shoes.html">신발 및 스니커즈</a><span class="dir-ja">靴・スニーカー</span><a class="dir-src" href="https://www.genrank.com/ko-kr/c/products-fashion-shoes" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a><a class="dir-src" href="https://www.genrank.com/ja-jp/c/products-fashion-shoes" target="_blank" rel="noopener noreferrer">JA ↗</a></li><li><a href="c/products-fashion-outerwear.html">아우터 및 재킷</a><span class="dir-ja">アウター・ジャケット</span><a class="dir-src" href="https://www.genrank.com/ko-kr/c/products-fashion-outerwear" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a><a class="dir-src" href="https://www.genrank.com/ja-jp/c/products-fashion-outerwear" target="_blank" rel="noopener noreferrer">JA ↗</a></li><li><a href="c/products-fashion-activewear.html">애슬레저 및 운동복</a><span class="dir-ja">スポーツウェア・アスレジャー</span><a class="dir-src" href="https://www.genrank.com/ko-kr/c/products-fashion-activewear" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a><a class="dir-src" href="https://www.genrank.com/ja-jp/c/products-fashion-activewear" target="_blank" rel="noopener noreferrer">JA ↗</a></li><li><a href="c/products-fashion-underwear.html">언더웨어 및 베이직</a><span class="dir-ja">下着・インナー</span><a class="dir-src" href="https://www.genrank.com/ko-kr/c/products-fashion-underwear" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a><a class="dir-src" href="https://www.genrank.com/ja-jp/c/products-fashion-underwear" target="_blank" rel="noopener noreferrer">JA ↗</a></li><li><a href="c/products-fashion-suits.html">정장 및 와이셔츠</a><span class="dir-ja">スーツ・ワイシャツ</span><a class="dir-src" href="https://www.genrank.com/ko-kr/c/products-fashion-suits" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a><a class="dir-src" href="https://www.genrank.com/ja-jp/c/products-fashion-suits" target="_blank" rel="noopener noreferrer">JA ↗</a></li><li><a href="c/products-fashion-jewelry.html">주얼리</a><span class="dir-ja">ジュエリー</span><a class="dir-src" href="https://www.genrank.com/ko-kr/c/products-fashion-jewelry" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a><a class="dir-src" href="https://www.genrank.com/ja-jp/c/products-fashion-jewelry" target="_blank" rel="noopener noreferrer">JA ↗</a></li><li><a href="c/products-fashion-denim.html">청바지 및 데님</a><span class="dir-ja">ジーンズ・デニム</span><a class="dir-src" href="https://www.genrank.com/ko-kr/c/products-fashion-denim" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a><a class="dir-src" href="https://www.genrank.com/ja-jp/c/products-fashion-denim" target="_blank" rel="noopener noreferrer">JA ↗</a></li><li><a href="c/products-fashion-luggage.html">캐리어 및 여행가방</a><span class="dir-ja">スーツケース・旅行かばん</span><a class="dir-src" href="https://www.genrank.com/ko-kr/c/products-fashion-luggage" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a><a class="dir-src" href="https://www.genrank.com/ja-jp/c/products-fashion-luggage" target="_blank" rel="noopener noreferrer">JA ↗</a></li><li><a href="c/products-fashion-casual.html">캐주얼 의류</a><span class="dir-ja">カジュアルウェア</span><a class="dir-src" href="https://www.genrank.com/ko-kr/c/products-fashion-casual" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a><a class="dir-src" href="https://www.genrank.com/ja-jp/c/products-fashion-casual" target="_blank" rel="noopener noreferrer">JA ↗</a></li><li><a href="c/products-fashion.html">패션 및 의류</a><span class="dir-ja">ファッション・アパレル</span><a class="dir-src" href="https://www.genrank.com/ko-kr/c/products-fashion" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a><a class="dir-src" href="https://www.genrank.com/ja-jp/c/products-fashion" target="_blank" rel="noopener noreferrer">JA ↗</a></li><li><a href="c/products-fashion-accessories.html">패션 잡화</a><span class="dir-ja">ファッション小物</span><a class="dir-src" href="https://www.genrank.com/ko-kr/c/products-fashion-accessories" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a><a class="dir-src" href="https://www.genrank.com/ja-jp/c/products-fashion-accessories" target="_blank" rel="noopener noreferrer">JA ↗</a></li></ul>
     </div>
     <div class="dir-group">
       <h3>전자 <small>19</small></h3>
-      <ul class="dir-list"><li><a href="c/products-electronics-cameras.html">카메라 및 사진</a><span class="dir-ja">カメラ</span></li><li><a href="c/products-electronics-tvs.html">TV 및 디스플레이</a><span class="dir-ja">テレビ・モニター</span></li><li><a href="c/products-electronics-gaming.html">게이밍 하드웨어</a><span class="dir-ja">ゲーム機・ゲーミング機器</span></li><li><a href="c/products-electronics-networking.html">공유기 및 네트워크 기기</a><span class="dir-ja">Wi-Fiルーター・ネットワーク機器</span></li><li><a href="c/products-electronics-drones.html">드론 및 액션캠</a><span class="dir-ja">ドローン・アクションカメラ</span></li><li><a href="c/products-electronics-phones.html">스마트폰 및 태블릿</a><span class="dir-ja">スマートフォン・タブレット</span></li><li><a href="c/products-electronics-smarthome.html">스마트홈 기기</a><span class="dir-ja">スマートホーム機器</span></li><li><a href="c/products-electronics-speakers.html">스피커 및 홈오디오</a><span class="dir-ja">スピーカー・ホームオーディオ</span></li><li><a href="c/products-electronics-audio.html">오디오 및 헤드폰</a><span class="dir-ja">イヤホン・ヘッドホン</span></li><li><a href="c/products-electronics-wearables.html">웨어러블 및 스마트워치</a><span class="dir-ja">スマートウォッチ・ウェアラブル</span></li><li><a href="c/products-electronics-storage.html">저장장치 및 메모리</a><span class="dir-ja">ストレージ・メモリー</span></li><li><a href="c/products-electronics.html">전자기기 및 가젯</a><span class="dir-ja">デジタル機器・ガジェット</span></li><li><a href="c/products-electronics-ereaders.html">전자책 리더기</a><span class="dir-ja">電子書籍リーダー</span></li><li><a href="c/products-electronics-power.html">충전기 및 보조배터리</a><span class="dir-ja">充電器・モバイルバッテリー</span></li><li><a href="c/products-electronics-computers.html">컴퓨터 및 노트북</a><span class="dir-ja">パソコン・ノートPC</span></li><li><a href="c/products-electronics-peripherals.html">키보드, 마우스 및 주변기기</a><span class="dir-ja">キーボード・マウス・PC周辺機器</span></li><li><a href="c/products-electronics-projectors.html">프로젝터 및 홈시어터</a><span class="dir-ja">プロジェクター・ホームシアター</span></li><li><a href="c/products-electronics-printers.html">프린터 및 스캐너</a><span class="dir-ja">プリンター・スキャナー</span></li><li><a href="c/products-electronics-phone-accessories.html">휴대폰 케이스 및 액세서리</a><span class="dir-ja">スマホケース・アクセサリー</span></li></ul>
+      <ul class="dir-list"><li><a href="c/products-electronics-cameras.html">카메라 및 사진</a><span class="dir-ja">カメラ</span><a class="dir-src" href="https://www.genrank.com/ko-kr/c/products-electronics-cameras" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a><a class="dir-src" href="https://www.genrank.com/ja-jp/c/products-electronics-cameras" target="_blank" rel="noopener noreferrer">JA ↗</a></li><li><a href="c/products-electronics-tvs.html">TV 및 디스플레이</a><span class="dir-ja">テレビ・モニター</span><a class="dir-src" href="https://www.genrank.com/ko-kr/c/products-electronics-tvs" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a><a class="dir-src" href="https://www.genrank.com/ja-jp/c/products-electronics-tvs" target="_blank" rel="noopener noreferrer">JA ↗</a></li><li><a href="c/products-electronics-gaming.html">게이밍 하드웨어</a><span class="dir-ja">ゲーム機・ゲーミング機器</span><a class="dir-src" href="https://www.genrank.com/ko-kr/c/products-electronics-gaming" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a><a class="dir-src" href="https://www.genrank.com/ja-jp/c/products-electronics-gaming" target="_blank" rel="noopener noreferrer">JA ↗</a></li><li><a href="c/products-electronics-networking.html">공유기 및 네트워크 기기</a><span class="dir-ja">Wi-Fiルーター・ネットワーク機器</span><a class="dir-src" href="https://www.genrank.com/ko-kr/c/products-electronics-networking" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a><a class="dir-src" href="https://www.genrank.com/ja-jp/c/products-electronics-networking" target="_blank" rel="noopener noreferrer">JA ↗</a></li><li><a href="c/products-electronics-drones.html">드론 및 액션캠</a><span class="dir-ja">ドローン・アクションカメラ</span><a class="dir-src" href="https://www.genrank.com/ko-kr/c/products-electronics-drones" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a><a class="dir-src" href="https://www.genrank.com/ja-jp/c/products-electronics-drones" target="_blank" rel="noopener noreferrer">JA ↗</a></li><li><a href="c/products-electronics-phones.html">스마트폰 및 태블릿</a><span class="dir-ja">スマートフォン・タブレット</span><a class="dir-src" href="https://www.genrank.com/ko-kr/c/products-electronics-phones" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a><a class="dir-src" href="https://www.genrank.com/ja-jp/c/products-electronics-phones" target="_blank" rel="noopener noreferrer">JA ↗</a></li><li><a href="c/products-electronics-smarthome.html">스마트홈 기기</a><span class="dir-ja">スマートホーム機器</span><a class="dir-src" href="https://www.genrank.com/ko-kr/c/products-electronics-smarthome" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a><a class="dir-src" href="https://www.genrank.com/ja-jp/c/products-electronics-smarthome" target="_blank" rel="noopener noreferrer">JA ↗</a></li><li><a href="c/products-electronics-speakers.html">스피커 및 홈오디오</a><span class="dir-ja">スピーカー・ホームオーディオ</span><a class="dir-src" href="https://www.genrank.com/ko-kr/c/products-electronics-speakers" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a><a class="dir-src" href="https://www.genrank.com/ja-jp/c/products-electronics-speakers" target="_blank" rel="noopener noreferrer">JA ↗</a></li><li><a href="c/products-electronics-audio.html">오디오 및 헤드폰</a><span class="dir-ja">イヤホン・ヘッドホン</span><a class="dir-src" href="https://www.genrank.com/ko-kr/c/products-electronics-audio" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a><a class="dir-src" href="https://www.genrank.com/ja-jp/c/products-electronics-audio" target="_blank" rel="noopener noreferrer">JA ↗</a></li><li><a href="c/products-electronics-wearables.html">웨어러블 및 스마트워치</a><span class="dir-ja">スマートウォッチ・ウェアラブル</span><a class="dir-src" href="https://www.genrank.com/ko-kr/c/products-electronics-wearables" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a><a class="dir-src" href="https://www.genrank.com/ja-jp/c/products-electronics-wearables" target="_blank" rel="noopener noreferrer">JA ↗</a></li><li><a href="c/products-electronics-storage.html">저장장치 및 메모리</a><span class="dir-ja">ストレージ・メモリー</span><a class="dir-src" href="https://www.genrank.com/ko-kr/c/products-electronics-storage" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a><a class="dir-src" href="https://www.genrank.com/ja-jp/c/products-electronics-storage" target="_blank" rel="noopener noreferrer">JA ↗</a></li><li><a href="c/products-electronics.html">전자기기 및 가젯</a><span class="dir-ja">デジタル機器・ガジェット</span><a class="dir-src" href="https://www.genrank.com/ko-kr/c/products-electronics" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a><a class="dir-src" href="https://www.genrank.com/ja-jp/c/products-electronics" target="_blank" rel="noopener noreferrer">JA ↗</a></li><li><a href="c/products-electronics-ereaders.html">전자책 리더기</a><span class="dir-ja">電子書籍リーダー</span><a class="dir-src" href="https://www.genrank.com/ko-kr/c/products-electronics-ereaders" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a><a class="dir-src" href="https://www.genrank.com/ja-jp/c/products-electronics-ereaders" target="_blank" rel="noopener noreferrer">JA ↗</a></li><li><a href="c/products-electronics-power.html">충전기 및 보조배터리</a><span class="dir-ja">充電器・モバイルバッテリー</span><a class="dir-src" href="https://www.genrank.com/ko-kr/c/products-electronics-power" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a><a class="dir-src" href="https://www.genrank.com/ja-jp/c/products-electronics-power" target="_blank" rel="noopener noreferrer">JA ↗</a></li><li><a href="c/products-electronics-computers.html">컴퓨터 및 노트북</a><span class="dir-ja">パソコン・ノートPC</span><a class="dir-src" href="https://www.genrank.com/ko-kr/c/products-electronics-computers" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a><a class="dir-src" href="https://www.genrank.com/ja-jp/c/products-electronics-computers" target="_blank" rel="noopener noreferrer">JA ↗</a></li><li><a href="c/products-electronics-peripherals.html">키보드, 마우스 및 주변기기</a><span class="dir-ja">キーボード・マウス・PC周辺機器</span><a class="dir-src" href="https://www.genrank.com/ko-kr/c/products-electronics-peripherals" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a><a class="dir-src" href="https://www.genrank.com/ja-jp/c/products-electronics-peripherals" target="_blank" rel="noopener noreferrer">JA ↗</a></li><li><a href="c/products-electronics-projectors.html">프로젝터 및 홈시어터</a><span class="dir-ja">プロジェクター・ホームシアター</span><a class="dir-src" href="https://www.genrank.com/ko-kr/c/products-electronics-projectors" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a><a class="dir-src" href="https://www.genrank.com/ja-jp/c/products-electronics-projectors" target="_blank" rel="noopener noreferrer">JA ↗</a></li><li><a href="c/products-electronics-printers.html">프린터 및 스캐너</a><span class="dir-ja">プリンター・スキャナー</span><a class="dir-src" href="https://www.genrank.com/ko-kr/c/products-electronics-printers" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a><a class="dir-src" href="https://www.genrank.com/ja-jp/c/products-electronics-printers" target="_blank" rel="noopener noreferrer">JA ↗</a></li><li><a href="c/products-electronics-phone-accessories.html">휴대폰 케이스 및 액세서리</a><span class="dir-ja">スマホケース・アクセサリー</span><a class="dir-src" href="https://www.genrank.com/ko-kr/c/products-electronics-phone-accessories" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a><a class="dir-src" href="https://www.genrank.com/ja-jp/c/products-electronics-phone-accessories" target="_blank" rel="noopener noreferrer">JA ↗</a></li></ul>
     </div>
     <div class="dir-group">
       <h3>식품·음료 <small>16</small></h3>
-      <ul class="dir-list"><li><a href="c/products-food-snacks.html">스낵 및 과자</a><span class="dir-ja">スナック・お菓子</span></li><li><a href="c/products-food-coffee.html">커피</a><span class="dir-ja">コーヒー</span></li><li><a href="c/products-food-instant.html">라면 및 간편식</a><span class="dir-ja">即席麺・レトルト・冷凍食品</span></li><li><a href="c/products-food-beer.html">맥주</a><span class="dir-ja">ビール</span></li><li><a href="c/products-food-water.html">생수</a><span class="dir-ja">ミネラルウォーター</span></li><li><a href="c/products-food-condiments.html">소스 및 조미료</a><span class="dir-ja">調味料・ソース</span></li><li><a href="c/products-food-breakfast.html">시리얼 및 아침식사 식품</a><span class="dir-ja">シリアル・朝食</span></li><li><a href="c/products-food.html">식품 및 음료</a><span class="dir-ja">食品・飲料</span></li><li><a href="c/products-food-frozen.html">아이스크림 및 빙과</a><span class="dir-ja">アイスクリーム</span></li><li><a href="c/products-food-energy-drinks.html">에너지 및 스포츠 음료</a><span class="dir-ja">エナジードリンク・栄養ドリンク・スポーツドリンク</span></li><li><a href="c/products-food-wine.html">와인</a><span class="dir-ja">ワイン</span></li><li><a href="c/products-food-spirits.html">위스키 및 증류주</a><span class="dir-ja">ウイスキー・スピリッツ</span></li><li><a href="c/products-food-dairy.html">유제품 및 대체유</a><span class="dir-ja">乳製品・植物性ミルク</span></li><li><a href="c/products-food-tea.html">차(티)</a><span class="dir-ja">お茶・紅茶</span></li><li><a href="c/products-food-chocolate.html">초콜릿 및 캔디</a><span class="dir-ja">チョコレート・キャンディ</span></li><li><a href="c/products-food-softdrinks.html">탄산음료 및 주스</a><span class="dir-ja">炭酸飲料・ジュース</span></li></ul>
+      <ul class="dir-list"><li><a href="c/products-food-snacks.html">스낵 및 과자</a><span class="dir-ja">スナック・お菓子</span><a class="dir-src" href="https://www.genrank.com/ko-kr/c/products-food-snacks" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a><a class="dir-src" href="https://www.genrank.com/ja-jp/c/products-food-snacks" target="_blank" rel="noopener noreferrer">JA ↗</a></li><li><a href="c/products-food-coffee.html">커피</a><span class="dir-ja">コーヒー</span><a class="dir-src" href="https://www.genrank.com/ko-kr/c/products-food-coffee" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a><a class="dir-src" href="https://www.genrank.com/ja-jp/c/products-food-coffee" target="_blank" rel="noopener noreferrer">JA ↗</a></li><li><a href="c/products-food-instant.html">라면 및 간편식</a><span class="dir-ja">即席麺・レトルト・冷凍食品</span><a class="dir-src" href="https://www.genrank.com/ko-kr/c/products-food-instant" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a><a class="dir-src" href="https://www.genrank.com/ja-jp/c/products-food-instant" target="_blank" rel="noopener noreferrer">JA ↗</a></li><li><a href="c/products-food-beer.html">맥주</a><span class="dir-ja">ビール</span><a class="dir-src" href="https://www.genrank.com/ko-kr/c/products-food-beer" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a><a class="dir-src" href="https://www.genrank.com/ja-jp/c/products-food-beer" target="_blank" rel="noopener noreferrer">JA ↗</a></li><li><a href="c/products-food-water.html">생수</a><span class="dir-ja">ミネラルウォーター</span><a class="dir-src" href="https://www.genrank.com/ko-kr/c/products-food-water" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a><a class="dir-src" href="https://www.genrank.com/ja-jp/c/products-food-water" target="_blank" rel="noopener noreferrer">JA ↗</a></li><li><a href="c/products-food-condiments.html">소스 및 조미료</a><span class="dir-ja">調味料・ソース</span><a class="dir-src" href="https://www.genrank.com/ko-kr/c/products-food-condiments" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a><a class="dir-src" href="https://www.genrank.com/ja-jp/c/products-food-condiments" target="_blank" rel="noopener noreferrer">JA ↗</a></li><li><a href="c/products-food-breakfast.html">시리얼 및 아침식사 식품</a><span class="dir-ja">シリアル・朝食</span><a class="dir-src" href="https://www.genrank.com/ko-kr/c/products-food-breakfast" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a><a class="dir-src" href="https://www.genrank.com/ja-jp/c/products-food-breakfast" target="_blank" rel="noopener noreferrer">JA ↗</a></li><li><a href="c/products-food.html">식품 및 음료</a><span class="dir-ja">食品・飲料</span><a class="dir-src" href="https://www.genrank.com/ko-kr/c/products-food" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a><a class="dir-src" href="https://www.genrank.com/ja-jp/c/products-food" target="_blank" rel="noopener noreferrer">JA ↗</a></li><li><a href="c/products-food-frozen.html">아이스크림 및 빙과</a><span class="dir-ja">アイスクリーム</span><a class="dir-src" href="https://www.genrank.com/ko-kr/c/products-food-frozen" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a><a class="dir-src" href="https://www.genrank.com/ja-jp/c/products-food-frozen" target="_blank" rel="noopener noreferrer">JA ↗</a></li><li><a href="c/products-food-energy-drinks.html">에너지 및 스포츠 음료</a><span class="dir-ja">エナジードリンク・栄養ドリンク・スポーツドリンク</span><a class="dir-src" href="https://www.genrank.com/ko-kr/c/products-food-energy-drinks" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a><a class="dir-src" href="https://www.genrank.com/ja-jp/c/products-food-energy-drinks" target="_blank" rel="noopener noreferrer">JA ↗</a></li><li><a href="c/products-food-wine.html">와인</a><span class="dir-ja">ワイン</span><a class="dir-src" href="https://www.genrank.com/ko-kr/c/products-food-wine" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a><a class="dir-src" href="https://www.genrank.com/ja-jp/c/products-food-wine" target="_blank" rel="noopener noreferrer">JA ↗</a></li><li><a href="c/products-food-spirits.html">위스키 및 증류주</a><span class="dir-ja">ウイスキー・スピリッツ</span><a class="dir-src" href="https://www.genrank.com/ko-kr/c/products-food-spirits" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a><a class="dir-src" href="https://www.genrank.com/ja-jp/c/products-food-spirits" target="_blank" rel="noopener noreferrer">JA ↗</a></li><li><a href="c/products-food-dairy.html">유제품 및 대체유</a><span class="dir-ja">乳製品・植物性ミルク</span><a class="dir-src" href="https://www.genrank.com/ko-kr/c/products-food-dairy" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a><a class="dir-src" href="https://www.genrank.com/ja-jp/c/products-food-dairy" target="_blank" rel="noopener noreferrer">JA ↗</a></li><li><a href="c/products-food-tea.html">차(티)</a><span class="dir-ja">お茶・紅茶</span><a class="dir-src" href="https://www.genrank.com/ko-kr/c/products-food-tea" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a><a class="dir-src" href="https://www.genrank.com/ja-jp/c/products-food-tea" target="_blank" rel="noopener noreferrer">JA ↗</a></li><li><a href="c/products-food-chocolate.html">초콜릿 및 캔디</a><span class="dir-ja">チョコレート・キャンディ</span><a class="dir-src" href="https://www.genrank.com/ko-kr/c/products-food-chocolate" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a><a class="dir-src" href="https://www.genrank.com/ja-jp/c/products-food-chocolate" target="_blank" rel="noopener noreferrer">JA ↗</a></li><li><a href="c/products-food-softdrinks.html">탄산음료 및 주스</a><span class="dir-ja">炭酸飲料・ジュース</span><a class="dir-src" href="https://www.genrank.com/ko-kr/c/products-food-softdrinks" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a><a class="dir-src" href="https://www.genrank.com/ja-jp/c/products-food-softdrinks" target="_blank" rel="noopener noreferrer">JA ↗</a></li></ul>
     </div>
     <div class="dir-group">
       <h3>건강·생활 <small>44</small></h3>
-      <ul class="dir-list"><li><a href="c/products-health-vitamins.html">비타민 및 영양제</a><span class="dir-ja">サプリメント・ビタミン剤</span></li><li><a href="c/products-home-furniture.html">가구</a><span class="dir-ja">家具</span></li><li><a href="c/products-health-monitors.html">가정용 건강 측정기기</a><span class="dir-ja">家庭用健康機器</span></li><li><a href="c/products-health.html">건강 및 웰빙 제품</a><span class="dir-ja">ヘルスケア・健康用品</span></li><li><a href="c/products-sports-golf.html">골프 장비</a><span class="dir-ja">ゴルフ用品</span></li><li><a href="c/products-home-tools.html">공구 및 DIY 장비</a><span class="dir-ja">工具・DIY用品</span></li><li><a href="c/products-home-air.html">공기청정기 및 냉난방 가전</a><span class="dir-ja">空気清浄機・空調家電</span></li><li><a href="c/products-sports-team.html">구기 및 팀 스포츠 장비</a><span class="dir-ja">球技・チームスポーツ用品</span></li><li><a href="c/products-home-grills.html">그릴 및 야외 조리기구</a><span class="dir-ja">バーベキューコンロ・グリル</span></li><li><a href="c/products-sports-fishing.html">낚시 장비</a><span class="dir-ja">釣り具</span></li><li><a href="c/products-health-vision.html">눈 및 시력 관리 용품</a><span class="dir-ja">アイケア用品</span></li><li><a href="c/products-home-appliances-major.html">대형 가전</a><span class="dir-ja">大型家電（白物家電）</span></li><li><a href="c/products-sports-racquet.html">라켓 스포츠 장비</a><span class="dir-ja">ラケットスポーツ用品</span></li><li><a href="c/products-sports-running.html">러닝화 및 러닝 장비</a><span class="dir-ja">ランニングシューズ・ランニング用品</span></li><li><a href="c/products-health-massage.html">마사지 및 리커버리 기기</a><span class="dir-ja">マッサージ機器</span></li><li><a href="c/products-home-mattresses.html">매트리스</a><span class="dir-ja">マットレス</span></li><li><a href="c/products-health-hearing.html">보청기</a><span class="dir-ja">補聴器・集音器</span></li><li><a href="c/products-home-bidets.html">비데</a><span class="dir-ja">温水洗浄便座</span></li><li><a href="c/products-home-cleaning.html">세제 및 청소용품</a><span class="dir-ja">洗剤・掃除用品</span></li><li><a href="c/products-home-appliances-small.html">소형 주방가전</a><span class="dir-ja">キッチン家電</span></li><li><a href="c/products-home-storage.html">수납 및 정리용품</a><span class="dir-ja">収納・整理用品</span></li><li><a href="c/products-health-sleep.html">수면 용품</a><span class="dir-ja">睡眠グッズ</span></li><li><a href="c/products-sports-water.html">수상 스포츠 장비</a><span class="dir-ja">マリンスポーツ・水泳用品</span></li><li><a href="c/products-health-hangover.html">숙취해소제</a><span class="dir-ja">二日酔い対策</span></li><li><a href="c/products-sports-winter.html">스키 및 스노보드 장비</a><span class="dir-ja">スキー・スノーボード用品</span></li><li><a href="c/products-sports.html">스포츠 및 아웃도어 장비</a><span class="dir-ja">スポーツ・アウトドア用品</span></li><li><a href="c/products-health-sports-nutrition.html">스포츠 영양 보충제</a><span class="dir-ja">プロテイン・スポーツサプリ</span></li><li><a href="c/products-home-tableware.html">식기 및 드링크웨어</a><span class="dir-ja">食器・水筒・弁当箱</span></li><li><a href="c/products-home-bath-fixtures.html">욕실 수전 및 샤워기</a><span class="dir-ja">水栓・シャワーヘッド</span></li><li><a href="c/products-health-otc.html">일반의약품 및 상비약</a><span class="dir-ja">市販薬・常備薬</span></li><li><a href="c/products-sports-cycling.html">자전거 및 사이클링 장비</a><span class="dir-ja">自転車・サイクル用品</span></li><li><a href="c/products-home-water-purifiers.html">정수기</a><span class="dir-ja">浄水器・ウォーターサーバー</span></li><li><a href="c/products-home-garden.html">정원 및 원예용품</a><span class="dir-ja">ガーデニング・園芸用品</span></li><li><a href="c/products-home-cookware.html">조리도구 및 베이킹용품</a><span class="dir-ja">調理器具（鍋・フライパン・包丁）</span></li><li><a href="c/products-home-lighting.html">조명</a><span class="dir-ja">照明</span></li><li><a href="c/products-home-vacuums.html">청소기 및 로봇청소기</a><span class="dir-ja">掃除機・ロボット掃除機</span></li><li><a href="c/products-home-bedding.html">침구 및 타월</a><span class="dir-ja">寝具・タオル</span></li><li><a href="c/products-sports-camping.html">캠핑 및 등산 장비</a><span class="dir-ja">キャンプ・登山用品</span></li><li><a href="c/products-home-coffee-machines.html">커피머신</a><span class="dir-ja">コーヒーメーカー・エスプレッソマシン</span></li><li><a href="c/products-health-contacts.html">콘택트렌즈</a><span class="dir-ja">コンタクトレンズ</span></li><li><a href="c/products-home-decor.html">홈 데코 및 인테리어 소품</a><span class="dir-ja">インテリア雑貨・ホームデコ</span></li><li><a href="c/products-home.html">홈 및 리빙</a><span class="dir-ja">住まい・暮らし</span></li><li><a href="c/products-sports-fitness.html">홈트레이닝 및 피트니스 기구</a><span class="dir-ja">ホームジム・フィットネス器具</span></li><li><a href="c/products-home-paper.html">화장지 및 키친타월</a><span class="dir-ja">トイレットペーパー・ティッシュ</span></li></ul>
+      <ul class="dir-list"><li><a href="c/products-health-vitamins.html">비타민 및 영양제</a><span class="dir-ja">サプリメント・ビタミン剤</span><a class="dir-src" href="https://www.genrank.com/ko-kr/c/products-health-vitamins" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a><a class="dir-src" href="https://www.genrank.com/ja-jp/c/products-health-vitamins" target="_blank" rel="noopener noreferrer">JA ↗</a></li><li><a href="c/products-home-furniture.html">가구</a><span class="dir-ja">家具</span><a class="dir-src" href="https://www.genrank.com/ko-kr/c/products-home-furniture" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a><a class="dir-src" href="https://www.genrank.com/ja-jp/c/products-home-furniture" target="_blank" rel="noopener noreferrer">JA ↗</a></li><li><a href="c/products-health-monitors.html">가정용 건강 측정기기</a><span class="dir-ja">家庭用健康機器</span><a class="dir-src" href="https://www.genrank.com/ko-kr/c/products-health-monitors" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a><a class="dir-src" href="https://www.genrank.com/ja-jp/c/products-health-monitors" target="_blank" rel="noopener noreferrer">JA ↗</a></li><li><a href="c/products-health.html">건강 및 웰빙 제품</a><span class="dir-ja">ヘルスケア・健康用品</span><a class="dir-src" href="https://www.genrank.com/ko-kr/c/products-health" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a><a class="dir-src" href="https://www.genrank.com/ja-jp/c/products-health" target="_blank" rel="noopener noreferrer">JA ↗</a></li><li><a href="c/products-sports-golf.html">골프 장비</a><span class="dir-ja">ゴルフ用品</span><a class="dir-src" href="https://www.genrank.com/ko-kr/c/products-sports-golf" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a><a class="dir-src" href="https://www.genrank.com/ja-jp/c/products-sports-golf" target="_blank" rel="noopener noreferrer">JA ↗</a></li><li><a href="c/products-home-tools.html">공구 및 DIY 장비</a><span class="dir-ja">工具・DIY用品</span><a class="dir-src" href="https://www.genrank.com/ko-kr/c/products-home-tools" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a><a class="dir-src" href="https://www.genrank.com/ja-jp/c/products-home-tools" target="_blank" rel="noopener noreferrer">JA ↗</a></li><li><a href="c/products-home-air.html">공기청정기 및 냉난방 가전</a><span class="dir-ja">空気清浄機・空調家電</span><a class="dir-src" href="https://www.genrank.com/ko-kr/c/products-home-air" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a><a class="dir-src" href="https://www.genrank.com/ja-jp/c/products-home-air" target="_blank" rel="noopener noreferrer">JA ↗</a></li><li><a href="c/products-sports-team.html">구기 및 팀 스포츠 장비</a><span class="dir-ja">球技・チームスポーツ用品</span><a class="dir-src" href="https://www.genrank.com/ko-kr/c/products-sports-team" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a><a class="dir-src" href="https://www.genrank.com/ja-jp/c/products-sports-team" target="_blank" rel="noopener noreferrer">JA ↗</a></li><li><a href="c/products-home-grills.html">그릴 및 야외 조리기구</a><span class="dir-ja">バーベキューコンロ・グリル</span><a class="dir-src" href="https://www.genrank.com/ko-kr/c/products-home-grills" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a><a class="dir-src" href="https://www.genrank.com/ja-jp/c/products-home-grills" target="_blank" rel="noopener noreferrer">JA ↗</a></li><li><a href="c/products-sports-fishing.html">낚시 장비</a><span class="dir-ja">釣り具</span><a class="dir-src" href="https://www.genrank.com/ko-kr/c/products-sports-fishing" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a><a class="dir-src" href="https://www.genrank.com/ja-jp/c/products-sports-fishing" target="_blank" rel="noopener noreferrer">JA ↗</a></li><li><a href="c/products-health-vision.html">눈 및 시력 관리 용품</a><span class="dir-ja">アイケア用品</span><a class="dir-src" href="https://www.genrank.com/ko-kr/c/products-health-vision" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a><a class="dir-src" href="https://www.genrank.com/ja-jp/c/products-health-vision" target="_blank" rel="noopener noreferrer">JA ↗</a></li><li><a href="c/products-home-appliances-major.html">대형 가전</a><span class="dir-ja">大型家電（白物家電）</span><a class="dir-src" href="https://www.genrank.com/ko-kr/c/products-home-appliances-major" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a><a class="dir-src" href="https://www.genrank.com/ja-jp/c/products-home-appliances-major" target="_blank" rel="noopener noreferrer">JA ↗</a></li><li><a href="c/products-sports-racquet.html">라켓 스포츠 장비</a><span class="dir-ja">ラケットスポーツ用品</span><a class="dir-src" href="https://www.genrank.com/ko-kr/c/products-sports-racquet" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a><a class="dir-src" href="https://www.genrank.com/ja-jp/c/products-sports-racquet" target="_blank" rel="noopener noreferrer">JA ↗</a></li><li><a href="c/products-sports-running.html">러닝화 및 러닝 장비</a><span class="dir-ja">ランニングシューズ・ランニング用品</span><a class="dir-src" href="https://www.genrank.com/ko-kr/c/products-sports-running" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a><a class="dir-src" href="https://www.genrank.com/ja-jp/c/products-sports-running" target="_blank" rel="noopener noreferrer">JA ↗</a></li><li><a href="c/products-health-massage.html">마사지 및 리커버리 기기</a><span class="dir-ja">マッサージ機器</span><a class="dir-src" href="https://www.genrank.com/ko-kr/c/products-health-massage" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a><a class="dir-src" href="https://www.genrank.com/ja-jp/c/products-health-massage" target="_blank" rel="noopener noreferrer">JA ↗</a></li><li><a href="c/products-home-mattresses.html">매트리스</a><span class="dir-ja">マットレス</span><a class="dir-src" href="https://www.genrank.com/ko-kr/c/products-home-mattresses" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a><a class="dir-src" href="https://www.genrank.com/ja-jp/c/products-home-mattresses" target="_blank" rel="noopener noreferrer">JA ↗</a></li><li><a href="c/products-health-hearing.html">보청기</a><span class="dir-ja">補聴器・集音器</span><a class="dir-src" href="https://www.genrank.com/ko-kr/c/products-health-hearing" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a><a class="dir-src" href="https://www.genrank.com/ja-jp/c/products-health-hearing" target="_blank" rel="noopener noreferrer">JA ↗</a></li><li><a href="c/products-home-bidets.html">비데</a><span class="dir-ja">温水洗浄便座</span><a class="dir-src" href="https://www.genrank.com/ko-kr/c/products-home-bidets" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a><a class="dir-src" href="https://www.genrank.com/ja-jp/c/products-home-bidets" target="_blank" rel="noopener noreferrer">JA ↗</a></li><li><a href="c/products-home-cleaning.html">세제 및 청소용품</a><span class="dir-ja">洗剤・掃除用品</span><a class="dir-src" href="https://www.genrank.com/ko-kr/c/products-home-cleaning" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a><a class="dir-src" href="https://www.genrank.com/ja-jp/c/products-home-cleaning" target="_blank" rel="noopener noreferrer">JA ↗</a></li><li><a href="c/products-home-appliances-small.html">소형 주방가전</a><span class="dir-ja">キッチン家電</span><a class="dir-src" href="https://www.genrank.com/ko-kr/c/products-home-appliances-small" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a><a class="dir-src" href="https://www.genrank.com/ja-jp/c/products-home-appliances-small" target="_blank" rel="noopener noreferrer">JA ↗</a></li><li><a href="c/products-home-storage.html">수납 및 정리용품</a><span class="dir-ja">収納・整理用品</span><a class="dir-src" href="https://www.genrank.com/ko-kr/c/products-home-storage" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a><a class="dir-src" href="https://www.genrank.com/ja-jp/c/products-home-storage" target="_blank" rel="noopener noreferrer">JA ↗</a></li><li><a href="c/products-health-sleep.html">수면 용품</a><span class="dir-ja">睡眠グッズ</span><a class="dir-src" href="https://www.genrank.com/ko-kr/c/products-health-sleep" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a><a class="dir-src" href="https://www.genrank.com/ja-jp/c/products-health-sleep" target="_blank" rel="noopener noreferrer">JA ↗</a></li><li><a href="c/products-sports-water.html">수상 스포츠 장비</a><span class="dir-ja">マリンスポーツ・水泳用品</span><a class="dir-src" href="https://www.genrank.com/ko-kr/c/products-sports-water" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a><a class="dir-src" href="https://www.genrank.com/ja-jp/c/products-sports-water" target="_blank" rel="noopener noreferrer">JA ↗</a></li><li><a href="c/products-health-hangover.html">숙취해소제</a><span class="dir-ja">二日酔い対策</span><a class="dir-src" href="https://www.genrank.com/ko-kr/c/products-health-hangover" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a><a class="dir-src" href="https://www.genrank.com/ja-jp/c/products-health-hangover" target="_blank" rel="noopener noreferrer">JA ↗</a></li><li><a href="c/products-sports-winter.html">스키 및 스노보드 장비</a><span class="dir-ja">スキー・スノーボード用品</span><a class="dir-src" href="https://www.genrank.com/ko-kr/c/products-sports-winter" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a><a class="dir-src" href="https://www.genrank.com/ja-jp/c/products-sports-winter" target="_blank" rel="noopener noreferrer">JA ↗</a></li><li><a href="c/products-sports.html">스포츠 및 아웃도어 장비</a><span class="dir-ja">スポーツ・アウトドア用品</span><a class="dir-src" href="https://www.genrank.com/ko-kr/c/products-sports" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a><a class="dir-src" href="https://www.genrank.com/ja-jp/c/products-sports" target="_blank" rel="noopener noreferrer">JA ↗</a></li><li><a href="c/products-health-sports-nutrition.html">스포츠 영양 보충제</a><span class="dir-ja">プロテイン・スポーツサプリ</span><a class="dir-src" href="https://www.genrank.com/ko-kr/c/products-health-sports-nutrition" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a><a class="dir-src" href="https://www.genrank.com/ja-jp/c/products-health-sports-nutrition" target="_blank" rel="noopener noreferrer">JA ↗</a></li><li><a href="c/products-home-tableware.html">식기 및 드링크웨어</a><span class="dir-ja">食器・水筒・弁当箱</span><a class="dir-src" href="https://www.genrank.com/ko-kr/c/products-home-tableware" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a><a class="dir-src" href="https://www.genrank.com/ja-jp/c/products-home-tableware" target="_blank" rel="noopener noreferrer">JA ↗</a></li><li><a href="c/products-home-bath-fixtures.html">욕실 수전 및 샤워기</a><span class="dir-ja">水栓・シャワーヘッド</span><a class="dir-src" href="https://www.genrank.com/ko-kr/c/products-home-bath-fixtures" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a><a class="dir-src" href="https://www.genrank.com/ja-jp/c/products-home-bath-fixtures" target="_blank" rel="noopener noreferrer">JA ↗</a></li><li><a href="c/products-health-otc.html">일반의약품 및 상비약</a><span class="dir-ja">市販薬・常備薬</span><a class="dir-src" href="https://www.genrank.com/ko-kr/c/products-health-otc" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a><a class="dir-src" href="https://www.genrank.com/ja-jp/c/products-health-otc" target="_blank" rel="noopener noreferrer">JA ↗</a></li><li><a href="c/products-sports-cycling.html">자전거 및 사이클링 장비</a><span class="dir-ja">自転車・サイクル用品</span><a class="dir-src" href="https://www.genrank.com/ko-kr/c/products-sports-cycling" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a><a class="dir-src" href="https://www.genrank.com/ja-jp/c/products-sports-cycling" target="_blank" rel="noopener noreferrer">JA ↗</a></li><li><a href="c/products-home-water-purifiers.html">정수기</a><span class="dir-ja">浄水器・ウォーターサーバー</span><a class="dir-src" href="https://www.genrank.com/ko-kr/c/products-home-water-purifiers" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a><a class="dir-src" href="https://www.genrank.com/ja-jp/c/products-home-water-purifiers" target="_blank" rel="noopener noreferrer">JA ↗</a></li><li><a href="c/products-home-garden.html">정원 및 원예용품</a><span class="dir-ja">ガーデニング・園芸用品</span><a class="dir-src" href="https://www.genrank.com/ko-kr/c/products-home-garden" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a><a class="dir-src" href="https://www.genrank.com/ja-jp/c/products-home-garden" target="_blank" rel="noopener noreferrer">JA ↗</a></li><li><a href="c/products-home-cookware.html">조리도구 및 베이킹용품</a><span class="dir-ja">調理器具（鍋・フライパン・包丁）</span><a class="dir-src" href="https://www.genrank.com/ko-kr/c/products-home-cookware" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a><a class="dir-src" href="https://www.genrank.com/ja-jp/c/products-home-cookware" target="_blank" rel="noopener noreferrer">JA ↗</a></li><li><a href="c/products-home-lighting.html">조명</a><span class="dir-ja">照明</span><a class="dir-src" href="https://www.genrank.com/ko-kr/c/products-home-lighting" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a><a class="dir-src" href="https://www.genrank.com/ja-jp/c/products-home-lighting" target="_blank" rel="noopener noreferrer">JA ↗</a></li><li><a href="c/products-home-vacuums.html">청소기 및 로봇청소기</a><span class="dir-ja">掃除機・ロボット掃除機</span><a class="dir-src" href="https://www.genrank.com/ko-kr/c/products-home-vacuums" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a><a class="dir-src" href="https://www.genrank.com/ja-jp/c/products-home-vacuums" target="_blank" rel="noopener noreferrer">JA ↗</a></li><li><a href="c/products-home-bedding.html">침구 및 타월</a><span class="dir-ja">寝具・タオル</span><a class="dir-src" href="https://www.genrank.com/ko-kr/c/products-home-bedding" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a><a class="dir-src" href="https://www.genrank.com/ja-jp/c/products-home-bedding" target="_blank" rel="noopener noreferrer">JA ↗</a></li><li><a href="c/products-sports-camping.html">캠핑 및 등산 장비</a><span class="dir-ja">キャンプ・登山用品</span><a class="dir-src" href="https://www.genrank.com/ko-kr/c/products-sports-camping" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a><a class="dir-src" href="https://www.genrank.com/ja-jp/c/products-sports-camping" target="_blank" rel="noopener noreferrer">JA ↗</a></li><li><a href="c/products-home-coffee-machines.html">커피머신</a><span class="dir-ja">コーヒーメーカー・エスプレッソマシン</span><a class="dir-src" href="https://www.genrank.com/ko-kr/c/products-home-coffee-machines" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a><a class="dir-src" href="https://www.genrank.com/ja-jp/c/products-home-coffee-machines" target="_blank" rel="noopener noreferrer">JA ↗</a></li><li><a href="c/products-health-contacts.html">콘택트렌즈</a><span class="dir-ja">コンタクトレンズ</span><a class="dir-src" href="https://www.genrank.com/ko-kr/c/products-health-contacts" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a><a class="dir-src" href="https://www.genrank.com/ja-jp/c/products-health-contacts" target="_blank" rel="noopener noreferrer">JA ↗</a></li><li><a href="c/products-home-decor.html">홈 데코 및 인테리어 소품</a><span class="dir-ja">インテリア雑貨・ホームデコ</span><a class="dir-src" href="https://www.genrank.com/ko-kr/c/products-home-decor" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a><a class="dir-src" href="https://www.genrank.com/ja-jp/c/products-home-decor" target="_blank" rel="noopener noreferrer">JA ↗</a></li><li><a href="c/products-home.html">홈 및 리빙</a><span class="dir-ja">住まい・暮らし</span><a class="dir-src" href="https://www.genrank.com/ko-kr/c/products-home" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a><a class="dir-src" href="https://www.genrank.com/ja-jp/c/products-home" target="_blank" rel="noopener noreferrer">JA ↗</a></li><li><a href="c/products-sports-fitness.html">홈트레이닝 및 피트니스 기구</a><span class="dir-ja">ホームジム・フィットネス器具</span><a class="dir-src" href="https://www.genrank.com/ko-kr/c/products-sports-fitness" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a><a class="dir-src" href="https://www.genrank.com/ja-jp/c/products-sports-fitness" target="_blank" rel="noopener noreferrer">JA ↗</a></li><li><a href="c/products-home-paper.html">화장지 및 키친타월</a><span class="dir-ja">トイレットペーパー・ティッシュ</span><a class="dir-src" href="https://www.genrank.com/ko-kr/c/products-home-paper" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a><a class="dir-src" href="https://www.genrank.com/ja-jp/c/products-home-paper" target="_blank" rel="noopener noreferrer">JA ↗</a></li></ul>
     </div>
     <div class="dir-group">
       <h3>키즈·반려 <small>25</small></h3>
-      <ul class="dir-list"><li><a href="c/products-baby-dolls.html">인형 및 피규어</a><span class="dir-ja">人形・ぬいぐるみ・フィギュア</span></li><li><a href="c/products-baby-educational-toys.html">교육용 및 STEM 완구</a><span class="dir-ja">知育玩具・STEM玩具</span></li><li><a href="c/products-baby-diapering.html">기저귀 및 물티슈</a><span class="dir-ja">おむつ・おしりふき</span></li><li><a href="c/products-pets-dog-food.html">강아지 사료 및 간식</a><span class="dir-ja">ドッグフード・犬用おやつ</span></li><li><a href="c/products-pets-cat-food.html">고양이 사료 및 간식</a><span class="dir-ja">キャットフード・猫用おやつ</span></li><li><a href="c/products-pets-health.html">반려동물 건강 및 영양제</a><span class="dir-ja">ペットの健康・サプリメント</span></li><li><a href="c/products-pets-grooming.html">반려동물 미용용품</a><span class="dir-ja">ペットのお手入れ用品</span></li><li><a href="c/products-pets.html">반려동물 용품</a><span class="dir-ja">ペット用品</span></li><li><a href="c/products-pets-toys.html">반려동물 장난감</a><span class="dir-ja">ペット用おもちゃ</span></li><li><a href="c/products-pets-beds.html">반려동물 하우스, 이동장 및 배변용품</a><span class="dir-ja">ペットベッド・キャリー・トイレ用品</span></li><li><a href="c/products-baby-safety.html">베이비 모니터 및 안전용품</a><span class="dir-ja">ベビーモニター・安全グッズ</span></li><li><a href="c/products-baby.html">베이비 및 키즈</a><span class="dir-ja">ベビー・キッズ</span></li><li><a href="c/products-baby-care.html">베이비 스킨케어 및 목욕용품</a><span class="dir-ja">ベビースキンケア・お風呂用品</span></li><li><a href="c/products-baby-boardgames.html">보드게임 및 퍼즐</a><span class="dir-ja">ボードゲーム・パズル</span></li><li><a href="c/products-baby-formula.html">분유</a><span class="dir-ja">粉ミルク</span></li><li><a href="c/products-pets-walking.html">산책용품 및 반려견 의류</a><span class="dir-ja">犬の散歩用品・ペット服</span></li><li><a href="c/products-baby-feeding.html">수유 및 이유 용품</a><span class="dir-ja">授乳・離乳食用品</span></li><li><a href="c/products-baby-carriers.html">아기띠 및 힙시트</a><span class="dir-ja">抱っこひも</span></li><li><a href="c/products-baby-strollers.html">유모차 및 카시트</a><span class="dir-ja">ベビーカー・チャイルドシート</span></li><li><a href="c/products-baby-nursery.html">유아 가구 및 아기침대</a><span class="dir-ja">ベビーベッド・子ども家具</span></li><li><a href="c/products-baby-clothing.html">유아동 의류</a><span class="dir-ja">ベビー服・子ども服</span></li><li><a href="c/products-baby-food.html">이유식 및 유아식</a><span class="dir-ja">ベビーフード・幼児食</span></li><li><a href="c/products-baby-toys.html">장난감</a><span class="dir-ja">おもちゃ</span></li><li><a href="c/products-pets-small-pets.html">조류, 어류 및 소동물 용품</a><span class="dir-ja">小動物・鳥・観賞魚用品</span></li><li><a href="c/products-pets-tech.html">펫테크 기기</a><span class="dir-ja">ペットテック・見守り機器</span></li></ul>
+      <ul class="dir-list"><li><a href="c/products-baby-dolls.html">인형 및 피규어</a><span class="dir-ja">人形・ぬいぐるみ・フィギュア</span><a class="dir-src" href="https://www.genrank.com/ko-kr/c/products-baby-dolls" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a><a class="dir-src" href="https://www.genrank.com/ja-jp/c/products-baby-dolls" target="_blank" rel="noopener noreferrer">JA ↗</a></li><li><a href="c/products-baby-educational-toys.html">교육용 및 STEM 완구</a><span class="dir-ja">知育玩具・STEM玩具</span><a class="dir-src" href="https://www.genrank.com/ko-kr/c/products-baby-educational-toys" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a><a class="dir-src" href="https://www.genrank.com/ja-jp/c/products-baby-educational-toys" target="_blank" rel="noopener noreferrer">JA ↗</a></li><li><a href="c/products-baby-diapering.html">기저귀 및 물티슈</a><span class="dir-ja">おむつ・おしりふき</span><a class="dir-src" href="https://www.genrank.com/ko-kr/c/products-baby-diapering" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a><a class="dir-src" href="https://www.genrank.com/ja-jp/c/products-baby-diapering" target="_blank" rel="noopener noreferrer">JA ↗</a></li><li><a href="c/products-pets-dog-food.html">강아지 사료 및 간식</a><span class="dir-ja">ドッグフード・犬用おやつ</span><a class="dir-src" href="https://www.genrank.com/ko-kr/c/products-pets-dog-food" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a><a class="dir-src" href="https://www.genrank.com/ja-jp/c/products-pets-dog-food" target="_blank" rel="noopener noreferrer">JA ↗</a></li><li><a href="c/products-pets-cat-food.html">고양이 사료 및 간식</a><span class="dir-ja">キャットフード・猫用おやつ</span><a class="dir-src" href="https://www.genrank.com/ko-kr/c/products-pets-cat-food" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a><a class="dir-src" href="https://www.genrank.com/ja-jp/c/products-pets-cat-food" target="_blank" rel="noopener noreferrer">JA ↗</a></li><li><a href="c/products-pets-health.html">반려동물 건강 및 영양제</a><span class="dir-ja">ペットの健康・サプリメント</span><a class="dir-src" href="https://www.genrank.com/ko-kr/c/products-pets-health" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a><a class="dir-src" href="https://www.genrank.com/ja-jp/c/products-pets-health" target="_blank" rel="noopener noreferrer">JA ↗</a></li><li><a href="c/products-pets-grooming.html">반려동물 미용용품</a><span class="dir-ja">ペットのお手入れ用品</span><a class="dir-src" href="https://www.genrank.com/ko-kr/c/products-pets-grooming" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a><a class="dir-src" href="https://www.genrank.com/ja-jp/c/products-pets-grooming" target="_blank" rel="noopener noreferrer">JA ↗</a></li><li><a href="c/products-pets.html">반려동물 용품</a><span class="dir-ja">ペット用品</span><a class="dir-src" href="https://www.genrank.com/ko-kr/c/products-pets" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a><a class="dir-src" href="https://www.genrank.com/ja-jp/c/products-pets" target="_blank" rel="noopener noreferrer">JA ↗</a></li><li><a href="c/products-pets-toys.html">반려동물 장난감</a><span class="dir-ja">ペット用おもちゃ</span><a class="dir-src" href="https://www.genrank.com/ko-kr/c/products-pets-toys" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a><a class="dir-src" href="https://www.genrank.com/ja-jp/c/products-pets-toys" target="_blank" rel="noopener noreferrer">JA ↗</a></li><li><a href="c/products-pets-beds.html">반려동물 하우스, 이동장 및 배변용품</a><span class="dir-ja">ペットベッド・キャリー・トイレ用品</span><a class="dir-src" href="https://www.genrank.com/ko-kr/c/products-pets-beds" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a><a class="dir-src" href="https://www.genrank.com/ja-jp/c/products-pets-beds" target="_blank" rel="noopener noreferrer">JA ↗</a></li><li><a href="c/products-baby-safety.html">베이비 모니터 및 안전용품</a><span class="dir-ja">ベビーモニター・安全グッズ</span><a class="dir-src" href="https://www.genrank.com/ko-kr/c/products-baby-safety" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a><a class="dir-src" href="https://www.genrank.com/ja-jp/c/products-baby-safety" target="_blank" rel="noopener noreferrer">JA ↗</a></li><li><a href="c/products-baby.html">베이비 및 키즈</a><span class="dir-ja">ベビー・キッズ</span><a class="dir-src" href="https://www.genrank.com/ko-kr/c/products-baby" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a><a class="dir-src" href="https://www.genrank.com/ja-jp/c/products-baby" target="_blank" rel="noopener noreferrer">JA ↗</a></li><li><a href="c/products-baby-care.html">베이비 스킨케어 및 목욕용품</a><span class="dir-ja">ベビースキンケア・お風呂用品</span><a class="dir-src" href="https://www.genrank.com/ko-kr/c/products-baby-care" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a><a class="dir-src" href="https://www.genrank.com/ja-jp/c/products-baby-care" target="_blank" rel="noopener noreferrer">JA ↗</a></li><li><a href="c/products-baby-boardgames.html">보드게임 및 퍼즐</a><span class="dir-ja">ボードゲーム・パズル</span><a class="dir-src" href="https://www.genrank.com/ko-kr/c/products-baby-boardgames" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a><a class="dir-src" href="https://www.genrank.com/ja-jp/c/products-baby-boardgames" target="_blank" rel="noopener noreferrer">JA ↗</a></li><li><a href="c/products-baby-formula.html">분유</a><span class="dir-ja">粉ミルク</span><a class="dir-src" href="https://www.genrank.com/ko-kr/c/products-baby-formula" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a><a class="dir-src" href="https://www.genrank.com/ja-jp/c/products-baby-formula" target="_blank" rel="noopener noreferrer">JA ↗</a></li><li><a href="c/products-pets-walking.html">산책용품 및 반려견 의류</a><span class="dir-ja">犬の散歩用品・ペット服</span><a class="dir-src" href="https://www.genrank.com/ko-kr/c/products-pets-walking" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a><a class="dir-src" href="https://www.genrank.com/ja-jp/c/products-pets-walking" target="_blank" rel="noopener noreferrer">JA ↗</a></li><li><a href="c/products-baby-feeding.html">수유 및 이유 용품</a><span class="dir-ja">授乳・離乳食用品</span><a class="dir-src" href="https://www.genrank.com/ko-kr/c/products-baby-feeding" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a><a class="dir-src" href="https://www.genrank.com/ja-jp/c/products-baby-feeding" target="_blank" rel="noopener noreferrer">JA ↗</a></li><li><a href="c/products-baby-carriers.html">아기띠 및 힙시트</a><span class="dir-ja">抱っこひも</span><a class="dir-src" href="https://www.genrank.com/ko-kr/c/products-baby-carriers" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a><a class="dir-src" href="https://www.genrank.com/ja-jp/c/products-baby-carriers" target="_blank" rel="noopener noreferrer">JA ↗</a></li><li><a href="c/products-baby-strollers.html">유모차 및 카시트</a><span class="dir-ja">ベビーカー・チャイルドシート</span><a class="dir-src" href="https://www.genrank.com/ko-kr/c/products-baby-strollers" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a><a class="dir-src" href="https://www.genrank.com/ja-jp/c/products-baby-strollers" target="_blank" rel="noopener noreferrer">JA ↗</a></li><li><a href="c/products-baby-nursery.html">유아 가구 및 아기침대</a><span class="dir-ja">ベビーベッド・子ども家具</span><a class="dir-src" href="https://www.genrank.com/ko-kr/c/products-baby-nursery" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a><a class="dir-src" href="https://www.genrank.com/ja-jp/c/products-baby-nursery" target="_blank" rel="noopener noreferrer">JA ↗</a></li><li><a href="c/products-baby-clothing.html">유아동 의류</a><span class="dir-ja">ベビー服・子ども服</span><a class="dir-src" href="https://www.genrank.com/ko-kr/c/products-baby-clothing" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a><a class="dir-src" href="https://www.genrank.com/ja-jp/c/products-baby-clothing" target="_blank" rel="noopener noreferrer">JA ↗</a></li><li><a href="c/products-baby-food.html">이유식 및 유아식</a><span class="dir-ja">ベビーフード・幼児食</span><a class="dir-src" href="https://www.genrank.com/ko-kr/c/products-baby-food" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a><a class="dir-src" href="https://www.genrank.com/ja-jp/c/products-baby-food" target="_blank" rel="noopener noreferrer">JA ↗</a></li><li><a href="c/products-baby-toys.html">장난감</a><span class="dir-ja">おもちゃ</span><a class="dir-src" href="https://www.genrank.com/ko-kr/c/products-baby-toys" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a><a class="dir-src" href="https://www.genrank.com/ja-jp/c/products-baby-toys" target="_blank" rel="noopener noreferrer">JA ↗</a></li><li><a href="c/products-pets-small-pets.html">조류, 어류 및 소동물 용품</a><span class="dir-ja">小動物・鳥・観賞魚用品</span><a class="dir-src" href="https://www.genrank.com/ko-kr/c/products-pets-small-pets" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a><a class="dir-src" href="https://www.genrank.com/ja-jp/c/products-pets-small-pets" target="_blank" rel="noopener noreferrer">JA ↗</a></li><li><a href="c/products-pets-tech.html">펫테크 기기</a><span class="dir-ja">ペットテック・見守り機器</span><a class="dir-src" href="https://www.genrank.com/ko-kr/c/products-pets-tech" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a><a class="dir-src" href="https://www.genrank.com/ja-jp/c/products-pets-tech" target="_blank" rel="noopener noreferrer">JA ↗</a></li></ul>
     </div>
     <div class="dir-group">
       <h3>기타 <small>14</small></h3>
-      <ul class="dir-list"><li><a href="c/products-vehicles-suvs.html">SUV 및 크로스오버</a><span class="dir-ja">SUV・クロスオーバー</span></li><li><a href="c/products-office-notebooks.html">노트 및 다이어리</a><span class="dir-ja">ノート・手帳</span></li><li><a href="c/products-office-desk.html">데스크 정리용품</a><span class="dir-ja">デスク周り用品</span></li><li><a href="c/products-office-art.html">미술용품</a><span class="dir-ja">画材</span></li><li><a href="c/products-office.html">사무 및 학용품</a><span class="dir-ja">文房具・オフィス用品</span></li><li><a href="c/products-vehicles-cars.html">승용차 및 세단</a><span class="dir-ja">乗用車（コンパクトカー・セダン）</span></li><li><a href="c/products-music.html">악기</a><span class="dir-ja">楽器</span></li><li><a href="c/products-vehicles-motorcycles.html">오토바이 및 스쿠터</a><span class="dir-ja">バイク・スクーター</span></li><li><a href="c/products-vehicles-micromobility.html">전기자전거 및 전동킥보드</a><span class="dir-ja">電動アシスト自転車・電動キックボード</span></li><li><a href="c/products-vehicles-ev.html">전기차</a><span class="dir-ja">電気自動車（EV）</span></li><li><a href="c/products-vehicles.html">차량 및 교통</a><span class="dir-ja">自動車・乗り物</span></li><li><a href="c/products-vehicles-accessories.html">차량용품 및 블랙박스</a><span class="dir-ja">カー用品・ドライブレコーダー</span></li><li><a href="c/products-vehicles-tires.html">타이어 및 휠</a><span class="dir-ja">タイヤ・ホイール</span></li><li><a href="c/products-office-pens.html">펜 및 필기구</a><span class="dir-ja">ペン・筆記具</span></li></ul>
+      <ul class="dir-list"><li><a href="c/products-vehicles-suvs.html">SUV 및 크로스오버</a><span class="dir-ja">SUV・クロスオーバー</span><a class="dir-src" href="https://www.genrank.com/ko-kr/c/products-vehicles-suvs" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a><a class="dir-src" href="https://www.genrank.com/ja-jp/c/products-vehicles-suvs" target="_blank" rel="noopener noreferrer">JA ↗</a></li><li><a href="c/products-office-notebooks.html">노트 및 다이어리</a><span class="dir-ja">ノート・手帳</span><a class="dir-src" href="https://www.genrank.com/ko-kr/c/products-office-notebooks" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a><a class="dir-src" href="https://www.genrank.com/ja-jp/c/products-office-notebooks" target="_blank" rel="noopener noreferrer">JA ↗</a></li><li><a href="c/products-office-desk.html">데스크 정리용품</a><span class="dir-ja">デスク周り用品</span><a class="dir-src" href="https://www.genrank.com/ko-kr/c/products-office-desk" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a><a class="dir-src" href="https://www.genrank.com/ja-jp/c/products-office-desk" target="_blank" rel="noopener noreferrer">JA ↗</a></li><li><a href="c/products-office-art.html">미술용품</a><span class="dir-ja">画材</span><a class="dir-src" href="https://www.genrank.com/ko-kr/c/products-office-art" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a><a class="dir-src" href="https://www.genrank.com/ja-jp/c/products-office-art" target="_blank" rel="noopener noreferrer">JA ↗</a></li><li><a href="c/products-office.html">사무 및 학용품</a><span class="dir-ja">文房具・オフィス用品</span><a class="dir-src" href="https://www.genrank.com/ko-kr/c/products-office" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a><a class="dir-src" href="https://www.genrank.com/ja-jp/c/products-office" target="_blank" rel="noopener noreferrer">JA ↗</a></li><li><a href="c/products-vehicles-cars.html">승용차 및 세단</a><span class="dir-ja">乗用車（コンパクトカー・セダン）</span><a class="dir-src" href="https://www.genrank.com/ko-kr/c/products-vehicles-cars" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a><a class="dir-src" href="https://www.genrank.com/ja-jp/c/products-vehicles-cars" target="_blank" rel="noopener noreferrer">JA ↗</a></li><li><a href="c/products-music.html">악기</a><span class="dir-ja">楽器</span><a class="dir-src" href="https://www.genrank.com/ko-kr/c/products-music" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a><a class="dir-src" href="https://www.genrank.com/ja-jp/c/products-music" target="_blank" rel="noopener noreferrer">JA ↗</a></li><li><a href="c/products-vehicles-motorcycles.html">오토바이 및 스쿠터</a><span class="dir-ja">バイク・スクーター</span><a class="dir-src" href="https://www.genrank.com/ko-kr/c/products-vehicles-motorcycles" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a><a class="dir-src" href="https://www.genrank.com/ja-jp/c/products-vehicles-motorcycles" target="_blank" rel="noopener noreferrer">JA ↗</a></li><li><a href="c/products-vehicles-micromobility.html">전기자전거 및 전동킥보드</a><span class="dir-ja">電動アシスト自転車・電動キックボード</span><a class="dir-src" href="https://www.genrank.com/ko-kr/c/products-vehicles-micromobility" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a><a class="dir-src" href="https://www.genrank.com/ja-jp/c/products-vehicles-micromobility" target="_blank" rel="noopener noreferrer">JA ↗</a></li><li><a href="c/products-vehicles-ev.html">전기차</a><span class="dir-ja">電気自動車（EV）</span><a class="dir-src" href="https://www.genrank.com/ko-kr/c/products-vehicles-ev" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a><a class="dir-src" href="https://www.genrank.com/ja-jp/c/products-vehicles-ev" target="_blank" rel="noopener noreferrer">JA ↗</a></li><li><a href="c/products-vehicles.html">차량 및 교통</a><span class="dir-ja">自動車・乗り物</span><a class="dir-src" href="https://www.genrank.com/ko-kr/c/products-vehicles" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a><a class="dir-src" href="https://www.genrank.com/ja-jp/c/products-vehicles" target="_blank" rel="noopener noreferrer">JA ↗</a></li><li><a href="c/products-vehicles-accessories.html">차량용품 및 블랙박스</a><span class="dir-ja">カー用品・ドライブレコーダー</span><a class="dir-src" href="https://www.genrank.com/ko-kr/c/products-vehicles-accessories" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a><a class="dir-src" href="https://www.genrank.com/ja-jp/c/products-vehicles-accessories" target="_blank" rel="noopener noreferrer">JA ↗</a></li><li><a href="c/products-vehicles-tires.html">타이어 및 휠</a><span class="dir-ja">タイヤ・ホイール</span><a class="dir-src" href="https://www.genrank.com/ko-kr/c/products-vehicles-tires" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a><a class="dir-src" href="https://www.genrank.com/ja-jp/c/products-vehicles-tires" target="_blank" rel="noopener noreferrer">JA ↗</a></li><li><a href="c/products-office-pens.html">펜 및 필기구</a><span class="dir-ja">ペン・筆記具</span><a class="dir-src" href="https://www.genrank.com/ko-kr/c/products-office-pens" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a><a class="dir-src" href="https://www.genrank.com/ja-jp/c/products-office-pens" target="_blank" rel="noopener noreferrer">JA ↗</a></li></ul>
     </div>
   </section>
   <!-- STATIC_DIRECTORY:END -->
@@ -541,6 +870,21 @@
 
   var state = { q: '', group: '전체', onlySignal: false, onlyTax8: false, onlyTop10: false, shown: 24, expanded: {} };
   var langChangeCache = {};
+
+  /* ---------- v2: state / insights / cart ---------- */
+  var DEFAULT_CAT_KEY = 'products-beauty-base-makeup';
+  var selectedCatKey = DEFAULT_CAT_KEY;
+  var INSIGHTS = null;
+  var USD_KRW = 1334.75;
+  var DEBUG_EMPTY = false;
+  var dataState = 'loading';
+  var lastCalc = null;
+  var calcInited = false;
+  var CART_KEY = 'yeokjeon_cart_v2';
+  var CHK_KEY = 'yeokjeon_checklist_v2';
+  var cart = [];
+  var SLOW_MS = 5000;
+  var TIMEOUT_MS = 15000;
 
   function $(id) { return document.getElementById(id); }
   function esc(s) {
@@ -613,6 +957,7 @@
     p.set('tax', Math.abs(s.tax - 0.08) < 0.001 ? '8' : '10');
     p.set('open', String(s.open));
     p.set('fx', String(Math.round(s.fx * 100) / 100));
+    p.set('cat', selectedCatKey);
     return location.origin + location.pathname + '?' + p.toString();
   }
 
@@ -646,6 +991,7 @@
     var jpEffKrw = jpEffective * fx;
     var jpTaxInKrw = jpTaxIn * fx;
     var diff = kr - jpEffKrw;
+    var breakeven = fx > 0 ? (eligible ? kr / fx : kr / (fx * (1 + taxRate))) : 0;
 
     var stamp = $('stampBox');
     var vt = $('verdictTitle');
@@ -665,6 +1011,7 @@
       '일본 실부담 ₩' + fmt(jpEffKrw) + ' (' + (eligible ? '리펀드 후 세전가' : '환급 불가 · 세금 포함가') + ')<br>' +
       '선결제 ¥' + fmt(jpTaxIn) + ' (₩' + fmt(jpTaxInKrw) + ') · 예상 환급 ¥' + fmt(refundYen) +
       (refundYen > 0 ? ' (₩' + fmt(refundYen * fx) + ')' : '') +
+      '<br>손익분기 일본 세전가 ¥' + fmt(breakeven) + ' (리펀드 조건 충족 기준)' +
       '<br><span class="vd-disc">※ 예시 가격은 시뮬레이션 · 기준일: ko 2026-12-20 주간 v7.2 · ja 2026-11-29 월간 v6.1 캐시 · AI 모델 추천 순위이며 판매량·품질 순위가 아님</span>';
 
     var notes = [];
@@ -696,7 +1043,152 @@
     try {
       history.replaceState(null, '', buildShareUrl());
     } catch (e) { /* file:// or sandboxed context */ }
-    return { notes: notes, bad: bad, jpPre: jpPre, kr: kr, bag: bag, tripUsd: tripUsd, jpTaxIn: jpTaxIn, refundYen: refundYen, jpEffKrw: jpEffKrw, eligible: eligible, diff: diff, fx: fx };
+    var res = { notes: notes, bad: bad, jpPre: jpPre, kr: kr, bag: bag, tripUsd: tripUsd, jpTaxIn: jpTaxIn, refundYen: refundYen, jpEffKrw: jpEffKrw, eligible: eligible, diff: diff, fx: fx, breakeven: breakeven, tax: taxRate, open: willOpen ? 1 : 0, title: vt.textContent };
+    lastCalc = res;
+    try { updateCrossOutputs(res); } catch (e) { /* keep static build output */ }
+    return res;
+  }
+
+  /* ================= v2: cross evidence / frame / alt / actions ================= */
+  function getCat(key) {
+    if (!CATALOG || !CATALOG.categories) return null;
+    for (var i = 0; i < CATALOG.categories.length; i++) {
+      if (CATALOG.categories[i].key === key) return CATALOG.categories[i];
+    }
+    return null;
+  }
+  function getAnalysis(key) {
+    return (INSIGHTS && INSIGHTS.categories) ? (INSIGHTS.categories[key] || null) : null;
+  }
+  function brandLink(lang, slug) {
+    if (!slug) return null;
+    return 'https://www.genrank.com/' + (lang === 'ja' ? 'ja-jp' : 'ko-kr') + '/e/' + encodeURIComponent(slug);
+  }
+  function storeLinks(cat, a) {
+    var jo = a.jaOnly || {};
+    var qJa = jo.name || cat.name_ja || cat.name_ko || '';
+    var qKo = (a.ko1 && a.ko1.name) || cat.name_ko || '';
+    function enc(s) { return encodeURIComponent(s).replace(/%20/g, '+'); }
+    return {
+      qJa: qJa, qKo: qKo,
+      jp: [
+        ['돈키호테', 'https://www.donki.com/search/?q=' + enc(qJa)],
+        ['라쿠텐', 'https://search.rakuten.co.jp/search/mall/' + encodeURIComponent(qJa) + '/'],
+        ['아마존JP', 'https://www.amazon.co.jp/s?k=' + enc(qJa)],
+        ['Google 쇼핑', 'https://www.google.com/search?tbm=shop&q=' + enc(qJa)]
+      ],
+      kr: [
+        ['네이버쇼핑', 'https://search.shopping.naver.com/search/all?query=' + enc(qKo)],
+        ['쿠팡', 'https://www.coupang.com/np/search?q=' + enc(qKo)],
+        ['올리브영', 'https://www.oliveyoung.co.kr/store/search/getSearchMain.do?query=' + enc(qKo)]
+      ]
+    };
+  }
+  function frameLabelFor(a, v) {
+    var jo = a.jaOnly; var jpFav = v.diff > 300;
+    if (jo && jo.verified && jpFav) {
+      return { label: '일본에서 살 후보', reason: '일본 TOP10에만 관측 후보(' + jo.name + ', JA ' + jo.rank + '위) 있음 · 한국 TOP10에 동일 표기 없음(매칭 확인) · 가격 계산 일본 유리 → 일본에서 살 후보' };
+    }
+    if (a.match > 0 && !jpFav) {
+      return { label: '한국에서 구매 권장', reason: '한·일 TOP10에 같은 브랜드 ' + a.match + '/10개 함께 관측 · 가격 계산은 한국 유리 → 한국에서 구매 권장' };
+    }
+    if (jo && jo.verified) {
+      return { label: '순위로는 갈리지 않음 · 표기 매칭 확인 필요', reason: '일본 TOP10에만 관측: ' + jo.name + ' (JA ' + jo.rank + '위) — 한국 TOP10에 동일 표기 없음(매칭 확인) · 현재 가격은 한국 +₩' + fmt(Math.abs(v.diff)) + ' 유리 → 손익분기 ¥' + fmt(v.breakeven) + ' 이하이면 \'일본에서 살 후보\'로 전환' };
+    }
+    if (jo) {
+      return { label: '순위로는 갈리지 않음 · 표기 매칭 확인 필요', reason: '일본 TOP10 1위 ' + jo.name + ' — 한국 TOP10과의 표기 매칭 미확인(단독 추천 단정 안 함) · 손익분기 ¥' + fmt(v.breakeven) + ' 이하이면 일본 구매 유리' };
+    }
+    return { label: '순위로는 갈리지 않음 · 표기 매칭 확인 필요', reason: '한·일 TOP10 브랜드 일치 ' + a.match + '/10 · 손익분기 ¥' + fmt(v.breakeven) };
+  }
+  function renderEvidence(cat, a) {
+    var m = INSIGHTS.meta;
+    $('evidenceLine').innerHTML = '<strong>실측 근거</strong> · 157개 쇼핑 카테고리 중 KO/JA 1위 표기 불일치 <strong>' + INSIGHTS.r1.mismatch + '개(' + INSIGHTS.r1.mismatch_pct + '%)</strong>' +
+      ' · 이 카테고리(' + esc(cat.name_ko) + ') TOP10 브랜드 일치 <strong>' + a.match + '/10</strong>' +
+      ' · ko ' + esc(m.ko.edition) + ' / ja ' + esc(m.ja.edition) +
+      ' · <a href="#staticInsights">157개 교차 분석 보기 ↓</a>';
+  }
+  function renderFrame(a, v) {
+    var f = frameLabelFor(a, v);
+    var el = $('crossFrame');
+    if (!el) return;
+    el.setAttribute('data-label', f.label);
+    el.innerHTML = '<span class="frame-badge">' + esc(f.label) + '</span> ' + esc(f.reason);
+  }
+  function renderCrossEvidence(cat, a) {
+    var m = INSIGHTS.meta;
+    var kl = brandLink('ko', a.ko1.slug), jl = brandLink('ja', a.ja1.slug);
+    var koName = kl ? '<a href="' + esc(kl) + '" target="_blank" rel="noopener noreferrer">' + esc(a.ko1.name) + '</a>' : esc(a.ko1.name);
+    var jaName = jl ? '<a href="' + esc(jl) + '" target="_blank" rel="noopener noreferrer">' + esc(a.ja1.name) + '</a>' : esc(a.ja1.name);
+    var jo = a.jaOnly;
+    var joTxt = jo ? ('일본 TOP10에만 관측 후보: ' + esc(jo.name) + ' (JA ' + jo.rank + '위 · 점수 ' + jo.score + ') — ' + (jo.verified ? '한국 TOP10에 동일 영문 표기·한글 별칭 없음(표기 매칭 확인)' : '표기 매칭 미확인(단독 추천 단정 안 함)')) : '일본 TOP10에만 관측 후보 없음(표기 매칭 기준)';
+    var links = ['<a href="c/' + esc(cat.key) + '.html">카테고리 시트 →</a>'];
+    if (cat.ko && cat.ko.url) links.push('<a href="' + esc(cat.ko.url) + '" target="_blank" rel="noopener noreferrer">GenRank KO 원본 ↗</a>');
+    if (cat.ja && cat.ja.url) links.push('<a href="' + esc(cat.ja.url) + '" target="_blank" rel="noopener noreferrer">GenRank JA 원본 ↗</a>');
+    links.push('<a href="#staticInsights">157개 교차 분석 ↓</a>');
+    $('crossEvidence').innerHTML =
+      '<div class="cross-line"><strong>' + esc(cat.name_ko) + '</strong> · TOP10 브랜드 표기 일치 <strong>' + a.match + '/10</strong> · ' + (a.r1Match ? '1위 일치' : '1위 불일치') +
+      ' · ko ' + esc(m.ko.edition) + ' 주간 v' + esc(m.ko.version) + ' / ja ' + esc(m.ja.edition) + ' 월간 v' + esc(m.ja.version) + '</div>' +
+      '<div>한국 1위 ' + koName + ' (KO 점수 ' + a.ko1.score + ' · 전주 대비 ' + esc(a.ko1.move) + ')</div>' +
+      '<div>일본 1위 ' + jaName + ' (JA 점수 ' + a.ja1.score + ')</div>' +
+      '<div class="cross-note">' + joTxt + '</div>' +
+      '<div class="cross-links">' + links.join(' · ') + '</div>';
+  }
+  function renderAlt(cat, a, v) {
+    var ko1 = a.ko1, ja1 = a.ja1, jo = a.jaOnly || {};
+    var kl = brandLink('ko', ko1.slug), jl = brandLink('ja', ja1.slug);
+    var origHtml = kl ? '<a href="' + esc(kl) + '" target="_blank" rel="noopener noreferrer">' + esc(ko1.name) + '</a>' : esc(ko1.name);
+    var subName = jo.name || ja1.name;
+    var subHtml = jl ? '<a href="' + esc(jl) + '" target="_blank" rel="noopener noreferrer">' + esc(subName) + '</a>' : esc(subName);
+    var joLabel = jo.verified ? '일본 TOP10에만 관측 (한국 TOP10에 동일 표기 없음 · 매칭 확인)' : '표기 매칭 미확인 참고 후보 (단독 추천 단정 안 함)';
+    var beOk = v.breakeven, beBad = v.fx > 0 ? v.kr / (v.fx * (1 + v.tax)) : 0;
+    var cmp = v.diff > 0 ? '일본 +₩' + fmt(v.diff) : (v.diff < 0 ? '한국 +₩' + fmt(Math.abs(v.diff)) : '±₩0');
+    var fx100 = Math.round(v.fx * 100 * 100) / 100;
+    var srcLinks = [];
+    if (cat.ko && cat.ko.url) srcLinks.push('<a href="' + esc(cat.ko.url) + '" target="_blank" rel="noopener noreferrer">GenRank KO 카테고리 ↗</a>');
+    if (cat.ja && cat.ja.url) srcLinks.push('<a href="' + esc(cat.ja.url) + '" target="_blank" rel="noopener noreferrer">GenRank JA 카테고리 ↗</a>');
+    var body =
+      '<div class="alt-grid">' +
+      '<article class="alt-card" id="altOriginal"><div class="alt-tag">원래 후보 · 한국 AI TOP10 | 1위 (KO ' + ko1.score + ')</div>' +
+      '<h3>' + origHtml + '</h3>' +
+      '<p class="alt-sub">KO 전주 대비: ' + esc(ko1.move) + ' · 입력가 ¥' + fmt(v.jpPre) + ' / ₩' + fmt(v.kr) + ' 기준</p>' +
+      '<div class="alt-receipt">일본 실부담 ₩' + fmt(v.jpEffKrw) + ' → <strong>' + esc(v.title) + '</strong></div></article>' +
+      '<article class="alt-card" id="altSubstitute"><div class="alt-tag">대체 후보 · ' + esc(joLabel) + ' | JA ' + (jo.rank || '') + '위 (JA ' + (jo.score != null ? jo.score : ja1.score) + ')</div>' +
+      '<h3>' + subHtml + '</h3>' +
+      '<p class="alt-sub">같은 입력가를 적용한 시뮬레이션 · 손익분기 일본 세전가 ¥' + fmt(beOk) + ' 이하이면 일본 구매 유리</p>' +
+      '<div class="alt-receipt">현재 ¥' + fmt(v.jpPre) + ' → 일본 실부담 ₩' + fmt(v.jpEffKrw) + ' · 한국가 ₩' + fmt(v.kr) + ' 대비 ' + cmp + '</div></article>' +
+      '</div>' +
+      '<p class="alt-breakeven" id="altBreakeven"><strong>손익분기 일본 세전가 ¥' + fmt(beOk) + '</strong> — 리펀드 조건(같은 매장·같은 날 세전 ¥5,000 이상 · 미개봉) 충족 시 이 가격 이하이면 일본 구매 유리. ' +
+      '환급 불가(합계 미달·개봉) 시 손익분기 ¥' + fmt(beBad) + '. 현재 입력 ¥' + fmt(v.jpPre) + '는 ' + esc(v.title) + '.</p>' +
+      '<p class="alt-meta" id="altMeta">가격은 입력값을 두 후보에 똑같이 적용한 시뮬레이션이며 실제 매장가가 아닙니다. 손익분기 = 한국 구매가 ÷ 적용 환율(100 JPY = ₩' + fmtDec(fx100, 2) + '). ' +
+      '측정 주·버전 차이(ko ' + esc(INSIGHTS.meta.ko.edition) + ' 주간 v' + esc(INSIGHTS.meta.ko.version) + ' / ja ' + esc(INSIGHTS.meta.ja.edition) + ' 월간 v' + esc(INSIGHTS.meta.ja.version) + ')로 ' +
+      '<strong>TOP10 관측 여부 참고 비교</strong>이며 순위 차 단정이 아닙니다. TOP10 밖이라도 추천하지 않거나 품질이 낮다는 뜻이 아닙니다. ' + srcLinks.join(' · ') + '</p>';
+    $('altBody').innerHTML = body;
+  }
+  function renderActions(cat, a) {
+    var lk = storeLinks(cat, a);
+    function links(arr) {
+      return arr.map(function (x) { return '<a class="na-link" href="' + esc(x[1]) + '" target="_blank" rel="noopener noreferrer">' + esc(x[0]) + ' ↗</a>'; }).join('');
+    }
+    $('naBody').innerHTML =
+      '<div class="na-query">일본 검색어: <strong>' + esc(lk.qJa) + '</strong> · 한국 검색어: <strong>' + esc(lk.qKo) + '</strong></div>' +
+      '<div class="na-grid">' +
+      '<div class="na-group"><div class="na-label">일본 구매처 검색 (새 창)</div><div class="na-links">' + links(lk.jp) + '</div></div>' +
+      '<div class="na-group"><div class="na-label">한국 최저가 비교 (새 창)</div><div class="na-links">' + links(lk.kr) + '</div></div>' +
+      '<div class="na-group"><div class="na-label">이 영수증 이어가기</div><div class="na-links">' +
+      '<button type="button" class="na-link na-btn" id="cartAddBtn">내 장바구니에 담기 ($800 누적)</button>' +
+      '<a class="na-link" href="#cartSection">공항 리펀드 체크리스트 &amp; .ics 알림</a>' +
+      '</div></div></div>';
+  }
+  function updateCrossOutputs(v) {
+    var cat = getCat(selectedCatKey);
+    var a = getAnalysis(selectedCatKey);
+    if (!INSIGHTS || !cat || !a) return;
+    renderEvidence(cat, a);
+    renderFrame(a, v);
+    renderCrossEvidence(cat, a);
+    renderAlt(cat, a, v);
+    renderActions(cat, a);
+    if ($('altHeadMeta')) $('altHeadMeta').textContent = '카테고리: ' + cat.name_ko + (cat.name_ja ? ' (' + cat.name_ja + ')' : '');
   }
 
   function receiptText() {
@@ -765,6 +1257,7 @@
   function restoreFromUrl() {
     var sp;
     try { sp = new URLSearchParams(location.search); } catch (e) { return; }
+    if (sp.has('cat')) { var ck = sp.get('cat'); if (getCat(ck)) selectedCatKey = ck; }
     if (!sp.has('jp') && !sp.has('kr') && !sp.has('bag') && !sp.has('usd') && !sp.has('fx') && !sp.has('tax') && !sp.has('open')) return;
     if (sp.has('jp')) $('jpPrice').value = Number(sp.get('jp')) || 0;
     if (sp.has('kr')) $('krPrice').value = Number(sp.get('kr')) || 0;
@@ -920,10 +1413,18 @@
     var shown = Math.min(state.shown, list.length);
     var html = '';
     for (var i = 0; i < shown; i++) html += cardHtml(list[i], i);
-    $('catList').innerHTML = html || '<div class="empty"><strong>검색 결과가 없습니다</strong>검색어나 필터를 바꾸거나 초기화해 보세요.</div>';
+    if (list.length === 0) {
+      $('catList').innerHTML = '';
+      $('emptySearchState').hidden = false;
+      $('emptyDetail').textContent = DEBUG_EMPTY ? '빈 결과 상태 미리보기 (?debug_state=empty)' : ('검색어 "' + (state.q || '') + '" · 필터 조건에 맞는 카테고리 0개');
+      $('listFoot').innerHTML = '';
+      $('catalogMeta').textContent = '표시 0 / 0 · 전체 ' + CATALOG.categories.length + '개';
+      return;
+    }
+    $('emptySearchState').hidden = true;
+    $('catList').innerHTML = html;
     var rest = list.length - shown;
-    $('listFoot').innerHTML = list.length === 0 ? '' :
-      (rest > 0 ? '<button type="button" class="load-more" id="loadMore">더 보기 · 남은 ' + rest + '개</button>' : '<div class="legend" style="padding-top:8px;text-align:center">' + list.length + '개 카테고리 모두 표시 중</div>');
+    $('listFoot').innerHTML = rest > 0 ? '<button type="button" class="load-more" id="loadMore">더 보기 · 남은 ' + rest + '개</button>' : '<div class="legend" style="padding-top:8px;text-align:center">' + list.length + '개 카테고리 모두 표시 중</div>';
     $('catalogMeta').textContent = '표시 ' + shown + ' / ' + list.length + ' · 전체 ' + CATALOG.categories.length + '개';
     var lm = $('loadMore');
     if (lm) lm.addEventListener('click', function () { state.shown += 24; renderList(); });
@@ -996,35 +1497,302 @@
     renderList();
   }
 
+  /* ================= v2: cart / checklist / ics ================= */
+  function loadStore(key, fb) {
+    try { var raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fb; } catch (e) { return fb; }
+  }
+  function saveStore(key, val) {
+    try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) { /* storage unavailable */ }
+  }
+  function cartTotalUsd() {
+    var s = 0;
+    for (var i = 0; i < cart.length; i++) s += (Number(cart[i].usdValue) || 0);
+    return s;
+  }
+  function cartRecalc(it) {
+    var eligible = !it.open && (Number(it.bag) || 0) >= 5000;
+    var jpEffYen = eligible ? (Number(it.jp) || 0) : (Number(it.jp) || 0) * (1 + (Number(it.tax) || 0.10));
+    it.jpEffKrw = jpEffYen * (Number(it.fx) || 8.2416);
+    it.diff = (Number(it.kr) || 0) - it.jpEffKrw;
+    it.usdValue = Math.round(it.jpEffKrw / USD_KRW * 100) / 100;
+    it.verdict = it.diff > 300 ? ('일본 구매 유리 (+₩' + fmt(it.diff) + ')') : (Math.abs(it.diff) < 300 ? ('가격 거의 동일 (±₩' + fmt(Math.abs(it.diff)) + ')') : ('한국 구매 유리 (+₩' + fmt(Math.abs(it.diff)) + ')'));
+    return it;
+  }
+  function cartBadgeHtml(it) {
+    if (!INSIGHTS || !INSIGHTS.meta) return '';
+    var a = getAnalysis(it.key);
+    var notes = [];
+    if (it.base) {
+      if (it.base.ko && it.base.ko !== INSIGHTS.meta.ko.edition) notes.push('한국 인덱스 갱신 ' + it.base.ko + ' → ' + INSIGHTS.meta.ko.edition);
+      if (it.base.ja && it.base.ja !== INSIGHTS.meta.ja.edition) notes.push('일본 인덱스 갱신 ' + it.base.ja + ' → ' + INSIGHTS.meta.ja.edition);
+    }
+    if (a && it.base) {
+      if (it.base.ko1Name && it.base.ko1Name !== a.ko1.name) notes.push('KO 1위 변동: ' + it.base.ko1Name + ' → ' + a.ko1.name);
+      var nowJo = a.jaOnly ? a.jaOnly.name : null;
+      if ((it.base.jaOnlyName || null) !== nowJo) notes.push('JA 단독 후보 변동: ' + (it.base.jaOnlyName || '없음') + ' → ' + (nowJo || '없음'));
+    }
+    return notes.length ? '<div class="cart-badge">새 주 데이터 알림 · ' + esc(notes.join(' · ')) + '</div>' : '';
+  }
+  function renderCart() {
+    var tot = cartTotalUsd();
+    var pct = Math.min(100, (tot / 800) * 100);
+    var over = tot > 800;
+    var ct = $('cartTotal');
+    if (ct) ct.textContent = '저장된 품목 ' + cart.length + '개 · 누적 $' + fmt(tot) + ' / $800 면세 한도 ' + (over ? '(초과 $' + fmt(tot - 800) + ')' : '(잔여 $' + fmt(800 - tot) + ')');
+    var fill = $('cartBarFill');
+    if (fill) { fill.style.width = pct.toFixed(1) + '%'; fill.className = 'cart-bar-fill' + (over ? ' over' : ''); }
+    var hs = $('heroCartSummary');
+    if (hs) hs.textContent = '내 장바구니 $' + fmt(tot) + ' / $800 면세 한도';
+    var list = $('cartList');
+    if (!list) return;
+    if (!cart.length) {
+      list.innerHTML = '<div class="cart-empty" id="cartEmpty">아직 담긴 품목이 없습니다 — 위 계산기에서 <strong>내 장바구니에 담기 ($800 누적)</strong>를 누르면 이곳에 저장됩니다. 품목마다 개봉/미개봉 체크, 개별 삭제, 새 주 데이터 갱신 시 순위 변동 배지가 표시됩니다.</div>';
+      return;
+    }
+    var html = '';
+    for (var i = 0; i < cart.length; i++) {
+      var it = cart[i];
+      var eligible = !it.open && (Number(it.bag) || 0) >= 5000;
+      html += '<article class="cart-item" data-id="' + esc(it.id) + '">' +
+        '<div class="cart-item-head"><strong>' + esc(it.name_ko) + '</strong><span>' + (it.open ? '개봉·사용 예정' : '미개봉 유지') + '</span></div>' +
+        '<div class="cart-item-meta">저장 당시 기준일 ko ' + esc(it.base && it.base.ko) + ' / ja ' + esc(it.base && it.base.ja) + ' · 원래 후보 ' + esc(it.ko1Name) + ' · 대체 후보 ' + esc(it.jaOnlyName || '-') +
+        '<br>일본가 ¥' + fmt(it.jp) + ' / 한국가 ₩' + fmt(it.kr) + ' → 실부담 ₩' + fmt(it.jpEffKrw) + ' (' + (eligible ? '리펀드 후 세전가' : '환급 불가 · 세금 포함가') + ') · ' + esc(it.verdict) + ' · 환산 $' + fmtDec(it.usdValue, 1) +
+        '<br>차액: ' + (it.diff > 0 ? '일본 +₩' + fmt(it.diff) : (it.diff < 0 ? '한국 +₩' + fmt(Math.abs(it.diff)) : '±₩0')) + ' · 담은 시각 ' + esc(String(it.savedAt || '').slice(0, 16).replace('T', ' ')) + '</div>' +
+        cartBadgeHtml(it) +
+        '<div class="cart-item-actions">' +
+        '<label><input type="checkbox" data-cart-open="' + esc(it.id) + '"' + (it.open ? ' checked' : '') + '> 여행 중 개봉·사용</label>' +
+        '<button type="button" class="mini-btn" data-cart-del="' + esc(it.id) + '">삭제</button>' +
+        '</div></article>';
+    }
+    list.innerHTML = html;
+  }
+  function addToCart() {
+    var cat = getCat(selectedCatKey);
+    var a = getAnalysis(selectedCatKey);
+    if (!cat || !CATALOG) { toast('카탈로그를 불러온 뒤 담을 수 있습니다'); return; }
+    var v = lastCalc || calc();
+    var k = INSIGHTS && INSIGHTS.meta ? INSIGHTS.meta : null;
+    var item = {
+      id: 'c' + Date.now() + Math.floor(Math.random() * 1000),
+      key: selectedCatKey, name_ko: cat.name_ko, name_ja: cat.name_ja || '',
+      ko1Name: a ? a.ko1.name : '', ja1Name: a ? a.ja1.name : '', jaOnlyName: a && a.jaOnly ? a.jaOnly.name : null,
+      jp: v.jpPre, kr: v.kr, bag: v.bag, tax: v.tax, open: v.open, tripUsd: v.tripUsd, fx: v.fx,
+      jpEffKrw: v.jpEffKrw, diff: v.diff, verdict: v.title || $('verdictTitle').textContent,
+      usdValue: Math.round(v.jpEffKrw / USD_KRW * 100) / 100,
+      savedAt: new Date().toISOString(),
+      base: { ko: k ? k.ko.edition : '', ja: k ? k.ja.edition : '', ko1Name: a ? a.ko1.name : '', ja1Name: a ? a.ja1.name : '', jaOnlyName: a && a.jaOnly ? a.jaOnly.name : null }
+    };
+    cart.push(item);
+    saveStore(CART_KEY, cart);
+    renderCart();
+    toast('장바구니에 저장 — 누적 $' + fmt(cartTotalUsd()) + ' / $800');
+  }
+  function initCartUI() {
+    cart = loadStore(CART_KEY, []);
+    if (!cart || Object.prototype.toString.call(cart) !== '[object Array]') cart = [];
+    for (var i = 0; i < cart.length; i++) cartRecalc(cart[i]);
+    renderCart();
+    var cl = $('cartClearBtn');
+    if (cl) cl.addEventListener('click', function () {
+      if (!cart.length) { toast('비울 품목이 없습니다'); return; }
+      cart = []; saveStore(CART_KEY, cart); renderCart(); toast('장바구니를 비웠습니다');
+    });
+    var list = $('cartList');
+    if (list) {
+      list.addEventListener('change', function (ev) {
+        var t = ev.target; var id = t && t.getAttribute ? t.getAttribute('data-cart-open') : null;
+        if (!id) return;
+        for (var j = 0; j < cart.length; j++) if (cart[j].id === id) { cart[j].open = !!t.checked; cartRecalc(cart[j]); }
+        saveStore(CART_KEY, cart); renderCart();
+      });
+      list.addEventListener('click', function (ev) {
+        var t = ev.target.closest ? ev.target.closest('[data-cart-del]') : null;
+        if (!t) return;
+        var id = t.getAttribute('data-cart-del');
+        cart = cart.filter(function (x) { return x.id !== id; });
+        saveStore(CART_KEY, cart); renderCart(); toast('품목을 삭제했습니다');
+      });
+    }
+    var na = $('nextActions');
+    if (na) na.addEventListener('click', function (ev) {
+      var b = ev.target.closest ? ev.target.closest('#cartAddBtn') : null;
+      if (b) addToCart();
+    });
+  }
+  function initChecklist() {
+    var saved = loadStore(CHK_KEY, {});
+    var boxes = document.querySelectorAll('#refundChecklist input[type="checkbox"]');
+    if (!boxes.length) return;
+    function paint() {
+      var s = {};
+      for (var i = 0; i < boxes.length; i++) s[boxes[i].getAttribute('data-chk')] = !!boxes[i].checked;
+      saveStore(CHK_KEY, s);
+      var n = 0;
+      for (var j = 0; j < boxes.length; j++) if (boxes[j].checked) n++;
+      if ($('checkProgress')) $('checkProgress').textContent = '체크리스트 ' + n + ' / ' + boxes.length + ' 확인 · localStorage 저장';
+    }
+    for (var i = 0; i < boxes.length; i++) {
+      boxes[i].checked = !!saved[boxes[i].getAttribute('data-chk')];
+      boxes[i].addEventListener('change', paint);
+    }
+    paint();
+  }
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function isoDate(d) { return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+  function icsDate(d) { return '' + d.getFullYear() + pad2(d.getMonth() + 1) + pad2(d.getDate()); }
+  function icsStamp(d) { return d.getUTCFullYear() + pad2(d.getUTCMonth() + 1) + pad2(d.getUTCDate()) + 'T' + pad2(d.getUTCHours()) + pad2(d.getUTCMinutes()) + pad2(d.getUTCSeconds()) + 'Z'; }
+  function nextMonday0900() {
+    var d = new Date();
+    var add = (8 - d.getDay()) % 7; if (add === 0) add = 7;
+    d.setDate(d.getDate() + add);
+    d.setHours(9, 0, 0, 0);
+    return d;
+  }
+  function buildIcs(dateStr) {
+    var parts = String(dateStr).split('-');
+    var dep = parts[0] + parts[1] + parts[2];
+    var nm = icsDate(nextMonday0900());
+    var stamp = icsStamp(new Date());
+    var desc1 = '출국 전 일본 소비세 리펀드·한국 세관 체크 / 여권(공항 단말기 스캔) · 영수증(같은 매장·같은 날 세전 ¥5,000 이상) · 미개봉 유지(개봉 시 해당 영수증 전체 환급 취소) · 면세 봉투·포장 유지 · 한국 기본 면세 $800 한도 확인 · 별도 면세: 술 2L·$400 / 담배 200개비 / 향수 100ml';
+    var lines = [
+      'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Yeokjeon Receipt//v2 KO//', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
+      'BEGIN:VEVENT', 'UID:yeokjeon-refund-' + dep + '@yeokjeon-receipt', 'DTSTAMP:' + stamp, 'DTSTART:' + dep + 'T080000', 'DTEND:' + dep + 'T083000',
+      'SUMMARY:출국 전 리펀드·면세 체크 (여권·영수증·미개봉·$800)', 'DESCRIPTION:' + desc1,
+      'BEGIN:VALARM', 'TRIGGER:-PT45M', 'ACTION:DISPLAY', 'DESCRIPTION:공항 리펀드 체크 — 여권·영수증·미개봉 확인', 'END:VALARM', 'END:VEVENT',
+      'BEGIN:VEVENT', 'UID:yeokjeon-weekly-' + nm + '@yeokjeon-receipt', 'DTSTAMP:' + stamp, 'DTSTART:' + nm + 'T090000', 'DTEND:' + nm + 'T093000',
+      'SUMMARY:역전영수증 AI 추천 순위 갱신 확인 (157개 카테고리)', 'DESCRIPTION:GenRank.com 한·일 AI 추천 TOP10 새 주 데이터 갱신 여부와 장바구니 순위 변동 배지를 확인하세요.',
+      'BEGIN:VALARM', 'TRIGGER:-PT10M', 'ACTION:DISPLAY', 'DESCRIPTION:AI 추천 순위 갱신 확인', 'END:VALARM', 'END:VEVENT',
+      'END:VCALENDAR'
+    ];
+    return lines.join('\r\n') + '\r\n';
+  }
+  function downloadIcs() {
+    var el = $('icsDate');
+    var dateStr = (el && el.value) ? el.value : isoDate(new Date(Date.now() + 7 * 86400000));
+    var ics = buildIcs(dateStr);
+    try {
+      var blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url; a.download = 'yeokjeon-refund-' + dateStr + '.ics';
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      setTimeout(function () { try { URL.revokeObjectURL(url); } catch (e) {} }, 1500);
+      toast('.ics 알림 파일을 저장했습니다 — 캘린더 앱에서 열어 일정을 추가하세요');
+    } catch (e) {
+      toast('.ics 파일 생성에 실패했습니다');
+    }
+  }
+  function initIcsUI() {
+    var el = $('icsDate');
+    if (el) el.value = isoDate(new Date(Date.now() + 7 * 86400000));
+    var b = $('icsBtn');
+    if (b) b.addEventListener('click', downloadIcs);
+  }
+
+  /* ================= v2: data state / category select ================= */
+  function setDataState(st, detail) {
+    dataState = st;
+    var b = $('dataStatusBanner');
+    if (!b) return;
+    b.setAttribute('data-state', st === 'loading-slow' ? 'loading' : st);
+    if (st === 'loading') b.innerHTML = '<strong>카탈로그 불러오는 중…</strong> 위 정적 판정·실측 발견·157개 카테고리 색인은 즉시 사용할 수 있습니다. 카탈로그(검색·필터) 데이터를 요청했습니다.';
+    else if (st === 'loading-slow') b.innerHTML = '<strong>응답이 느립니다 (5초 경과)</strong> 위 정적 판정·실측 발견·색인은 그대로 사용할 수 있습니다. 15초 안에 응답이 없으면 오류 안내와 <em>다시 불러오기</em> 버튼을 표시합니다.';
+    else if (st === 'ready') b.innerHTML = '<strong>준비됨 · 카탈로그 로드 완료</strong> 157개 카테고리 · 실측 교차 통계 사용 가능 · ' + esc(detail || '') + ' · <span id="bannerDetail">교차 통계·카탈로그·장바구니 연결됨</span>';
+    else if (st === 'empty') b.innerHTML = '<strong>빈 결과</strong> ' + esc(detail || '조건에 맞는 카테고리가 없습니다.');
+    else if (st === 'error') b.innerHTML = '<strong>오류 · 카탈로그를 불러오지 못했습니다</strong> ' + esc(detail || '') + ' · 위 정적 판정·실측 발견·색인은 계속 사용할 수 있습니다.';
+  }
+  function initCategorySelect() {
+    var sel = $('catSelect');
+    if (!sel) return;
+    if (getCat(selectedCatKey)) sel.value = selectedCatKey;
+    sel.addEventListener('change', function () {
+      selectedCatKey = sel.value || DEFAULT_CAT_KEY;
+      try { history.replaceState(null, '', buildShareUrl()); } catch (e) {}
+      calc();
+    });
+  }
+  function ensureCalculator() {
+    if (calcInited) return;
+    calcInited = true;
+    initCalculator();
+    initCategorySelect();
+    initCartUI();
+    initChecklist();
+    initIcsUI();
+    var rb = $('retryLoad'); if (rb) rb.addEventListener('click', function () { location.reload(); });
+    var er = $('emptyReset'); if (er) er.addEventListener('click', function () {
+      state.q = ''; state.group = '전체'; state.onlySignal = false; state.onlyTax8 = false; state.onlyTop10 = false; state.shown = 24;
+      if ($('searchInput')) $('searchInput').value = '';
+      if (CATALOG) rerender();
+    });
+  }
+
+  function onFetchError(err) {
+    var msg = (err && err.name === 'AbortError') ? '15초 타임아웃 — 응답이 없어 요청을 중단했습니다' : (err && err.message ? err.message : String(err));
+    if (String(msg).toLowerCase().indexOf('abort') !== -1) msg = '15초 타임아웃 — 응답이 없어 요청을 중단했습니다';
+    setDataState('error', msg);
+    var ep = $('errorRetryState'); if (ep) ep.hidden = false;
+    var ed = $('errorDetail'); if (ed) ed.textContent = '요청: ./data/catalog.json · ./data/insights.json · 원인: ' + msg;
+    var es = $('emptySearchState'); if (es) es.hidden = true;
+    $('catalogMeta').textContent = '불러오기 실패 · 정적 색인은 아래 06 섹션에 그대로 있습니다';
+    var cl = $('catList'); if (cl) cl.innerHTML = '';
+    var lf = $('listFoot'); if (lf) lf.innerHTML = '';
+    ensureCalculator();
+    calc();
+  }
+
   function boot() {
+    setDataState('loading');
+    var sp = null;
+    try { sp = new URLSearchParams(location.search); } catch (e) { sp = null; }
+    var dbg = (sp && sp.get) ? (sp.get('debug_state') || '') : '';
+    DEBUG_EMPTY = dbg === 'empty';
+    if (dbg === 'error') { ensureCalculator(); onFetchError(new Error('debug_state=error 미리보기')); return; }
     var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
-    var timer = ctrl ? setTimeout(function () { try { ctrl.abort(); } catch (e) {} }, 15000) : null;
-    fetch('./data/catalog.json', { cache: 'no-cache', signal: ctrl ? ctrl.signal : undefined })
-      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-      .then(function (data) {
+    var timer = ctrl ? setTimeout(function () { try { ctrl.abort(); } catch (e) {} }, TIMEOUT_MS) : null;
+    var slow = setTimeout(function () { if (dataState === 'loading') setDataState('loading-slow'); }, SLOW_MS);
+    function getJson(url) {
+      return fetch(url, { cache: 'no-cache', signal: ctrl ? ctrl.signal : undefined })
+        .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status + ' · ' + url); return r.json(); });
+    }
+    Promise.all([
+      getJson('./data/catalog.json'),
+      getJson('./data/insights.json').catch(function () { return null; })
+    ])
+      .then(function (arr) {
         if (timer) clearTimeout(timer);
+        if (slow) clearTimeout(slow);
+        var data = arr[0], ins = arr[1];
+        if (!data || !data.categories) throw new Error('catalog.json 형식 오류');
         CATALOG = data;
+        INSIGHTS = (ins && ins.categories) ? ins : null;
         var fx = data.fx || {};
+        USD_KRW = Number(fx.usd_to_krw) || 1334.75;
         fxBase100 = Math.round((Number(fx.jpy_to_krw) || 8.2416) * 100 * 100) / 100;
         fxDate = fx.date || '2026-12-24';
         $('fxRate').value = fxBase100;
         $('fxNote').textContent = (String(fx.source || 'ECB').indexOf('ECB') !== -1 ? 'ECB' : String(fx.source || '')) + ' · ' + fxDate;
         $('fxDateNote').textContent = fxDate;
-        $('usdHero').textContent = fmtDec(Number(fx.usd_to_krw) || 0, 1) + '원';
+        $('usdHero').textContent = fmtDec(USD_KRW, 1) + '원';
         $('matchHero').textContent = data.meta.counts.shopping_categories + ' / ' + data.meta.counts.matched_categories;
         restoreFromUrl();
-        initCalculator();
-        calc();
+        ensureCalculator();
         initCatalog();
+        calc();
+        var ed = data.meta.editions || {};
+        setDataState('ready', 'ko ' + (ed.ko && ed.ko.week_start) + ' 주간 v' + (ed.ko && ed.ko.methodology_version) + ' / ja ' + (ed.ja && ed.ja.week_start) + ' 월간 v' + (ed.ja && ed.ja.methodology_version) + (INSIGHTS ? '' : ' · insights.json 없음 — 교차 통계는 첫 HTML 값 유지'));
+        if (DEBUG_EMPTY) {
+          state.q = 'zzzz-no-match-debug';
+          $('searchInput').value = state.q;
+          renderList();
+          setDataState('empty', '빈 결과 상태 미리보기 (?debug_state=empty)');
+        }
       })
       .catch(function (err) {
         if (timer) clearTimeout(timer);
-        $('catList').innerHTML = '<div class="empty"><strong>데이터를 불러오지 못했습니다</strong>data/catalog.json 파일을 확인해 주세요. (' + esc(err && err.message ? err.message : String(err)) + ')<br><button type="button" class="mini-btn" id="retryLoad" style="margin-top:10px">다시 불러오기</button></div>';
-        $('catalogMeta').textContent = '불러오기 실패 · 다시 시도해 주세요';
-        var rb = $('retryLoad');
-        if (rb) rb.addEventListener('click', function () { location.reload(); });
-        initCalculator();
-        calc();
+        if (slow) clearTimeout(slow);
+        ensureCalculator();
+        onFetchError(err);
       });
   }
 
