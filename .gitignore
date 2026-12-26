@@ -1,0 +1,23 @@
+# secrets and local environment
+.env
+.env.*
+*.key
+*.pem
+*.p12
+
+# local notes / scratch
+notes/
+*.private.md
+scratch/
+tmp/
+
+# dependencies / caches
+node_modules/
+__pycache__/
+*.pyc
+.cache/
+
+# OS files
+.DS_Store
+Thumbs.db
+*.log
