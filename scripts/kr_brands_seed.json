@@ -1,0 +1,427 @@
+{
+  "meta": {
+    "title": "일본 AI(JA TOP10)가 고른 한국 브랜드 — 국적 검증 목록",
+    "verified_on": "2026-12-28",
+    "verified_method": "JA TOP10 1,570행 전수 스캔 → 후보마다 브랜드·모기업 공식 페이지/법인 정보로 국적 직접 확인(추정 금지). 한국처럼 보이지만 한국이 아닌 후보는 excluded_lookalikes에 근거와 함께 분리.",
+    "caveat": "JA 보관 회차는 2026-11-29 월간 v6.1 1개뿐입니다. KO 관측 여부는 동기화 시점의 최신 KO 에디션 TOP10과 자동 대조하며, 'KO TOP10 미관측'은 한국 AI가 추천하지 않는다는 뜻이 아니라 이 카테고리 TOP10 안에서 관측되지 않았다는 뜻입니다. 측정 주·major 버전·질문 세트가 달라 점수 직접 비교·합산은 하지 않습니다."
+  },
+  "brands": [
+    {
+      "brand": "TIRTIR",
+      "brand_ko": "티르티르",
+      "parent": "구다이글로벌(서울 강남)",
+      "nationality": "대한민국",
+      "evidence_url": "https://www.goodai-global.com/ko/brand/tirtir",
+      "match_terms": [
+        "tirtir",
+        "티르티르",
+        "ティルティル"
+      ]
+    },
+    {
+      "brand": "ohora",
+      "brand_ko": "오호라",
+      "parent": "㈜글루가(서울/천안)",
+      "nationality": "대한민국",
+      "evidence_url": "https://glluga.careers.team/",
+      "match_terms": [
+        "ohora",
+        "오호라",
+        "オホーラ"
+      ]
+    },
+    {
+      "brand": "Magformers",
+      "brand_ko": "맥포머스",
+      "parent": "MAGFORMERS·짐월드(서울 강남)",
+      "nationality": "대한민국",
+      "evidence_url": "http://www.magformers.co.kr/ghome/KO/brand/story.asp",
+      "match_terms": [
+        "맥포머스",
+        "magformers",
+        "マグフォーマー"
+      ],
+      "note": "JA 표기 マグフォーマー · KO 표기 맥포머스"
+    },
+    {
+      "brand": "MEDICUBE",
+      "brand_ko": "메디큐브",
+      "parent": "에이피알(서울 송파)",
+      "nationality": "대한민국",
+      "evidence_url": "https://apr-in.com/apr_medicube.html",
+      "match_terms": [
+        "메디큐브",
+        "medicube",
+        "メディキューブ"
+      ],
+      "note": "JA 표기 メディキューブ"
+    },
+    {
+      "brand": "ILLIYOON",
+      "brand_ko": "일리윤",
+      "parent": "아모레퍼시픽",
+      "nationality": "대한민국",
+      "evidence_url": "https://www.apgroup.com/int/ko/brands/illiyoon.html",
+      "match_terms": [
+        "일리윤",
+        "illyoon",
+        "イリュン"
+      ],
+      "note": "JA 표기 イリュン"
+    },
+    {
+      "brand": "GYEON",
+      "brand_ko": "지온",
+      "parent": "GYEON(한국 origin·서울 금천 공장, 홀딩스는 싱가포르 법인)",
+      "nationality": "대한민국(브랜드·제조 origin)",
+      "evidence_url": "https://gyeon.co/about-us/",
+      "match_terms": [
+        "gyeon"
+      ]
+    },
+    {
+      "brand": "NudyCoco",
+      "brand_ko": "누디코코",
+      "parent": "㈜코코엘(서울 금천, 한국 제조)",
+      "nationality": "대한민국",
+      "evidence_url": "https://www.lenstown.co.kr/home/product/detail.php?prdcode=G1000000140",
+      "match_terms": [
+        "nudycoco",
+        "누디코코"
+      ]
+    },
+    {
+      "brand": "Torriden",
+      "brand_ko": "토리든",
+      "parent": "Torriden Co., Ltd.(대전)",
+      "nationality": "대한민국",
+      "evidence_url": "https://torriden.us/policies/contact-information",
+      "match_terms": [
+        "토리든",
+        "torriden"
+      ]
+    },
+    {
+      "brand": "XEXYMIX",
+      "brand_ko": "젝시믹스",
+      "parent": "㈜브랜드엑스(서울 성동)",
+      "nationality": "대한민국",
+      "evidence_url": "https://www.xexymix.com/m/useinfo.html",
+      "match_terms": [
+        "젝시믹스",
+        "xexymix"
+      ]
+    },
+    {
+      "brand": "Gentle Monster",
+      "brand_ko": "젠틀몬스터",
+      "parent": "㈜아이아이컴바인드(서울 성동)",
+      "nationality": "대한민국",
+      "evidence_url": "https://www.gentlemonster.com/kr/ko/about-us",
+      "match_terms": [
+        "젠틀몬스터",
+        "gentle monster"
+      ]
+    },
+    {
+      "brand": "Spigen",
+      "brand_ko": "슈피겐",
+      "parent": "슈피겐코리아(서울 강남, KOSDAQ)",
+      "nationality": "대한민국",
+      "evidence_url": "https://www.spigenkorea.co.kr/about/company",
+      "match_terms": [
+        "슈피겐",
+        "spigen"
+      ]
+    },
+    {
+      "brand": "Hankook Tire",
+      "brand_ko": "한국타이어",
+      "parent": "한국타이어앤테크놀로지",
+      "nationality": "대한민국",
+      "evidence_url": "https://www.hankooktire.com/jp/ja/home.html",
+      "match_terms": [
+        "한국타이어",
+        "hankook",
+        "ハンコック"
+      ],
+      "note": "JA 표기 ハンコック"
+    },
+    {
+      "brand": "POGNAE",
+      "brand_ko": "포그내",
+      "parent": "㈜포그내(서울 관악, 2005년 설립)",
+      "nationality": "대한민국",
+      "evidence_url": "https://pognae.com/about",
+      "match_terms": [
+        "포그내",
+        "pognae"
+      ]
+    },
+    {
+      "brand": "innisfree",
+      "brand_ko": "이니스프리",
+      "parent": "아모레퍼시픽(이니스프리)",
+      "nationality": "대한민국",
+      "evidence_url": "https://www.apgroup.com/int/ko/brands/innisfree.html",
+      "match_terms": [
+        "이니스프리",
+        "innisfree"
+      ]
+    },
+    {
+      "brand": "SKINFOOD",
+      "brand_ko": "스킨푸드",
+      "parent": "㈜스킨푸드(서울 강남)",
+      "nationality": "대한민국",
+      "evidence_url": "https://www.theskinfood.com/",
+      "match_terms": [
+        "스킨푸드",
+        "skinfood"
+      ]
+    },
+    {
+      "brand": "Samsung",
+      "brand_ko": "삼성",
+      "parent": "삼성전자(경기도 수원)",
+      "nationality": "대한민국",
+      "evidence_url": "https://news.samsung.com/kr/fast-facts",
+      "match_terms": [
+        "삼성",
+        "samsung"
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "category_key": "products-beauty-base-makeup",
+      "brand": "TIRTIR",
+      "ja_name": "TIRTIR マスク フィット レッド クッション",
+      "note": "일본 AI 베이스 메이크업 1위 — 한국 AI 최신 TOP10에는 관측되지 않음"
+    },
+    {
+      "category_key": "products-beauty-nails",
+      "brand": "ohora",
+      "ja_name": "ohora",
+      "note": "일본 AI 네일 1위(2위와 점수 차 큼) — 한국 AI에서도 상위 관측"
+    },
+    {
+      "category_key": "products-baby-educational-toys",
+      "brand": "Magformers",
+      "ja_name": "マグフォーマー",
+      "note": "일본 AI 교육용 완구 1위 — 한국 AI에서는 1위 진입"
+    },
+    {
+      "category_key": "products-beauty-masks",
+      "brand": "MEDICUBE",
+      "ja_name": "MEDICUBE ゼロ毛穴クレイパック",
+      "note": "일본 AI 마스크팩 5위 — 한국 AI 마스크팩 TOP10에는 관측되지 않음"
+    },
+    {
+      "category_key": "products-beauty-toner",
+      "brand": "ILLIYOON",
+      "ja_name": "イリュン シカカーミングトナーパッド",
+      "note": "일본 AI 토너 7위 — 한국 AI 토너 TOP10에는 관측되지 않음"
+    },
+    {
+      "category_key": "products-beauty-lip",
+      "brand": "TIRTIR",
+      "ja_name": "TIRTIR ウォーターリズムグロウティント",
+      "note": "일본 AI 립 TOP10의 유일 한국 브랜드(10위) — 한국 AI 립 TOP10에는 관측되지 않음"
+    },
+    {
+      "category_key": "products-baby-toys",
+      "brand": "Magformers",
+      "ja_name": "マグフォーマー",
+      "note": "일본 AI 장난감 3위 — 한국 AI 장난감 TOP10에는 관측되지 않음"
+    },
+    {
+      "category_key": "products-baby",
+      "brand": "Magformers",
+      "ja_name": "マグフォーマー",
+      "note": "일본 AI 베이비 7위 — 한국 AI 베이비 TOP10에는 관측되지 않음"
+    },
+    {
+      "category_key": "products-vehicles-accessories",
+      "brand": "GYEON",
+      "ja_name": "GYEON",
+      "note": "일본 AI 차량용품 9위(카디테일링 니치) — 한국 AI TOP10에는 관측되지 않음"
+    },
+    {
+      "category_key": "products-health-contacts",
+      "brand": "NudyCoco",
+      "ja_name": "NudyCoco Brown",
+      "note": "일본 AI 콘택트렌즈 10위 — 한국 AI TOP10에는 관측되지 않음"
+    },
+    {
+      "category_key": "products-beauty-toner",
+      "brand": "MEDICUBE",
+      "ja_name": "メディキューブ ゼロ毛穴パッド2.0",
+      "note": "일본 AI 토너 5위 — 한국 AI 토너 TOP10 관측 여부는 최신 회차 기준으로 자동 판정"
+    },
+    {
+      "category_key": "products-beauty-toner",
+      "brand": "Torriden",
+      "ja_name": "Torriden バランスフル CICA トナーパッド",
+      "note": "일본 AI 토너 4위 — 한국 AI 토너에서도 관측"
+    },
+    {
+      "category_key": "products-fashion-activewear",
+      "brand": "XEXYMIX",
+      "ja_name": "XEXYMIX",
+      "note": "일본 AI 애슬레저 9위 — 일본 AI TOP10에 들어온 드문 한국 패션 브랜드"
+    },
+    {
+      "category_key": "products-fashion-eyewear",
+      "brand": "Gentle Monster",
+      "ja_name": "Gentle Monster",
+      "note": "일본 AI 선글라스·안경 9위 — 한국 AI에서도 상위 관측"
+    },
+    {
+      "category_key": "products-electronics-phone-accessories",
+      "brand": "Spigen",
+      "ja_name": "Spigen",
+      "note": "일본 AI 휴대폰 액세서리 4위 — 한국 AI에서도 상위 관측"
+    },
+    {
+      "category_key": "products-electronics-phone-accessories",
+      "brand": "Spigen",
+      "ja_name": "Spigen iPhone 15 Pro Max ガラスフィルム 2枚入 貼り付けトレー 9H 耐衝撃 EZ Fit",
+      "note": "일본 AI 휴대폰 액세서리 7위(같은 브랜드 두 번째 행)"
+    },
+    {
+      "category_key": "products-vehicles-tires",
+      "brand": "Hankook Tire",
+      "ja_name": "ハンコック",
+      "note": "일본 AI 타이어 5위 — 한국 AI에서도 상위 관측"
+    },
+    {
+      "category_key": "products-baby-carriers",
+      "brand": "POGNAE",
+      "ja_name": "POGNAE",
+      "note": "일본 AI 아기띠 7위 — 한국 AI에서도 상위 관측"
+    },
+    {
+      "category_key": "products-beauty-masks",
+      "brand": "innisfree",
+      "ja_name": "innisfree スーパーヴォルカニック ポア クレイマスク",
+      "note": "일본 AI 마스크팩 2위 — 한국 AI에서도 상위 관측"
+    },
+    {
+      "category_key": "products-beauty-masks",
+      "brand": "innisfree",
+      "ja_name": "innisfree ヴォルカニック ポア クリームクレイマスク",
+      "note": "일본 AI 마스크팩 10위(같은 브랜드 두 번째 행)"
+    },
+    {
+      "category_key": "products-beauty-toner",
+      "brand": "SKINFOOD",
+      "ja_name": "SKINFOOD キャロットカロテン",
+      "note": "일본 AI 토너 8위 — 한국 AI에서도 관측"
+    },
+    {
+      "category_key": "products-electronics-storage",
+      "brand": "Samsung",
+      "ja_name": "Samsung T7 Shield",
+      "note": "일본 AI 저장장치 4위 — 글로벌 브랜드(삼성전자)"
+    },
+    {
+      "category_key": "products-electronics-storage",
+      "brand": "Samsung",
+      "ja_name": "Samsung Portable SSD T9",
+      "note": "일본 AI 저장장치 6위"
+    },
+    {
+      "category_key": "products-electronics-storage",
+      "brand": "Samsung",
+      "ja_name": "Samsung",
+      "note": "일본 AI 저장장치 7위"
+    }
+  ],
+  "excluded_lookalikes": [
+    {
+      "name": "mon chéri",
+      "ja_context": "반려동물 #2 · 산책 #1",
+      "actual": "일본 ㈜moncheri, 도쿄 시부야",
+      "evidence_urls": [
+        "https://moncheri.jp/",
+        "https://news.jprpet.com/news/detail/11861/"
+      ]
+    },
+    {
+      "name": "the kindest",
+      "ja_context": "이유식 #3",
+      "actual": "일본 ㈜MiL, 도쿄 미나토",
+      "evidence_urls": [
+        "https://mil-inc.com/about/company/"
+      ]
+    },
+    {
+      "name": "mogumo",
+      "ja_context": "이유식 #4",
+      "actual": "일본 ㈜Oxxx, 후쿠오카",
+      "evidence_urls": [
+        "https://mogumo.jp/shop/law_info"
+      ]
+    },
+    {
+      "name": "homeal",
+      "ja_context": "이유식 #8",
+      "actual": "일본 homeal㈜, 도쿄 시부야",
+      "evidence_urls": [
+        "https://homeal.co.jp/pages/company"
+      ]
+    },
+    {
+      "name": "NULL BBクリーム",
+      "ja_context": "남성화장품 #7",
+      "actual": "일본 G.O홀딩스",
+      "evidence_urls": [
+        "https://store.mens-null.net/",
+        "https://www.cosme.net/products/10155611/"
+      ]
+    },
+    {
+      "name": "MANDARINE BROTHERS",
+      "ja_context": "반려동물 #8 · 산책 #10",
+      "actual": "일본 ㈜CHOCO, 도쿄 메구로",
+      "evidence_urls": [
+        "https://www.mandarinebrothers.shop/view/company"
+      ]
+    },
+    {
+      "name": "Feliamo",
+      "ja_context": "콘택트렌즈 #8",
+      "actual": "일본 PIA㈜ (제조국 한국)",
+      "evidence_urls": [
+        "https://www.feliamo.jp/company.html"
+      ]
+    },
+    {
+      "name": "EVOLGEAR",
+      "ja_context": "홈트 #10",
+      "actual": "일본 ㈜NSS, 후쿠오카",
+      "evidence_urls": [
+        "https://evolgear.com/companyprofile.html"
+      ]
+    },
+    {
+      "name": "Anker·Eufy·SwitchBot·UGREEN·Neakasa·KingSmith(WalkingPad)·Xiaomi·Edifier",
+      "ja_context": "여러 카테고리",
+      "actual": "중국",
+      "evidence_urls": []
+    },
+    {
+      "name": "CHARLES & KEITH",
+      "ja_context": "가방 #3",
+      "actual": "싱가포르",
+      "evidence_urls": []
+    },
+    {
+      "name": "CuboAi",
+      "ja_context": "베이비 모니터 #5",
+      "actual": "대만",
+      "evidence_urls": []
+    }
+  ]
+}

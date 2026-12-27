@@ -1,12 +1,12 @@
 {
  "meta": {
   "source": "GenRank.com API v2 snapshot (data/catalog.json)",
-  "catalog_md5": "4b1363f8915479bfe2f89407f123724e",
+  "catalog_md5": "f04fae268343942ac80cb25d9ed23e97",
   "categories": 157,
   "rows": 3140,
   "ko": {
-   "edition": "2026-12-20",
-   "version": "7.2",
+   "edition": "2026-12-27",
+   "version": "7.3",
    "cadence": "주간"
   },
   "ja": {
@@ -15,18 +15,18 @@
    "cadence": "월간"
   },
   "method": "영문·숫자 토큰(3자 이상, 단위·일반어 제외) + 한글·가나·한자 별칭 사전 매칭. 별칭·토큰으로 확인되지 않으면 '표기 매칭 미확인'.",
-  "caveat": "ko 주간 v7.2 / ja 월간 v6.1 — 측정 주·버전이 달라 'TOP10 관측 여부 참고 비교'이며 순위 차 단정이 아님. TOP10 밖이라도 추천하지 않는다거나 품질이 낮다는 뜻이 아님."
+  "caveat": "ko 2026-12-27 주간 v7.3 / ja 2026-11-29 월간 v6.1 — 측정 주·버전이 달라 'TOP10 관측 여부 참고 비교'이며 순위 차 단정이 아님. TOP10 밖이라도 추천하지 않는다거나 품질이 낮다는 뜻이 아님."
  },
  "r1": {
   "total": 157,
-  "match": 13,
-  "mismatch": 144,
-  "mismatch_pct": 91.7
+  "match": 12,
+  "mismatch": 145,
+  "mismatch_pct": 92.4
  },
  "top10": {
   "avg_matched": 1.45,
-  "zero_categories": 74,
-  "zero_pct": 47.1
+  "zero_categories": 72,
+  "zero_pct": 45.9
  },
  "ja_only": {
   "categories": 150,
@@ -37,13 +37,13 @@
    "key": "products-beauty",
    "name_ko": "뷰티 및 퍼스널케어",
    "name_ja": "コスメ・美容",
-   "ko1": "Aestura",
-   "ko1_score": 315.8,
+   "ko1": "올리브영",
+   "ko1_score": 444.9,
    "ja1": "キャンメイク",
    "ja1_score": 334.4,
-   "ko1_url": "https://www.genrank.com/ko-kr/e/aestura-2",
+   "ko1_url": "https://www.genrank.com/ko-kr/e/%EC%98%AC%EB%A6%AC%EB%B8%8C%EC%98%81",
    "ja1_url": "https://www.genrank.com/ja-jp/e/%E3%82%AD%E3%83%A3%E3%83%B3%E3%83%A1%E3%82%A4%E3%82%AF",
-   "ko_brands": 7425,
+   "ko_brands": 8760,
    "ja_brands": 1688,
    "ko_url": "https://www.genrank.com/ko-kr/c/products-beauty",
    "ja_url": "https://www.genrank.com/ja-jp/c/products-beauty",
@@ -54,12 +54,12 @@
    "name_ko": "베이비 및 키즈",
    "name_ja": "ベビー・キッズ",
    "ko1": "탑텐키즈",
-   "ko1_score": 283.1,
+   "ko1_score": 280.9,
    "ja1": "UNIQLO",
    "ja1_score": 248.3,
    "ko1_url": "https://www.genrank.com/ko-kr/e/%ED%83%91%ED%85%90%ED%82%A4%EC%A6%88",
    "ja1_url": "https://www.genrank.com/ja-jp/e/uniqlo-2",
-   "ko_brands": 5491,
+   "ko_brands": 5455,
    "ja_brands": 1063,
    "ko_url": "https://www.genrank.com/ko-kr/c/products-baby",
    "ja_url": "https://www.genrank.com/ja-jp/c/products-baby",
@@ -70,12 +70,12 @@
    "name_ko": "건강 및 웰빙 제품",
    "name_ja": "ヘルスケア・健康用品",
    "ko1": "상쾌환",
-   "ko1_score": 156.9,
+   "ko1_score": 165.9,
    "ja1": "DHC",
    "ja1_score": 136.4,
    "ko1_url": "https://www.genrank.com/ko-kr/e/%EC%83%81%EC%BE%8C%ED%99%98",
    "ja1_url": "https://www.genrank.com/ja-jp/e/dhc-2",
-   "ko_brands": 2614,
+   "ko_brands": 2608,
    "ja_brands": 694,
    "ko_url": "https://www.genrank.com/ko-kr/c/products-health",
    "ja_url": "https://www.genrank.com/ja-jp/c/products-health",
@@ -86,12 +86,12 @@
    "name_ko": "스낵 및 과자",
    "name_ja": "スナック・お菓子",
    "ko1": "빈츠",
-   "ko1_score": 73.9,
+   "ko1_score": 77.9,
    "ja1": "亀田製菓 ハッピーターン",
    "ja1_score": 67.1,
    "ko1_url": "https://www.genrank.com/ko-kr/e/%EB%B9%88%EC%B8%A0",
    "ja1_url": "https://www.genrank.com/ja-jp/e/%E4%BA%80%E7%94%B0%E8%A3%BD%E8%8F%93-%E3%83%8F%E3%83%83%E3%83%94%E3%83%BC%E3%82%BF%E3%83%BC%E3%83%B3",
-   "ko_brands": 721,
+   "ko_brands": 712,
    "ja_brands": 118,
    "ko_url": "https://www.genrank.com/ko-kr/c/products-food-snacks",
    "ja_url": "https://www.genrank.com/ja-jp/c/products-food-snacks",
@@ -102,12 +102,12 @@
    "name_ko": "배스 및 바디케어",
    "name_ja": "ボディケア・入浴剤",
    "ko1": "일리윤 세라마이드 아토 로션",
-   "ko1_score": 124.9,
+   "ko1_score": 125.1,
    "ja1": "ロクシタン",
    "ja1_score": 73.1,
    "ko1_url": "https://www.genrank.com/ko-kr/e/%EC%9D%BC%EB%A6%AC%EC%9C%A4-%EC%84%B8%EB%9D%BC%EB%A7%88%EC%9D%B4%EB%93%9C-%EC%95%84%ED%86%A0-%EB%A1%9C%EC%85%98",
    "ja1_url": "https://www.genrank.com/ja-jp/e/%E3%83%AD%E3%82%AF%E3%82%B7%E3%82%BF%E3%83%B3",
-   "ko_brands": 562,
+   "ko_brands": 561,
    "ja_brands": 136,
    "ko_url": "https://www.genrank.com/ko-kr/c/products-beauty-bath",
    "ja_url": "https://www.genrank.com/ja-jp/c/products-beauty-bath",
@@ -160,69 +160,69 @@
  ],
  "gainers_top": [
   {
-   "key": "products-sports-running",
-   "name_ko": "러닝화 및 러닝 장비",
-   "cat_url": "https://berserksts787-pixel.github.io/yeokjeon-receipt/c/products-sports-running.html",
-   "genrank_url": "https://www.genrank.com/ko-kr/c/products-sports-running",
-   "item": "아디다스 아디제로 드롭셋 프로",
-   "slug": "아디다스-아디제로-드롭셋-프로",
-   "rank": 9,
-   "prev": 132,
-   "gain": 123,
-   "score": 61.9,
-   "brand_url": "https://www.genrank.com/ko-kr/e/%EC%95%84%EB%94%94%EB%8B%A4%EC%8A%A4-%EC%95%84%EB%94%94%EC%A0%9C%EB%A1%9C-%EB%93%9C%EB%A1%AD%EC%85%8B-%ED%94%84%EB%A1%9C"
+   "key": "products-sports-winter",
+   "name_ko": "스키 및 스노보드 장비",
+   "cat_url": "https://berserksts787-pixel.github.io/yeokjeon-receipt/c/products-sports-winter.html",
+   "genrank_url": "https://www.genrank.com/ko-kr/c/products-sports-winter",
+   "item": "POC",
+   "slug": "poc-sports-eyewear-brand",
+   "rank": 8,
+   "prev": 276,
+   "gain": 268,
+   "score": 58.6,
+   "brand_url": "https://www.genrank.com/ko-kr/e/poc-sports-eyewear-brand"
   },
   {
-   "key": "products-beauty-masks",
-   "name_ko": "마스크팩",
-   "cat_url": "https://berserksts787-pixel.github.io/yeokjeon-receipt/c/products-beauty-masks.html",
-   "genrank_url": "https://www.genrank.com/ko-kr/c/products-beauty-masks",
-   "item": "메디힐 마데카소사이드 에센셜 마스크",
-   "slug": "메디힐-마데카소사이드-에센셜-마스크",
-   "rank": 10,
-   "prev": 41,
-   "gain": 31,
-   "score": 24.1,
-   "brand_url": "https://www.genrank.com/ko-kr/e/%EB%A9%94%EB%94%94%ED%9E%90-%EB%A7%88%EB%8D%B0%EC%B9%B4%EC%86%8C%EC%82%AC%EC%9D%B4%EB%93%9C-%EC%97%90%EC%84%BC%EC%85%9C-%EB%A7%88%EC%8A%A4%ED%81%AC"
+   "key": "products-health-contacts",
+   "name_ko": "콘택트렌즈",
+   "cat_url": "https://berserksts787-pixel.github.io/yeokjeon-receipt/c/products-health-contacts.html",
+   "genrank_url": "https://www.genrank.com/ko-kr/c/products-health-contacts",
+   "item": "아큐브 오아시스 MAX 멀티포컬",
+   "slug": "아큐브-오아시스-max-멀티포컬",
+   "rank": 6,
+   "prev": 107,
+   "gain": 101,
+   "score": 63.3,
+   "brand_url": "https://www.genrank.com/ko-kr/e/%EC%95%84%ED%81%90%EB%B8%8C-%EC%98%A4%EC%95%84%EC%8B%9C%EC%8A%A4-max-%EB%A9%80%ED%8B%B0%ED%8F%AC%EC%BB%AC"
   },
   {
-   "key": "products-pets-small-pets",
-   "name_ko": "조류, 어류 및 소동물 용품",
-   "cat_url": "https://berserksts787-pixel.github.io/yeokjeon-receipt/c/products-pets-small-pets.html",
-   "genrank_url": "https://www.genrank.com/ko-kr/c/products-pets-small-pets",
-   "item": "QQ 아쿠아 BC-800",
-   "slug": "qq-아쿠아-bc-800",
-   "rank": 9,
-   "prev": 39,
-   "gain": 30,
-   "score": 26.7,
-   "brand_url": "https://www.genrank.com/ko-kr/e/qq-%EC%95%84%EC%BF%A0%EC%95%84-bc-800"
-  },
-  {
-   "key": "products-beauty-oral",
-   "name_ko": "구강 케어",
-   "cat_url": "https://berserksts787-pixel.github.io/yeokjeon-receipt/c/products-beauty-oral.html",
-   "genrank_url": "https://www.genrank.com/ko-kr/c/products-beauty-oral",
-   "item": "리스테린",
-   "slug": "리스테린",
-   "rank": 10,
-   "prev": 35,
-   "gain": 25,
-   "score": 27.3,
-   "brand_url": "https://www.genrank.com/ko-kr/e/%EB%A6%AC%EC%8A%A4%ED%85%8C%EB%A6%B0"
-  },
-  {
-   "key": "products-electronics-tvs",
-   "name_ko": "TV 및 디스플레이",
-   "cat_url": "https://berserksts787-pixel.github.io/yeokjeon-receipt/c/products-electronics-tvs.html",
-   "genrank_url": "https://www.genrank.com/ko-kr/c/products-electronics-tvs",
-   "item": "Dell UltraSharp U2725QE",
-   "slug": "dell-ultrasharp-u2725qe",
+   "key": "products-home-bath-fixtures",
+   "name_ko": "욕실 수전 및 샤워기",
+   "cat_url": "https://berserksts787-pixel.github.io/yeokjeon-receipt/c/products-home-bath-fixtures.html",
+   "genrank_url": "https://www.genrank.com/ko-kr/c/products-home-bath-fixtures",
+   "item": "에떼르노",
+   "slug": "에떼르노",
    "rank": 7,
-   "prev": 32,
-   "gain": 25,
-   "score": 19.7,
-   "brand_url": "https://www.genrank.com/ko-kr/e/dell-ultrasharp-u2725qe"
+   "prev": 86,
+   "gain": 79,
+   "score": 33.6,
+   "brand_url": "https://www.genrank.com/ko-kr/e/%EC%97%90%EB%96%BC%EB%A5%B4%EB%85%B8"
+  },
+  {
+   "key": "products-fashion-suits",
+   "name_ko": "정장 및 와이셔츠",
+   "cat_url": "https://berserksts787-pixel.github.io/yeokjeon-receipt/c/products-fashion-suits.html",
+   "genrank_url": "https://www.genrank.com/ko-kr/c/products-fashion-suits",
+   "item": "서울시 취업날개 서비스",
+   "slug": "서울시-취업날개-서비스",
+   "rank": 7,
+   "prev": 80,
+   "gain": 73,
+   "score": 71.8,
+   "brand_url": "https://www.genrank.com/ko-kr/e/%EC%84%9C%EC%9A%B8%EC%8B%9C-%EC%B7%A8%EC%97%85%EB%82%A0%EA%B0%9C-%EC%84%9C%EB%B9%84%EC%8A%A4"
+  },
+  {
+   "key": "products-vehicles-tires",
+   "name_ko": "타이어 및 휠",
+   "cat_url": "https://berserksts787-pixel.github.io/yeokjeon-receipt/c/products-vehicles-tires.html",
+   "genrank_url": "https://www.genrank.com/ko-kr/c/products-vehicles-tires",
+   "item": "콘티넨탈 올시즌콘택트 2",
+   "slug": "콘티넨탈-올시즌콘택트-2",
+   "rank": 9,
+   "prev": 42,
+   "gain": 33,
+   "score": 59.8,
+   "brand_url": "https://www.genrank.com/ko-kr/e/%EC%BD%98%ED%8B%B0%EB%84%A8%ED%83%88-%EC%98%AC%EC%8B%9C%EC%A6%8C%EC%BD%98%ED%83%9D%ED%8A%B8-2"
   }
  ],
  "one_sided_brands": {
@@ -252,18 +252,6 @@
     ]
    },
    {
-    "key": "torriden",
-    "label": "Torriden",
-    "count": 7,
-    "categories": [
-     "남성 화장품",
-     "립 메이크업",
-     "마스크팩",
-     "뷰티 및 퍼스널케어",
-     "세럼 및 앰플"
-    ]
-   },
-   {
     "key": "aestura",
     "label": "Aestura",
     "count": 5,
@@ -285,6 +273,18 @@
      "뷰티 및 퍼스널케어",
      "스킨케어",
      "크림 및 로션"
+    ]
+   },
+   {
+    "key": "northface",
+    "label": "The North Face",
+    "count": 5,
+    "categories": [
+     "아우터 및 재킷",
+     "유아동 의류",
+     "전자책 리더기",
+     "패션 및 의류",
+     "핸드백 및 지갑"
     ]
    }
   ],
@@ -358,7 +358,7 @@
    "ko1": {
     "name": "정샘물 에센셜 스킨 누더 쿠션",
     "slug": "정샘물-에센셜-스킨-누더-쿠션",
-    "score": 83.1,
+    "score": 88.0,
     "prev": 1,
     "move": "유지"
    },
@@ -385,6 +385,7 @@
     "hera",
     "makeup",
     "natural",
+    "setting",
     "skinfood",
     "tight"
    ],
@@ -403,9 +404,9 @@
    "ko1": {
     "name": "데싱디바",
     "slug": "데싱디바",
-    "score": 73.9,
-    "prev": 2,
-    "move": "▲1"
+    "score": 79.8,
+    "prev": 1,
+    "move": "유지"
    },
    "ja1": {
     "name": "ohora",
@@ -436,12 +437,12 @@
    ]
   },
   "products-beauty-toner": {
-   "match": 3,
+   "match": 2,
    "r1Match": false,
    "ko1": {
     "name": "토니모리 원더 세라마이드 모찌 토너",
     "slug": "토니모리-원더-세라마이드-모찌-토너",
-    "score": 69.7,
+    "score": 71.5,
     "prev": 1,
     "move": "유지"
    },
@@ -470,6 +471,7 @@
    "jaUnmatchedKeys": [
     "curel",
     "garmin",
+    "medicube",
     "muji",
     "naturie"
    ]
@@ -480,9 +482,9 @@
    "ko1": {
     "name": "모로칸오일 트리트먼트 오리지널",
     "slug": "모로칸오일-트리트먼트-오리지널",
-    "score": 57.8,
-    "prev": 2,
-    "move": "▲1"
+    "score": 54.9,
+    "prev": 1,
+    "move": "유지"
    },
    "ja1": {
     "name": "LIPPS マットハードワックス",
@@ -499,7 +501,9 @@
     ],
     "verified": true
    },
-   "koUnmatchedKeys": [],
+   "koUnmatchedKeys": [
+    "kundal"
+   ],
    "jaUnmatchedKeys": [
     "aujua",
     "hiritu",
@@ -514,7 +518,7 @@
    "ko1": {
     "name": "아이오페 레티놀 슈퍼 바운스 세럼",
     "slug": "아이오페-레티놀-슈퍼-바운스-세럼",
-    "score": 101.7,
+    "score": 114.3,
     "prev": 1,
     "move": "유지"
    },
@@ -557,7 +561,7 @@
    "ko1": {
     "name": "토니모리 - 퍼펙트립스 쇼킹립",
     "slug": "토니모리-퍼펙트립스-쇼킹립",
-    "score": 94.6,
+    "score": 85.3,
     "prev": 1,
     "move": "유지"
    },
@@ -579,10 +583,10 @@
    "koUnmatchedKeys": [
     "etude",
     "hera",
+    "laneige",
     "peripera",
     "romand",
-    "tonymoly",
-    "torriden"
+    "tonymoly"
    ],
    "jaUnmatchedKeys": [
     "canmake",
@@ -600,9 +604,9 @@
    "ko1": {
     "name": "라운드랩 자작나무 수분 선크림",
     "slug": "라운드랩-자작나무-수분-선크림",
-    "score": 143.2,
-    "prev": 3,
-    "move": "▲2"
+    "score": 164.3,
+    "prev": 1,
+    "move": "유지"
    },
    "ja1": {
     "name": "キュレル 潤浸保湿 スキンリペアUVセラム",
@@ -635,12 +639,12 @@
    ]
   },
   "products-beauty-fragrance": {
-   "match": 2,
+   "match": 3,
    "r1Match": false,
    "ko1": {
     "name": "Byredo Blanche",
     "slug": "byredo-blanche",
-    "score": 109.7,
+    "score": 124.7,
     "prev": 1,
     "move": "유지"
    },
@@ -664,11 +668,12 @@
     "bleu",
     "chanel",
     "ford",
+    "labo",
     "malone",
     "rouge",
     "sage",
     "salt",
-    "sauvage",
+    "santal",
     "sea",
     "tobacco",
     "tom",
@@ -678,7 +683,6 @@
    "jaUnmatchedKeys": [
     "aqua",
     "aux",
-    "dior",
     "paradis",
     "savon",
     "shiro"
@@ -690,7 +694,7 @@
    "ko1": {
     "name": "Canon EOS R50",
     "slug": "canon-eos-r50-2",
-    "score": 197.2,
+    "score": 185.8,
     "prev": 1,
     "move": "유지"
    },
@@ -726,9 +730,9 @@
    "match": 2,
    "r1Match": false,
    "ko1": {
-    "name": "셀린느",
-    "slug": "셀린느",
-    "score": 117.3,
+    "name": "루이 비통",
+    "slug": "루이-비통",
+    "score": 120.9,
     "prev": 2,
     "move": "▲1"
    },
@@ -770,7 +774,7 @@
    "ko1": {
     "name": "빈츠",
     "slug": "빈츠",
-    "score": 73.9,
+    "score": 77.9,
     "prev": 1,
     "move": "유지"
    },
@@ -791,8 +795,10 @@
     "verified": true
    },
    "koUnmatchedKeys": [
+    "doctor",
     "orion",
-    "pocachip"
+    "pocachip",
+    "you"
    ],
    "jaUnmatchedKeys": [
     "beyond",
@@ -806,7 +812,7 @@
    "ko1": {
     "name": "스타벅스",
     "slug": "스타벅스",
-    "score": 95.4,
+    "score": 79.2,
     "prev": 1,
     "move": "유지"
    },
@@ -825,9 +831,7 @@
     ],
     "verified": true
    },
-   "koUnmatchedKeys": [
-    "illy"
-   ],
+   "koUnmatchedKeys": [],
    "jaUnmatchedKeys": [
     "agf"
    ]
@@ -838,7 +842,7 @@
    "ko1": {
     "name": "정관장 (KGC인삼공사 브랜드)",
     "slug": "정관장-kgc인삼공사-브랜드",
-    "score": 95.3,
+    "score": 89.4,
     "prev": 1,
     "move": "유지"
    },
@@ -861,10 +865,8 @@
     "extension",
     "kgc",
     "life",
-    "mark",
     "omega",
-    "usp",
-    "verified"
+    "thorne"
    ],
    "jaUnmatchedKeys": [
     "dhc",
@@ -880,7 +882,7 @@
    "ko1": {
     "name": "Sanrio characters",
     "slug": "sanrio-characters",
-    "score": 95.3,
+    "score": 100.1,
     "prev": 1,
     "move": "유지"
    },
@@ -922,11 +924,11 @@
   },
   "products-baby-educational-toys": {
    "match": 3,
-   "r1Match": false,
+   "r1Match": true,
    "ko1": {
-    "name": "마그네타일 (Magna-Tiles)",
-    "slug": "마그네타일-magna-tiles",
-    "score": 77.0,
+    "name": "맥포머스",
+    "slug": "맥포머스",
+    "score": 87.0,
     "prev": 2,
     "move": "▲1"
    },
@@ -948,13 +950,12 @@
    "koUnmatchedKeys": [
     "botley",
     "circuits",
+    "connetix",
     "cubetto",
-    "kit",
+    "dash",
     "magna",
     "mbot2",
-    "osmo",
     "snap",
-    "starter",
     "tiles"
    ],
    "jaUnmatchedKeys": [
@@ -973,7 +974,7 @@
    "ko1": {
     "name": "하기스",
     "slug": "하기스",
-    "score": 207.8,
+    "score": 216.5,
     "prev": 1,
     "move": "유지"
    },
@@ -1008,7 +1009,7 @@
    "ko1": {
     "name": "Philips Sonicare",
     "slug": "philips-sonicare",
-    "score": 88.2,
+    "score": 94.0,
     "prev": 1,
     "move": "유지"
    },
@@ -1028,9 +1029,7 @@
     "verified": true
    },
    "koUnmatchedKeys": [
-    "kundal",
     "listerine",
-    "oor",
     "oralb",
     "sensodyne"
    ],
@@ -1047,11 +1046,11 @@
    "match": 0,
    "r1Match": false,
    "ko1": {
-    "name": "우르오스",
-    "slug": "우르오스",
-    "score": 69.6,
-    "prev": 1,
-    "move": "유지"
+    "name": "닥터지 레드 블레미쉬 올인원 플루이드",
+    "slug": "닥터지-레드-블레미쉬-올인원-플루이드",
+    "score": 70.7,
+    "prev": 2,
+    "move": "▲1"
    },
    "ja1": {
     "name": "資生堂MEN",
@@ -1089,7 +1088,7 @@
    "ko1": {
     "name": "라로슈포제 시카플라스트 밤 B5+",
     "slug": "라로슈포제-시카플라스트-밤-b5",
-    "score": 109.4,
+    "score": 108.9,
     "prev": 1,
     "move": "유지"
    },
@@ -1131,7 +1130,7 @@
    "ko1": {
     "name": "라보에이치 두피강화 샴푸",
     "slug": "라보에이치-두피강화-샴푸",
-    "score": 111.2,
+    "score": 111.4,
     "prev": 1,
     "move": "유지"
    },
@@ -1164,7 +1163,7 @@
    "ko1": {
     "name": "비플레인 녹두 모공 클레이 팩",
     "slug": "비플레인-녹두-모공-클레이-팩",
-    "score": 72.1,
+    "score": 70.5,
     "prev": 1,
     "move": "유지"
    },
@@ -1198,11 +1197,11 @@
    "match": 0,
    "r1Match": false,
    "ko1": {
-    "name": "Romand",
-    "slug": "romand",
-    "score": 138.4,
-    "prev": 1,
-    "move": "유지"
+    "name": "클리오",
+    "slug": "클리오",
+    "score": 146.7,
+    "prev": 2,
+    "move": "▲1"
    },
    "ja1": {
     "name": "ディオール",
@@ -1224,10 +1223,10 @@
     "cosmetics",
     "etude",
     "missha",
-    "oliveyoung",
     "peripera",
     "romand",
-    "saem"
+    "saem",
+    "wakemake"
    ],
    "jaUnmatchedKeys": [
     "canmake",
@@ -1243,14 +1242,14 @@
    ]
   },
   "products-beauty-grooming": {
-   "match": 5,
+   "match": 6,
    "r1Match": true,
    "ko1": {
     "name": "Gillette",
     "slug": "gillette-2",
-    "score": 77.5,
-    "prev": 2,
-    "move": "▲1"
+    "score": 78.3,
+    "prev": 1,
+    "move": "유지"
    },
    "ja1": {
     "name": "Gillette",
@@ -1258,12 +1257,13 @@
     "score": 95.0
    },
    "jaOnly": {
-    "rank": 2,
-    "name": "Schick",
-    "slug": "schick-2",
-    "score": 66.4,
+    "rank": 6,
+    "name": "Ulike Air 10 Max UI20S",
+    "slug": "ulike-air-10-max-ui20s",
+    "score": 49.5,
     "keys": [
-     "schick"
+     "ui20s",
+     "ulike"
     ],
     "verified": true
    },
@@ -1275,7 +1275,6 @@
    "jaUnmatchedKeys": [
     "miray",
     "mytrex",
-    "schick",
     "ui20s",
     "ulike"
    ]
@@ -1286,7 +1285,7 @@
    "ko1": {
     "name": "일리윤 세라마이드 아토 로션",
     "slug": "일리윤-세라마이드-아토-로션",
-    "score": 124.9,
+    "score": 125.1,
     "prev": 1,
     "move": "유지"
    },
@@ -1321,7 +1320,7 @@
    "ko1": {
     "name": "Medicube AGE-R 부스터 프로",
     "slug": "medicube-age-r-부스터-프로",
-    "score": 75.7,
+    "score": 94.1,
     "prev": 1,
     "move": "유지"
    },
@@ -1362,11 +1361,11 @@
    "match": 0,
    "r1Match": false,
    "ko1": {
-    "name": "Aestura",
-    "slug": "aestura-2",
-    "score": 315.8,
-    "prev": 1,
-    "move": "유지"
+    "name": "올리브영",
+    "slug": "올리브영",
+    "score": 444.9,
+    "prev": 3,
+    "move": "▲2"
    },
    "ja1": {
     "name": "キャンメイク",
@@ -1386,11 +1385,9 @@
    "koUnmatchedKeys": [
     "aestura",
     "illiyoon",
-    "laroche",
     "oliveyoung",
     "romand",
-    "roundlab",
-    "torriden"
+    "roundlab"
    ],
    "jaUnmatchedKeys": [
     "canmake",
@@ -1410,7 +1407,7 @@
    "ko1": {
     "name": "시크릿데이 (생리대 브랜드)",
     "slug": "시크릿데이-생리대-브랜드",
-    "score": 97.6,
+    "score": 101.9,
     "prev": 1,
     "move": "유지"
    },
@@ -1440,7 +1437,7 @@
    "ko1": {
     "name": "Aestura",
     "slug": "aestura-2",
-    "score": 125.7,
+    "score": 120.6,
     "prev": 1,
     "move": "유지"
    },
@@ -1464,8 +1461,6 @@
     "anua",
     "illiyoon",
     "iope",
-    "posay",
-    "roche",
     "roundlab",
     "sulwhasoo",
     "torriden"
@@ -1484,7 +1479,7 @@
    "ko1": {
     "name": "에뛰드 컬픽스 마스카라",
     "slug": "에뛰드-컬픽스-마스카라",
-    "score": 138.5,
+    "score": 148.9,
     "prev": 1,
     "move": "유지"
    },
@@ -1508,7 +1503,6 @@
     "dejavu",
     "etude",
     "innisfree",
-    "peripera",
     "sharp",
     "wakemake"
    ],
@@ -1528,7 +1522,7 @@
    "ko1": {
     "name": "바이탈뷰티",
     "slug": "바이탈뷰티",
-    "score": 61.9,
+    "score": 66.8,
     "prev": 1,
     "move": "유지"
    },
@@ -1565,7 +1559,7 @@
    "ko1": {
     "name": "Aestura Atobarrier 365 Cream",
     "slug": "aestura-atobarrier-365-cream-2",
-    "score": 171.6,
+    "score": 179.4,
     "prev": 1,
     "move": "유지"
    },
@@ -1590,7 +1584,6 @@
     "illiyoon",
     "laroche",
     "sulwhasoo",
-    "tonymoly",
     "torriden"
    ],
    "jaUnmatchedKeys": [
@@ -1604,7 +1597,7 @@
    "ko1": {
     "name": "바이오더마 센시비오 H2O",
     "slug": "바이오더마-센시비오-h2o",
-    "score": 92.5,
+    "score": 93.1,
     "prev": 1,
     "move": "유지"
    },
@@ -1642,12 +1635,12 @@
    ]
   },
   "products-fashion-golfwear": {
-   "match": 2,
+   "match": 3,
    "r1Match": false,
    "ko1": {
     "name": "말본골프",
     "slug": "말본골프",
-    "score": 248.7,
+    "score": 249.0,
     "prev": 1,
     "move": "유지"
    },
@@ -1669,7 +1662,6 @@
    },
    "koUnmatchedKeys": [
     "callaway",
-    "ping",
     "pxg",
     "titleist"
    ],
@@ -1689,7 +1681,7 @@
    "ko1": {
     "name": "Oakley",
     "slug": "oakley-2",
-    "score": 238.9,
+    "score": 247.7,
     "prev": 1,
     "move": "유지"
    },
@@ -1736,7 +1728,7 @@
    "ko1": {
     "name": "세이코",
     "slug": "세이코",
-    "score": 238.4,
+    "score": 256.9,
     "prev": 1,
     "move": "유지"
    },
@@ -1773,7 +1765,7 @@
    "ko1": {
     "name": "락포트 (Rockport)",
     "slug": "락포트-rockport",
-    "score": 86.4,
+    "score": 88.5,
     "prev": 1,
     "move": "유지"
    },
@@ -1794,6 +1786,7 @@
    },
    "koUnmatchedKeys": [
     "adidas",
+    "asics",
     "balance",
     "bondi",
     "foam",
@@ -1816,12 +1809,12 @@
    ]
   },
   "products-fashion-outerwear": {
-   "match": 3,
+   "match": 4,
    "r1Match": false,
    "ko1": {
     "name": "노스페이스",
     "slug": "노스페이스",
-    "score": 234.9,
+    "score": 235.7,
     "prev": 1,
     "move": "유지"
    },
@@ -1831,24 +1824,22 @@
     "score": 237.3
    },
    "jaOnly": {
-    "rank": 2,
-    "name": "モンベル",
-    "slug": "モンベル",
-    "score": 180.4,
+    "rank": 3,
+    "name": "NANGA",
+    "slug": "nanga",
+    "score": 126.3,
     "keys": [
-     "montbell"
+     "nanga"
     ],
     "verified": true
    },
    "koUnmatchedKeys": [
     "blackyak",
-    "northface",
-    "spao"
+    "northface"
    ],
    "jaUnmatchedKeys": [
     "mackintosh",
     "mammut",
-    "montbell",
     "nanga"
    ]
   },
@@ -1856,9 +1847,9 @@
    "match": 3,
    "r1Match": false,
    "ko1": {
-    "name": "젝시믹스",
-    "slug": "젝시믹스",
-    "score": 277.6,
+    "name": "안다르",
+    "slug": "안다르",
+    "score": 278.9,
     "prev": 2,
     "move": "▲1"
    },
@@ -1900,7 +1891,7 @@
    "ko1": {
     "name": "유니클로",
     "slug": "유니클로",
-    "score": 254.3,
+    "score": 271.7,
     "prev": 1,
     "move": "유지"
    },
@@ -1920,8 +1911,8 @@
     "verified": true
    },
    "koUnmatchedKeys": [
-    "byc",
-    "spao"
+    "spao",
+    "vivien"
    ],
    "jaUnmatchedKeys": [
     "muji",
@@ -1934,7 +1925,7 @@
    "ko1": {
     "name": "지오지아",
     "slug": "지오지아",
-    "score": 214.8,
+    "score": 226.6,
     "prev": 1,
     "move": "유지"
    },
@@ -1971,7 +1962,7 @@
    "ko1": {
     "name": "Cartier",
     "slug": "cartier-2",
-    "score": 274.3,
+    "score": 267.8,
     "prev": 1,
     "move": "유지"
    },
@@ -2012,7 +2003,7 @@
    "ko1": {
     "name": "리바이스",
     "slug": "리바이스",
-    "score": 246.3,
+    "score": 258.5,
     "prev": 1,
     "move": "유지"
    },
@@ -2033,7 +2024,8 @@
    },
    "koUnmatchedKeys": [
     "heart",
-    "iron"
+    "iron",
+    "spao"
    ],
    "jaUnmatchedKeys": [
     "blue",
@@ -2050,7 +2042,7 @@
    "ko1": {
     "name": "아메리칸투어리스트",
     "slug": "아메리칸투어리스트",
-    "score": 146.9,
+    "score": 138.0,
     "prev": 1,
     "move": "유지"
    },
@@ -2092,7 +2084,7 @@
    "ko1": {
     "name": "유니클로",
     "slug": "유니클로",
-    "score": 342.0,
+    "score": 362.1,
     "prev": 1,
     "move": "유지"
    },
@@ -2130,7 +2122,7 @@
    "ko1": {
     "name": "유니클로",
     "slug": "유니클로",
-    "score": 1145.6,
+    "score": 1835.1,
     "prev": 1,
     "move": "유지"
    },
@@ -2150,8 +2142,9 @@
     "verified": true
    },
    "koUnmatchedKeys": [
-    "nike",
+    "gucci",
     "northface",
+    "prada",
     "spao"
    ],
    "jaUnmatchedKeys": [
@@ -2167,9 +2160,9 @@
    "ko1": {
     "name": "닥스",
     "slug": "닥스",
-    "score": 164.1,
-    "prev": 2,
-    "move": "▲1"
+    "score": 165.4,
+    "prev": 1,
+    "move": "유지"
    },
    "ja1": {
     "name": "ニューエラ",
@@ -2205,7 +2198,7 @@
    "ko1": {
     "name": "Samsung S95H OLED",
     "slug": "samsung-s95h-oled",
-    "score": 56.7,
+    "score": 49.0,
     "prev": 1,
     "move": "유지"
    },
@@ -2245,7 +2238,7 @@
    "ko1": {
     "name": "AMD Ryzen 7 9800X3D",
     "slug": "amd-ryzen-7-9800x3d-2",
-    "score": 86.4,
+    "score": 89.7,
     "prev": 1,
     "move": "유지"
    },
@@ -2281,11 +2274,11 @@
    "match": 5,
    "r1Match": false,
    "ko1": {
-    "name": "TP-Link Deco BE63",
-    "slug": "tp-link-deco-be63",
-    "score": 49.0,
-    "prev": 1,
-    "move": "유지"
+    "name": "ipTIME BE3600plus",
+    "slug": "iptime-be3600plus",
+    "score": 45.0,
+    "prev": 3,
+    "move": "▲2"
    },
    "ja1": {
     "name": "WSR-3000AX4L",
@@ -2304,8 +2297,8 @@
     "verified": true
    },
    "koUnmatchedKeys": [
-    "ax3000plus",
     "ax3000se",
+    "ax3004r",
     "be3600plus",
     "iptime",
     "re305",
@@ -2322,14 +2315,14 @@
    ]
   },
   "products-electronics-drones": {
-   "match": 4,
+   "match": 3,
    "r1Match": false,
    "ko1": {
     "name": "DJI Mini 5 Pro",
     "slug": "dji-mini-5-pro-2",
-    "score": 87.9,
-    "prev": 2,
-    "move": "▲1"
+    "score": 95.6,
+    "prev": 1,
+    "move": "유지"
    },
    "ja1": {
     "name": "DJI Osmo Action 6",
@@ -2347,6 +2340,7 @@
     "verified": true
    },
    "koUnmatchedKeys": [
+    "flip",
     "mavic"
    ],
    "jaUnmatchedKeys": [
@@ -2360,7 +2354,7 @@
    "ko1": {
     "name": "삼성 갤럭시 S26 울트라",
     "slug": "삼성-갤럭시-s26-울트라",
-    "score": 183.1,
+    "score": 180.1,
     "prev": 1,
     "move": "유지"
    },
@@ -2401,7 +2395,7 @@
    "ko1": {
     "name": "SmartThings",
     "slug": "smartthings-2",
-    "score": 90.0,
+    "score": 91.4,
     "prev": 1,
     "move": "유지"
    },
@@ -2441,13 +2435,13 @@
   },
   "products-electronics-speakers": {
    "match": 3,
-   "r1Match": true,
+   "r1Match": false,
    "ko1": {
-    "name": "JBL 플립 7",
-    "slug": "jbl-플립-7",
-    "score": 79.0,
-    "prev": 1,
-    "move": "유지"
+    "name": "오디오테크니카 AT-LP60X",
+    "slug": "오디오테크니카-at-lp60x",
+    "score": 82.9,
+    "prev": 2,
+    "move": "▲1"
    },
    "ja1": {
     "name": "JBL Flip 7",
@@ -2494,7 +2488,7 @@
    "ko1": {
     "name": "Apple AirPods Pro 3",
     "slug": "apple-airpods-pro-3-2",
-    "score": 143.1,
+    "score": 134.2,
     "prev": 1,
     "move": "유지"
    },
@@ -2518,12 +2512,16 @@
     "bose",
     "earbuds",
     "headphones",
+    "ht08",
+    "qcy",
     "quietcomfort",
     "sennheiser"
    ],
    "jaUnmatchedKeys": [
+    "anker",
     "bowers",
     "earfun",
+    "p31i",
     "p42i",
     "px7",
     "soundcore",
@@ -2531,12 +2529,12 @@
    ]
   },
   "products-electronics-wearables": {
-   "match": 6,
+   "match": 7,
    "r1Match": false,
    "ko1": {
     "name": "Samsung Galaxy Ring",
     "slug": "samsung-galaxy-ring-2",
-    "score": 80.5,
+    "score": 80.8,
     "prev": 1,
     "move": "유지"
    },
@@ -2546,12 +2544,12 @@
     "score": 103.5
    },
    "jaOnly": {
-    "rank": 2,
-    "name": "Oura Ring 5",
-    "slug": "oura-ring-5-3",
-    "score": 69.5,
+    "rank": 6,
+    "name": "RingConn Gen 3",
+    "slug": "ringconn-gen-3-3",
+    "score": 52.0,
     "keys": [
-     "oura"
+     "ringconn"
     ],
     "verified": true
    },
@@ -2561,19 +2559,18 @@
    ],
    "jaUnmatchedKeys": [
     "huawei",
-    "oura",
     "ringconn"
    ]
   },
   "products-electronics-storage": {
-   "match": 8,
+   "match": 7,
    "r1Match": false,
    "ko1": {
-    "name": "Synology DS225+",
-    "slug": "synology-ds225",
-    "score": 78.7,
-    "prev": 1,
-    "move": "유지"
+    "name": "삼성 T9",
+    "slug": "삼성-t9",
+    "score": 73.5,
+    "prev": 2,
+    "move": "▲1"
    },
    "ja1": {
     "name": "バッファロー",
@@ -2593,8 +2590,10 @@
     "verified": true
    },
    "koUnmatchedKeys": [
-    "lexar",
-    "silver",
+    "blue",
+    "hdd",
+    "passport",
+    "sn580",
     "sn850x"
    ],
    "jaUnmatchedKeys": [
@@ -2609,7 +2608,7 @@
    "ko1": {
     "name": "Canon EOS R50",
     "slug": "canon-eos-r50-2",
-    "score": 197.2,
+    "score": 185.8,
     "prev": 1,
     "move": "유지"
    },
@@ -2630,6 +2629,7 @@
     "verified": true
    },
    "koUnmatchedKeys": [
+    "a37",
     "airpods",
     "buds",
     "crema",
@@ -2655,7 +2655,7 @@
    "ko1": {
     "name": "CREMA Pebble",
     "slug": "crema-pebble",
-    "score": 142.8,
+    "score": 146.0,
     "prev": 1,
     "move": "유지"
    },
@@ -2680,9 +2680,7 @@
     "crema",
     "northface",
     "palette",
-    "paper",
-    "pebble",
-    "remarkable"
+    "pebble"
    ],
    "jaUnmatchedKeys": [
     "clara",
@@ -2693,12 +2691,12 @@
    ]
   },
   "products-electronics-power": {
-   "match": 2,
+   "match": 1,
    "r1Match": false,
    "ko1": {
-    "name": "삼성전자 20,000mAh 45W PD 배터리 (EB-P4520)",
-    "slug": "삼성전자-20-000mah-45w-pd-배터리-eb-p4520",
-    "score": 33.6,
+    "name": "삼성 EB-P3400",
+    "slug": "삼성-eb-p3400",
+    "score": 43.0,
     "prev": 2,
     "move": "▲1"
    },
@@ -2718,6 +2716,7 @@
     "verified": true
    },
    "koUnmatchedKeys": [
+    "bpd008bt",
     "bpd022",
     "nexode",
     "p3400",
@@ -2735,12 +2734,12 @@
    ]
   },
   "products-electronics-computers": {
-   "match": 4,
+   "match": 3,
    "r1Match": false,
    "ko1": {
     "name": "LG 그램",
     "slug": "lg-그램",
-    "score": 71.7,
+    "score": 76.0,
     "prev": 1,
     "move": "유지"
    },
@@ -2780,11 +2779,11 @@
    "match": 7,
    "r1Match": false,
    "ko1": {
-    "name": "Logitech MX Keys S",
-    "slug": "logitech-mx-keys-s-2",
-    "score": 99.6,
-    "prev": 1,
-    "move": "유지"
+    "name": "Lift",
+    "slug": "lift-2",
+    "score": 103.2,
+    "prev": 2,
+    "move": "▲1"
    },
    "ja1": {
     "name": "Logicool G Pro X Superlight 2",
@@ -2820,9 +2819,7 @@
     "keychron",
     "msi",
     "origins",
-    "razer",
-    "vigor",
-    "viper"
+    "vigor"
    ]
   },
   "products-electronics-projectors": {
@@ -2831,7 +2828,7 @@
    "ko1": {
     "name": "XGIMI MoGo 4",
     "slug": "xgimi-mogo-4",
-    "score": 99.6,
+    "score": 101.5,
     "prev": 1,
     "move": "유지"
    },
@@ -2851,17 +2848,14 @@
     "verified": true
    },
    "koUnmatchedKeys": [
-    "bravia",
+    "bikasu",
     "epiqvision",
     "epson",
     "fh02",
     "flex",
     "freestyle",
     "hu710pb",
-    "lx60hd",
-    "projector",
-    "vpl",
-    "xw6100es"
+    "lx60hd"
    ],
    "jaUnmatchedKeys": [
     "aladdin",
@@ -2877,9 +2871,9 @@
    "ko1": {
     "name": "캐논 SELPHY CP1500",
     "slug": "캐논-selphy-cp1500",
-    "score": 63.9,
-    "prev": 2,
-    "move": "▲1"
+    "score": 66.0,
+    "prev": 1,
+    "move": "유지"
    },
    "ja1": {
     "name": "エプソン",
@@ -2887,14 +2881,15 @@
     "score": 79.5
    },
    "jaOnly": {
-    "rank": 1,
-    "name": "エプソン",
-    "slug": "エプソン",
-    "score": 79.5,
+    "rank": 2,
+    "name": "ScanSnap iX2500",
+    "slug": "scansnap-ix2500",
+    "score": 73.5,
     "keys": [
-     "epson"
+     "ix2500",
+     "scansnap"
     ],
-    "verified": false
+    "verified": true
    },
    "koUnmatchedKeys": [
     "adobe",
@@ -2902,17 +2897,21 @@
     "instax",
     "scan"
    ],
-   "jaUnmatchedKeys": []
+   "jaUnmatchedKeys": [
+    "ix1300",
+    "ix2500",
+    "scansnap"
+   ]
   },
   "products-electronics-phone-accessories": {
    "match": 1,
    "r1Match": false,
    "ko1": {
-    "name": "케이스티파이",
-    "slug": "케이스티파이",
-    "score": 80.6,
-    "prev": 1,
-    "move": "유지"
+    "name": "슈피겐",
+    "slug": "슈피겐",
+    "score": 92.5,
+    "prev": 3,
+    "move": "▲2"
    },
    "ja1": {
     "name": "iFace",
@@ -2930,6 +2929,7 @@
     "verified": true
    },
    "koUnmatchedKeys": [
+    "arno",
     "clear"
    ],
    "jaUnmatchedKeys": [
@@ -2951,9 +2951,9 @@
    "ko1": {
     "name": "농심 신라면",
     "slug": "농심-신라면",
-    "score": 118.7,
-    "prev": 2,
-    "move": "▲1"
+    "score": 120.2,
+    "prev": 1,
+    "move": "유지"
    },
    "ja1": {
     "name": "ニチレイ 本格炒め炒飯®",
@@ -2980,14 +2980,14 @@
    ]
   },
   "products-food-beer": {
-   "match": 1,
+   "match": 2,
    "r1Match": false,
    "ko1": {
-    "name": "Guinness Draught",
-    "slug": "guinness-draught-2",
-    "score": 142.8,
-    "prev": 1,
-    "move": "유지"
+    "name": "아사히 슈퍼 드라이",
+    "slug": "아사히-슈퍼-드라이",
+    "score": 159.3,
+    "prev": 2,
+    "move": "▲1"
    },
    "ja1": {
     "name": "キリン 一番搾り",
@@ -2995,12 +2995,12 @@
     "score": 109.8
    },
    "jaOnly": {
-    "rank": 1,
-    "name": "キリン 一番搾り",
-    "slug": "キリン-一番搾り",
-    "score": 109.8,
+    "rank": 6,
+    "name": "COEDO",
+    "slug": "coedo",
+    "score": 74.9,
     "keys": [
-     "kirin"
+     "coedo"
     ],
     "verified": true
    },
@@ -3010,7 +3010,6 @@
    ],
    "jaUnmatchedKeys": [
     "coedo",
-    "kirin",
     "suntory"
    ]
   },
@@ -3020,7 +3019,7 @@
    "ko1": {
     "name": "삼다수",
     "slug": "삼다수",
-    "score": 172.6,
+    "score": 278.7,
     "prev": 1,
     "move": "유지"
    },
@@ -3054,9 +3053,9 @@
    "ko1": {
     "name": "청정원",
     "slug": "청정원",
-    "score": 88.4,
-    "prev": 3,
-    "move": "▲2"
+    "score": 91.5,
+    "prev": 1,
+    "move": "유지"
    },
    "ja1": {
     "name": "ハウス食品「バーモントカレー」",
@@ -3082,7 +3081,7 @@
    "ko1": {
     "name": "켈로그 프로틴 그래놀라 제로슈거",
     "slug": "켈로그-프로틴-그래놀라-제로슈거",
-    "score": 96.3,
+    "score": 99.6,
     "prev": 1,
     "move": "유지"
    },
@@ -3118,11 +3117,11 @@
    "match": 1,
    "r1Match": false,
    "ko1": {
-    "name": "노브랜드",
-    "slug": "노브랜드",
-    "score": 237.5,
-    "prev": 1,
-    "move": "유지"
+    "name": "삼다수",
+    "slug": "삼다수",
+    "score": 308.7,
+    "prev": 2,
+    "move": "▲1"
    },
    "ja1": {
     "name": "サントリー 角瓶",
@@ -3141,13 +3140,12 @@
    },
    "koUnmatchedKeys": [
     "dazs",
-    "draught",
-    "guinness",
+    "gs25",
     "haagen",
     "osulloc"
    ],
    "jaUnmatchedKeys": [
-    "asahi",
+    "godiva",
     "kirin",
     "suntory"
    ]
@@ -3158,7 +3156,7 @@
    "ko1": {
     "name": "Häagen-Dazs",
     "slug": "häagen-dazs",
-    "score": 142.1,
+    "score": 149.1,
     "prev": 1,
     "move": "유지"
    },
@@ -3194,7 +3192,7 @@
    "ko1": {
     "name": "몬스터 에너지 울트라",
     "slug": "몬스터-에너지-울트라",
-    "score": 163.6,
+    "score": 169.4,
     "prev": 1,
     "move": "유지"
    },
@@ -3232,7 +3230,7 @@
    "ko1": {
     "name": "몬테스 알파 카베르네 소비뇽",
     "slug": "몬테스-알파-카베르네-소비뇽",
-    "score": 71.0,
+    "score": 72.8,
     "prev": 1,
     "move": "유지"
    },
@@ -3263,11 +3261,11 @@
    "match": 1,
    "r1Match": false,
    "ko1": {
-    "name": "제임슨 스탠다드",
-    "slug": "제임슨-스탠다드",
-    "score": 136.7,
-    "prev": 1,
-    "move": "유지"
+    "name": "조니워커 블랙 라벨",
+    "slug": "조니워커-블랙-라벨",
+    "score": 144.9,
+    "prev": 2,
+    "move": "▲1"
    },
    "ja1": {
     "name": "サントリー 角瓶",
@@ -3299,7 +3297,7 @@
    "ko1": {
     "name": "서울우유 브랜드",
     "slug": "서울우유-브랜드",
-    "score": 119.3,
+    "score": 117.4,
     "prev": 1,
     "move": "유지"
    },
@@ -3325,7 +3323,7 @@
    "ko1": {
     "name": "Osulloc",
     "slug": "osulloc",
-    "score": 191.4,
+    "score": 206.8,
     "prev": 1,
     "move": "유지"
    },
@@ -3343,7 +3341,9 @@
     "verified": false
    },
    "koUnmatchedKeys": [
+    "fortnum",
     "harney",
+    "mason",
     "osulloc",
     "sons",
     "twg"
@@ -3356,7 +3356,7 @@
    "ko1": {
     "name": "Godiva",
     "slug": "godiva-2",
-    "score": 154.7,
+    "score": 146.2,
     "prev": 1,
     "move": "유지"
    },
@@ -3387,7 +3387,7 @@
    "ko1": {
     "name": "나랑드 사이다 제로",
     "slug": "나랑드-사이다-제로",
-    "score": 106.4,
+    "score": 131.1,
     "prev": 1,
     "move": "유지"
    },
@@ -3419,9 +3419,9 @@
    "match": 1,
    "r1Match": false,
    "ko1": {
-    "name": "한샘",
-    "slug": "한샘",
-    "score": 245.9,
+    "name": "이케아",
+    "slug": "이케아",
+    "score": 248.4,
     "prev": 2,
     "move": "▲1"
    },
@@ -3462,7 +3462,7 @@
    "ko1": {
     "name": "Dexcom G7",
     "slug": "dexcom-g7-2",
-    "score": 98.5,
+    "score": 99.5,
     "prev": 1,
     "move": "유지"
    },
@@ -3484,8 +3484,8 @@
    "koUnmatchedKeys": [
     "braun",
     "dexcom",
-    "irt",
-    "irt6520",
+    "fit",
+    "irt6525ko",
     "s400",
     "xiaomi"
    ],
@@ -3499,7 +3499,7 @@
    "ko1": {
     "name": "상쾌환",
     "slug": "상쾌환",
-    "score": 156.9,
+    "score": 165.9,
     "prev": 1,
     "move": "유지"
    },
@@ -3527,6 +3527,7 @@
     "phonak",
     "signia",
     "starkey",
+    "thorne",
     "tylenol",
     "with"
    ],
@@ -3545,11 +3546,11 @@
    "match": 4,
    "r1Match": false,
    "ko1": {
-    "name": "Ping",
-    "slug": "ping-2",
-    "score": 82.0,
-    "prev": 1,
-    "move": "유지"
+    "name": "TaylorMade",
+    "slug": "taylormade-2",
+    "score": 88.2,
+    "prev": 2,
+    "move": "▲1"
    },
    "ja1": {
     "name": "キャロウェイ",
@@ -3570,6 +3571,7 @@
     "callaway",
     "g440",
     "qi4d",
+    "supersoft",
     "xxio"
    ],
    "jaUnmatchedKeys": [
@@ -3587,7 +3589,7 @@
    "ko1": {
     "name": "Leatherman Wave+",
     "slug": "leatherman-wave",
-    "score": 87.0,
+    "score": 86.5,
     "prev": 1,
     "move": "유지"
    },
@@ -3629,9 +3631,9 @@
    "ko1": {
     "name": "LG전자",
     "slug": "lg전자",
-    "score": 143.8,
-    "prev": 2,
-    "move": "▲1"
+    "score": 142.5,
+    "prev": 1,
+    "move": "유지"
    },
    "ja1": {
     "name": "パナソニック F-YEX120B",
@@ -3672,12 +3674,12 @@
    ]
   },
   "products-sports-team": {
-   "match": 0,
+   "match": 1,
    "r1Match": false,
    "ko1": {
     "name": "아디다스",
     "slug": "아디다스",
-    "score": 92.9,
+    "score": 97.5,
     "prev": 1,
     "move": "유지"
    },
@@ -3697,37 +3699,31 @@
     "verified": true
    },
    "koUnmatchedKeys": [
-    "a2000",
     "a2k",
     "adidas",
     "kbl",
     "nike",
+    "puma",
     "spf",
-    "wilson"
+    "star"
    ],
    "jaUnmatchedKeys": [
-    "asics",
     "ballistic",
-    "gelhoop",
-    "glide",
     "lyte",
     "mizuno",
     "netburner",
-    "nova",
     "rote",
-    "schick",
     "ssk",
-    "v17",
     "zett"
    ]
   },
   "products-home-grills": {
-   "match": 2,
+   "match": 1,
    "r1Match": false,
    "ko1": {
     "name": "웨버 (Weber)",
     "slug": "웨버-weber",
-    "score": 78.0,
+    "score": 89.6,
     "prev": 1,
     "move": "유지"
    },
@@ -3773,7 +3769,7 @@
    "ko1": {
     "name": "시마노",
     "slug": "시마노",
-    "score": 106.3,
+    "score": 106.4,
     "prev": 1,
     "move": "유지"
    },
@@ -3804,9 +3800,9 @@
    "ko1": {
     "name": "고려은단 '루테인 지아잔틴 아스타잔틴'",
     "slug": "고려은단-루테인-지아잔틴-아스타잔틴",
-    "score": 42.4,
-    "prev": 2,
-    "move": "▲1"
+    "score": 51.4,
+    "prev": 1,
+    "move": "유지"
    },
    "ja1": {
     "name": "ソフトサンティア",
@@ -3844,7 +3840,7 @@
    "ko1": {
     "name": "LG전자",
     "slug": "lg전자",
-    "score": 112.6,
+    "score": 106.2,
     "prev": 1,
     "move": "유지"
    },
@@ -3864,12 +3860,11 @@
     "verified": true
    },
    "koUnmatchedKeys": [
+    "ar06d1150hz",
     "bespoke",
+    "due4bgl1e",
     "dw80f71y1uew",
-    "miele",
-    "nz63dg403cfk",
     "queen",
-    "rt20farl3s9",
     "speed"
    ],
    "jaUnmatchedKeys": [
@@ -3889,7 +3884,7 @@
    "ko1": {
     "name": "Yonex",
     "slug": "yonex-2",
-    "score": 106.0,
+    "score": 102.0,
     "prev": 1,
     "move": "유지"
    },
@@ -3909,30 +3904,27 @@
     "verified": true
    },
    "koUnmatchedKeys": [
+    "ben",
     "clash",
-    "dbd",
-    "diamond",
-    "double",
-    "paddle",
-    "pickleball",
-    "six",
+    "johns",
+    "joola",
+    "perseus",
     "victor",
-    "wilson",
-    "zero"
+    "wilson"
    ],
    "jaUnmatchedKeys": [
     "swat"
    ]
   },
   "products-sports-running": {
-   "match": 5,
-   "r1Match": true,
+   "match": 6,
+   "r1Match": false,
    "ko1": {
-    "name": "아식스 노바블라스트5",
-    "slug": "아식스-노바블라스트5",
-    "score": 101.0,
-    "prev": 1,
-    "move": "유지"
+    "name": "나이키 페가수스 41",
+    "slug": "나이키-페가수스-41",
+    "score": 95.2,
+    "prev": 3,
+    "move": "▲2"
    },
    "ja1": {
     "name": "ASICS METASPEED SKY TOKYO",
@@ -3973,7 +3965,7 @@
    "ko1": {
     "name": "바디프랜드",
     "slug": "바디프랜드",
-    "score": 92.9,
+    "score": 97.7,
     "prev": 1,
     "move": "유지"
    },
@@ -3992,7 +3984,10 @@
     ],
     "verified": true
    },
-   "koUnmatchedKeys": [],
+   "koUnmatchedKeys": [
+    "a250",
+    "cmc"
+   ],
    "jaUnmatchedKeys": [
     "arboleaf",
     "ma121",
@@ -4010,7 +4005,7 @@
    "ko1": {
     "name": "템퍼",
     "slug": "템퍼",
-    "score": 144.4,
+    "score": 139.9,
     "prev": 1,
     "move": "유지"
    },
@@ -4054,7 +4049,7 @@
    "ko1": {
     "name": "Phonak",
     "slug": "phonak",
-    "score": 154.8,
+    "score": 152.1,
     "prev": 1,
     "move": "유지"
    },
@@ -4102,7 +4097,7 @@
    "ko1": {
     "name": "블루밍 안심세척 방수비데",
     "slug": "블루밍-안심세척-방수비데",
-    "score": 85.5,
+    "score": 79.7,
     "prev": 1,
     "move": "유지"
    },
@@ -4154,11 +4149,11 @@
    "match": 0,
    "r1Match": false,
    "ko1": {
-    "name": "자연퐁 스팀워시",
-    "slug": "자연퐁-스팀워시",
-    "score": 59.5,
-    "prev": 2,
-    "move": "▲1"
+    "name": "액츠 퍼펙트 실내건조",
+    "slug": "액츠-퍼펙트-실내건조",
+    "score": 55.7,
+    "prev": 3,
+    "move": "▲2"
    },
    "ja1": {
     "name": "アタック抗菌EX",
@@ -4177,26 +4172,21 @@
    },
    "koUnmatchedKeys": [
     "daiso",
-    "dishwasher",
-    "downy",
-    "frosch",
-    "green",
-    "lemon",
-    "tablets"
+    "downy"
    ],
    "jaUnmatchedKeys": [
     "ariel"
    ]
   },
   "products-home-appliances-small": {
-   "match": 0,
+   "match": 1,
    "r1Match": false,
    "ko1": {
-    "name": "미닉스 더 플렌더 PRO",
-    "slug": "미닉스-더-플렌더-pro",
-    "score": 71.8,
-    "prev": 1,
-    "move": "유지"
+    "name": "쿠쿠",
+    "slug": "쿠쿠",
+    "score": 78.8,
+    "prev": 2,
+    "move": "▲1"
    },
    "ja1": {
     "name": "パナソニック",
@@ -4221,7 +4211,6 @@
    "jaUnmatchedKeys": [
     "ac1000",
     "agt",
-    "balmuda",
     "d700",
     "g13b",
     "hm30",
@@ -4238,7 +4227,7 @@
    "ko1": {
     "name": "이케아",
     "slug": "이케아",
-    "score": 129.0,
+    "score": 129.4,
     "prev": 1,
     "move": "유지"
    },
@@ -4259,6 +4248,7 @@
    },
    "koUnmatchedKeys": [
     "daiso",
+    "hanssem",
     "ikea",
     "uppdatera"
    ],
@@ -4275,7 +4265,7 @@
    "ko1": {
     "name": "컴포럽 프리미엄 암막 수면안대",
     "slug": "컴포럽-프리미엄-암막-수면안대",
-    "score": 51.2,
+    "score": 56.7,
     "prev": 1,
     "move": "유지"
    },
@@ -4314,7 +4304,7 @@
    "ko1": {
     "name": "Catch Surf",
     "slug": "catch-surf",
-    "score": 80.9,
+    "score": 79.1,
     "prev": 1,
     "move": "유지"
    },
@@ -4336,6 +4326,7 @@
    "koUnmatchedKeys": [
     "aqua",
     "catch",
+    "cobra",
     "force",
     "hyperlite",
     "liquid",
@@ -4344,6 +4335,7 @@
     "red",
     "softech",
     "surf",
+    "swipe",
     "wavestorm"
    ],
    "jaUnmatchedKeys": [
@@ -4369,7 +4361,7 @@
    "ko1": {
     "name": "상쾌환",
     "slug": "상쾌환",
-    "score": 156.9,
+    "score": 165.9,
     "prev": 1,
     "move": "유지"
    },
@@ -4396,12 +4388,12 @@
    ]
   },
   "products-sports-winter": {
-   "match": 5,
+   "match": 4,
    "r1Match": false,
    "ko1": {
     "name": "Salomon",
     "slug": "salomon-2",
-    "score": 128.3,
+    "score": 150.5,
     "prev": 1,
     "move": "유지"
    },
@@ -4422,12 +4414,15 @@
    },
    "koUnmatchedKeys": [
     "capita",
+    "giro",
     "jones",
-    "sports",
-    "volkl"
+    "optics",
+    "poc",
+    "smith"
    ],
    "jaUnmatchedKeys": [
     "burton",
+    "ogasaka",
     "roxy",
     "volcom"
    ]
@@ -4436,9 +4431,9 @@
    "match": 3,
    "r1Match": false,
    "ko1": {
-    "name": "코베아",
-    "slug": "코베아",
-    "score": 210.9,
+    "name": "Salomon",
+    "slug": "salomon-2",
+    "score": 224.2,
     "prev": 2,
     "move": "▲1"
    },
@@ -4469,7 +4464,7 @@
     "daiwa",
     "mizuno",
     "montbell",
-    "shimano"
+    "snowpeak"
    ]
   },
   "products-health-sports-nutrition": {
@@ -4478,7 +4473,7 @@
    "ko1": {
     "name": "옵티멈 뉴트리션",
     "slug": "옵티멈-뉴트리션",
-    "score": 96.7,
+    "score": 97.6,
     "prev": 1,
     "move": "유지"
    },
@@ -4519,11 +4514,11 @@
    "match": 0,
    "r1Match": false,
    "ko1": {
-    "name": "오덴세",
-    "slug": "오덴세",
-    "score": 102.8,
-    "prev": 1,
-    "move": "유지"
+    "name": "코렐 (Corelle)",
+    "slug": "코렐-corelle",
+    "score": 110.9,
+    "prev": 2,
+    "move": "▲1"
    },
    "ja1": {
     "name": "イッタラ",
@@ -4542,7 +4537,7 @@
    },
    "koUnmatchedKeys": [
     "corelle",
-    "ikea",
+    "denby",
     "stanley"
    ],
    "jaUnmatchedKeys": [
@@ -4561,7 +4556,7 @@
    "ko1": {
     "name": "대림바스",
     "slug": "대림바스",
-    "score": 90.5,
+    "score": 148.4,
     "prev": 1,
     "move": "유지"
    },
@@ -4580,7 +4575,9 @@
     ],
     "verified": true
    },
-   "koUnmatchedKeys": [],
+   "koUnmatchedKeys": [
+    "kohler"
+   ],
    "jaUnmatchedKeys": [
     "hiho",
     "jsb023bw",
@@ -4598,7 +4595,7 @@
    "ko1": {
     "name": "타이레놀",
     "slug": "타이레놀",
-    "score": 109.3,
+    "score": 112.7,
     "prev": 1,
     "move": "유지"
    },
@@ -4631,7 +4628,7 @@
    "ko1": {
     "name": "Giant",
     "slug": "giant",
-    "score": 91.9,
+    "score": 88.0,
     "prev": 1,
     "move": "유지"
    },
@@ -4653,7 +4650,6 @@
    "koUnmatchedKeys": [
     "align",
     "bicycle",
-    "dahon",
     "helmet",
     "mips",
     "scr2",
@@ -4678,9 +4674,9 @@
    "ko1": {
     "name": "코웨이",
     "slug": "코웨이",
-    "score": 108.2,
-    "prev": 2,
-    "move": "▲1"
+    "score": 122.3,
+    "prev": 1,
+    "move": "유지"
    },
    "ja1": {
     "name": "エブリィフレシャス",
@@ -4718,7 +4714,7 @@
    "ko1": {
     "name": "LG 틔운 미니",
     "slug": "lg-틔운-미니",
-    "score": 89.3,
+    "score": 90.3,
     "prev": 1,
     "move": "유지"
    },
@@ -4738,6 +4734,7 @@
     "verified": true
    },
    "koUnmatchedKeys": [
+    "ars",
     "daiso",
     "fiskars"
    ],
@@ -4747,12 +4744,12 @@
    ]
   },
   "products-home-cookware": {
-   "match": 2,
+   "match": 1,
    "r1Match": false,
    "ko1": {
     "name": "노르딕웨어",
     "slug": "노르딕웨어",
-    "score": 75.0,
+    "score": 79.2,
     "prev": 1,
     "move": "유지"
    },
@@ -4762,12 +4759,12 @@
     "score": 64.0
    },
    "jaOnly": {
-    "rank": 7,
-    "name": "MISONO",
-    "slug": "misono",
-    "score": 40.4,
+    "rank": 4,
+    "name": "STAUB",
+    "slug": "staub",
+    "score": 56.0,
     "keys": [
-     "misono"
+     "staub"
     ],
     "verified": true
    },
@@ -4777,16 +4774,17 @@
    ],
    "jaUnmatchedKeys": [
     "evercook",
-    "misono"
+    "misono",
+    "staub"
    ]
   },
   "products-home-lighting": {
-   "match": 1,
+   "match": 2,
    "r1Match": false,
    "ko1": {
     "name": "필립스 휴",
     "slug": "필립스-휴",
-    "score": 76.7,
+    "score": 85.0,
     "prev": 1,
     "move": "유지"
    },
@@ -4796,13 +4794,12 @@
     "score": 95.0
    },
    "jaOnly": {
-    "rank": 1,
-    "name": "Louis Poulsen",
-    "slug": "louis-poulsen-2",
-    "score": 95.0,
+    "rank": 3,
+    "name": "LE KLINT",
+    "slug": "le-klint",
+    "score": 54.3,
     "keys": [
-     "louis",
-     "poulsen"
+     "klint"
     ],
     "verified": true
    },
@@ -4817,10 +4814,8 @@
     "cl1292a",
     "klint",
     "ld560",
-    "louis",
     "mindduo",
     "panasonic",
-    "poulsen",
     "studio",
     "yamagiwa"
    ]
@@ -4831,7 +4826,7 @@
    "ko1": {
     "name": "로보락 S10 MaxV Ultra",
     "slug": "로보락-s10-maxv-ultra",
-    "score": 66.9,
+    "score": 68.3,
     "prev": 1,
     "move": "유지"
    },
@@ -4856,10 +4851,8 @@
    "koUnmatchedKeys": [
     "dc10w",
     "dyson",
-    "f25",
     "maxv",
-    "panasonic",
-    "xiaomi"
+    "panasonic"
    ],
    "jaUnmatchedKeys": [
     "anker",
@@ -4890,7 +4883,7 @@
    "ko1": {
     "name": "알레르망",
     "slug": "알레르망",
-    "score": 188.4,
+    "score": 194.5,
     "prev": 1,
     "move": "유지"
    },
@@ -4923,7 +4916,7 @@
    "ko1": {
     "name": "코베아",
     "slug": "코베아",
-    "score": 200.1,
+    "score": 180.5,
     "prev": 1,
     "move": "유지"
    },
@@ -4943,6 +4936,8 @@
     "verified": true
    },
    "koUnmatchedKeys": [
+    "agnes",
+    "big",
     "hilleberg",
     "msr",
     "osprey"
@@ -4962,11 +4957,11 @@
    "match": 0,
    "r1Match": false,
    "ko1": {
-    "name": "Breville Barista Express",
-    "slug": "breville-barista-express",
-    "score": 109.4,
-    "prev": 1,
-    "move": "유지"
+    "name": "Breville Bambino Plus",
+    "slug": "breville-bambino-plus-2",
+    "score": 108.8,
+    "prev": 2,
+    "move": "▲1"
    },
    "ja1": {
     "name": "パナソニック NC-A58",
@@ -4986,7 +4981,6 @@
    },
    "koUnmatchedKeys": [
     "barista",
-    "bes878",
     "breville",
     "impress",
     "philips"
@@ -5012,7 +5006,7 @@
    "ko1": {
     "name": "ACUVUE OASYS 1-Day with HydraLuxe",
     "slug": "acuvue-oasys-1-day-with-hydraluxe",
-    "score": 126.2,
+    "score": 123.6,
     "prev": 1,
     "move": "유지"
    },
@@ -5034,7 +5028,10 @@
    "koUnmatchedKeys": [
     "acuvue",
     "astigmatism",
+    "coopervision",
     "hydraluxe",
+    "myday",
+    "toric",
     "with"
    ],
    "jaUnmatchedKeys": [
@@ -5049,7 +5046,7 @@
    "ko1": {
     "name": "헤이",
     "slug": "헤이",
-    "score": 110.3,
+    "score": 102.2,
     "prev": 1,
     "move": "유지"
    },
@@ -5073,7 +5070,6 @@
     "ilkwang",
     "lighting",
     "living",
-    "oimoo",
     "tounou"
    ],
    "jaUnmatchedKeys": [
@@ -5089,7 +5085,7 @@
    "ko1": {
     "name": "이케아",
     "slug": "이케아",
-    "score": 650.3,
+    "score": 663.9,
     "prev": 1,
     "move": "유지"
    },
@@ -5129,11 +5125,11 @@
    "match": 1,
    "r1Match": false,
    "ko1": {
-    "name": "이고진",
-    "slug": "이고진",
-    "score": 106.8,
-    "prev": 1,
-    "move": "유지"
+    "name": "멜킨스포츠",
+    "slug": "멜킨스포츠",
+    "score": 107.9,
+    "prev": 2,
+    "move": "▲1"
    },
    "ja1": {
     "name": "IROTEC",
@@ -5151,7 +5147,6 @@
     "verified": true
    },
    "koUnmatchedKeys": [
-    "eb620",
     "xiaomi"
    ],
    "jaUnmatchedKeys": [
@@ -5171,11 +5166,11 @@
    "match": 0,
    "r1Match": false,
    "ko1": {
-    "name": "크리넥스 코편한 티슈",
-    "slug": "크리넥스-코편한-티슈",
-    "score": 57.8,
-    "prev": 1,
-    "move": "유지"
+    "name": "노브랜드",
+    "slug": "노브랜드",
+    "score": 54.7,
+    "prev": 3,
+    "move": "▲2"
    },
    "ja1": {
     "name": "エリエール 超吸収キッチンタオル",
@@ -5198,12 +5193,12 @@
    ]
   },
   "products-pets-dog-food": {
-   "match": 2,
+   "match": 1,
    "r1Match": false,
    "ko1": {
     "name": "로얄캐닌",
     "slug": "로얄캐닌",
-    "score": 169.3,
+    "score": 170.4,
     "prev": 1,
     "move": "유지"
    },
@@ -5246,7 +5241,7 @@
    "ko1": {
     "name": "Royal Canin Indoor",
     "slug": "royal-canin-indoor",
-    "score": 118.0,
+    "score": 121.5,
     "prev": 1,
     "move": "유지"
    },
@@ -5279,11 +5274,11 @@
    "match": 0,
    "r1Match": false,
    "ko1": {
-    "name": "포티플로라",
-    "slug": "포티플로라",
-    "score": 46.1,
-    "prev": 1,
-    "move": "유지"
+    "name": "인트라젠 플러스 종합 영양제",
+    "slug": "인트라젠-플러스-종합-영양제",
+    "score": 45.8,
+    "prev": 3,
+    "move": "▲2"
    },
    "ja1": {
     "name": "グリニーズ プラス",
@@ -5304,6 +5299,7 @@
    "koUnmatchedKeys": [
     "nutramax",
     "paws",
+    "vetriscience",
     "zesty"
    ],
    "jaUnmatchedKeys": [
@@ -5318,7 +5314,7 @@
    "ko1": {
     "name": "크리스 크리스텐슨 (Chris Christensen)",
     "slug": "크리스-크리스텐슨-chris-christensen",
-    "score": 90.7,
+    "score": 91.6,
     "prev": 1,
     "move": "유지"
    },
@@ -5363,7 +5359,7 @@
    "ko1": {
     "name": "로얄캐닌",
     "slug": "로얄캐닌",
-    "score": 221.9,
+    "score": 242.1,
     "prev": 1,
     "move": "유지"
    },
@@ -5405,7 +5401,7 @@
    "ko1": {
     "name": "KONG",
     "slug": "kong",
-    "score": 137.7,
+    "score": 127.2,
     "prev": 1,
     "move": "유지"
    },
@@ -5426,9 +5422,7 @@
     "verified": true
    },
    "koUnmatchedKeys": [
-    "chuckit",
-    "hound",
-    "outward"
+    "chuckit"
    ],
    "jaUnmatchedKeys": [
     "chew",
@@ -5444,7 +5438,7 @@
    "ko1": {
     "name": "쿠팡 탐사 실속형 배변패드",
     "slug": "쿠팡-탐사-실속형-배변패드",
-    "score": 53.6,
+    "score": 57.3,
     "prev": 1,
     "move": "유지"
    },
@@ -5479,7 +5473,7 @@
    "ko1": {
     "name": "아가드",
     "slug": "아가드",
-    "score": 132.3,
+    "score": 136.5,
     "prev": 1,
     "move": "유지"
    },
@@ -5503,7 +5497,7 @@
     "c210",
     "c220",
     "c225",
-    "c260",
+    "c840",
     "complete",
     "dxr",
     "infant",
@@ -5528,7 +5522,7 @@
    "ko1": {
     "name": "탑텐키즈",
     "slug": "탑텐키즈",
-    "score": 283.1,
+    "score": 280.9,
     "prev": 1,
     "move": "유지"
    },
@@ -5570,7 +5564,7 @@
    "ko1": {
     "name": "아토팜 MLE 로션",
     "slug": "아토팜-mle-로션",
-    "score": 99.2,
+    "score": 105.3,
     "prev": 1,
     "move": "유지"
    },
@@ -5603,9 +5597,9 @@
    "ko1": {
     "name": "할리갈리",
     "slug": "할리갈리",
-    "score": 247.2,
-    "prev": 2,
-    "move": "▲1"
+    "score": 253.5,
+    "prev": 1,
+    "move": "유지"
    },
    "ja1": {
     "name": "ナンジャモンジャ",
@@ -5640,7 +5634,7 @@
    "ko1": {
     "name": "압타밀",
     "slug": "압타밀",
-    "score": 103.5,
+    "score": 99.4,
     "prev": 1,
     "move": "유지"
    },
@@ -5668,7 +5662,7 @@
    "ko1": {
     "name": "바잇미",
     "slug": "바잇미",
-    "score": 28.2,
+    "score": 29.0,
     "prev": 1,
     "move": "유지"
    },
@@ -5689,8 +5683,7 @@
     "verified": true
    },
    "koUnmatchedKeys": [
-    "boocce",
-    "kobo"
+    "boocce"
    ],
    "jaUnmatchedKeys": [
     "airbuggy",
@@ -5714,7 +5707,7 @@
    "ko1": {
     "name": "스펙트라 Wearable",
     "slug": "스펙트라-wearable",
-    "score": 109.9,
+    "score": 113.2,
     "prev": 1,
     "move": "유지"
    },
@@ -5754,11 +5747,11 @@
    "match": 3,
    "r1Match": false,
    "ko1": {
-    "name": "BabyBjörn Mini",
-    "slug": "babybjörn-mini",
-    "score": 101.9,
-    "prev": 1,
-    "move": "유지"
+    "name": "포그내",
+    "slug": "포그내",
+    "score": 102.2,
+    "prev": 2,
+    "move": "▲1"
    },
    "ja1": {
     "name": "POLBAN（ポルバン）",
@@ -5776,7 +5769,8 @@
     "verified": true
    },
    "koUnmatchedKeys": [
-    "angel"
+    "angel",
+    "gooseket"
    ],
    "jaUnmatchedKeys": [
     "harmony",
@@ -5793,7 +5787,7 @@
    "ko1": {
     "name": "조이 아이스핀 360",
     "slug": "조이-아이스핀-360",
-    "score": 85.0,
+    "score": 82.3,
     "prev": 1,
     "move": "유지"
    },
@@ -5836,9 +5830,9 @@
    "ko1": {
     "name": "도노도노",
     "slug": "도노도노",
-    "score": 104.8,
-    "prev": 2,
-    "move": "▲1"
+    "score": 108.2,
+    "prev": 1,
+    "move": "유지"
    },
    "ja1": {
     "name": "ベビービョルン バウンサー Bliss",
@@ -5858,7 +5852,6 @@
    "koUnmatchedKeys": [
     "hanssem",
     "ikea",
-    "sniglar",
     "storage",
     "system",
     "trofast"
@@ -5880,7 +5873,7 @@
    "ko1": {
     "name": "탑텐키즈",
     "slug": "탑텐키즈",
-    "score": 280.7,
+    "score": 277.6,
     "prev": 1,
     "move": "유지"
    },
@@ -5903,7 +5896,6 @@
     "ettoi",
     "face",
     "kids",
-    "mlb",
     "mom",
     "newbalance",
     "north",
@@ -5925,7 +5917,7 @@
    "ko1": {
     "name": "베베쿡",
     "slug": "베베쿡",
-    "score": 187.4,
+    "score": 210.8,
     "prev": 1,
     "move": "유지"
    },
@@ -5962,9 +5954,9 @@
    "ko1": {
     "name": "레고",
     "slug": "레고",
-    "score": 120.2,
-    "prev": 2,
-    "move": "▲1"
+    "score": 132.0,
+    "prev": 1,
+    "move": "유지"
    },
    "ja1": {
     "name": "タカラトミー",
@@ -5995,11 +5987,11 @@
    "match": 0,
    "r1Match": false,
    "ko1": {
-    "name": "모비딕 (수족관 브랜드)",
-    "slug": "모비딕-수족관-브랜드",
-    "score": 56.2,
-    "prev": 1,
-    "move": "유지"
+    "name": "버드펠리스",
+    "slug": "버드펠리스",
+    "score": 53.7,
+    "prev": 2,
+    "move": "▲1"
    },
    "ja1": {
     "name": "HOEI",
@@ -6019,7 +6011,9 @@
    "koUnmatchedKeys": [
     "amazon",
     "amz",
-    "oxbow"
+    "hendryx",
+    "oxbow",
+    "prevue"
    ],
    "jaUnmatchedKeys": [
     "gex",
@@ -6032,7 +6026,7 @@
    "ko1": {
     "name": "디클펫 AT-310",
     "slug": "디클펫-at-310",
-    "score": 87.0,
+    "score": 81.5,
     "prev": 1,
     "move": "유지"
    },
@@ -6042,12 +6036,13 @@
     "score": 56.1
    },
    "jaOnly": {
-    "rank": 3,
-    "name": "Neakasa M1 Plus",
-    "slug": "neakasa-m1-plus-3",
-    "score": 43.4,
+    "rank": 1,
+    "name": "PETKIT PURA MAX 2",
+    "slug": "petkit-pura-max-2-2",
+    "score": 56.1,
     "keys": [
-     "neakasa"
+     "petkit",
+     "pura"
     ],
     "verified": true
    },
@@ -6061,13 +6056,13 @@
     "robot"
    ],
    "jaUnmatchedKeys": [
-    "af06",
     "catlink",
     "hdn215",
-    "lego",
     "neakasa",
     "panasonic",
+    "petkit",
     "petsnowy",
+    "pura",
     "scooper",
     "switchbot"
    ]
@@ -6078,7 +6073,7 @@
    "ko1": {
     "name": "기아 셀토스",
     "slug": "기아-셀토스",
-    "score": 191.5,
+    "score": 189.9,
     "prev": 1,
     "move": "유지"
    },
@@ -6117,7 +6112,7 @@
    "ko1": {
     "name": "미도리 MD 노트",
     "slug": "미도리-md-노트",
-    "score": 82.9,
+    "score": 94.5,
     "prev": 1,
     "move": "유지"
    },
@@ -6160,9 +6155,9 @@
    "ko1": {
     "name": "카멜마운트 CA1",
     "slug": "카멜마운트-ca1",
-    "score": 34.3,
-    "prev": 3,
-    "move": "▲2"
+    "score": 30.3,
+    "prev": 1,
+    "move": "유지"
    },
    "ja1": {
     "name": "エルゴトロン LX デスクマウント モニターアーム",
@@ -6182,6 +6177,8 @@
    "koUnmatchedKeys": [
     "ca1",
     "f80",
+    "forsasong",
+    "ikea",
     "mss1h",
     "pma2x",
     "pr01a"
@@ -6206,9 +6203,9 @@
    "ko1": {
     "name": "Daniel Smith",
     "slug": "daniel-smith",
-    "score": 85.9,
-    "prev": 2,
-    "move": "▲1"
+    "score": 87.9,
+    "prev": 1,
+    "move": "유지"
    },
    "ja1": {
     "name": "ホルベイン",
@@ -6248,7 +6245,7 @@
    "ko1": {
     "name": "다이소",
     "slug": "다이소",
-    "score": 132.4,
+    "score": 138.8,
     "prev": 1,
     "move": "유지"
    },
@@ -6272,7 +6269,6 @@
     "daniel",
     "jetstream",
     "midori",
-    "morningglory",
     "shinhan",
     "smith"
    ],
@@ -6293,7 +6289,7 @@
    "ko1": {
     "name": "현대 아반떼",
     "slug": "현대-아반떼",
-    "score": 180.6,
+    "score": 188.8,
     "prev": 1,
     "move": "유지"
    },
@@ -6327,12 +6323,12 @@
    ]
   },
   "products-music": {
-   "match": 2,
+   "match": 3,
    "r1Match": true,
    "ko1": {
     "name": "Yamaha (악기)",
     "slug": "yamaha-musical-instrument-manufacturer",
-    "score": 280.8,
+    "score": 278.6,
     "prev": 1,
     "move": "유지"
    },
@@ -6342,14 +6338,14 @@
     "score": 214.0
    },
    "jaOnly": {
-    "rank": 10,
-    "name": "Gibson",
-    "slug": "gibson-3",
-    "score": 58.7,
+    "rank": 1,
+    "name": "YAMAHA",
+    "slug": "yamaha-2",
+    "score": 214.0,
     "keys": [
-     "gibson"
+     "yamaha"
     ],
-    "verified": true
+    "verified": false
    },
    "koUnmatchedKeys": [
     "ad810",
@@ -6359,17 +6355,15 @@
     "sons",
     "steinway"
    ],
-   "jaUnmatchedKeys": [
-    "gibson"
-   ]
+   "jaUnmatchedKeys": []
   },
   "products-vehicles-motorcycles": {
-   "match": 7,
+   "match": 6,
    "r1Match": true,
    "ko1": {
     "name": "혼다 PCX 125",
     "slug": "혼다-pcx-125",
-    "score": 243.4,
+    "score": 245.1,
     "prev": 1,
     "move": "유지"
    },
@@ -6391,6 +6385,7 @@
    "koUnmatchedKeys": [
     "bmw",
     "enfield",
+    "niu",
     "royal",
     "uhr"
    ],
@@ -6404,9 +6399,9 @@
    "ko1": {
     "name": "AU테크 스카닉 M20",
     "slug": "au테크-스카닉-m20",
-    "score": 69.0,
-    "prev": 2,
-    "move": "▲1"
+    "score": 64.8,
+    "prev": 1,
+    "move": "유지"
    },
    "ja1": {
     "name": "ヤマハ PAS With",
@@ -6429,7 +6424,7 @@
     "e350",
     "lgo",
     "m20",
-    "pola"
+    "tx8"
    ],
    "jaUnmatchedKeys": [
     "babby",
@@ -6454,7 +6449,7 @@
    "ko1": {
     "name": "현대 캐스퍼 일렉트릭",
     "slug": "현대-캐스퍼-일렉트릭",
-    "score": 240.8,
+    "score": 234.5,
     "prev": 1,
     "move": "유지"
    },
@@ -6492,11 +6487,11 @@
    "match": 1,
    "r1Match": false,
    "ko1": {
-    "name": "기아 EV3",
-    "slug": "기아-ev3",
-    "score": 267.5,
-    "prev": 1,
-    "move": "유지"
+    "name": "기아 레이",
+    "slug": "기아-레이",
+    "score": 348.8,
+    "prev": 23,
+    "move": "▲22"
    },
    "ja1": {
     "name": "トヨタ シエンタ",
@@ -6515,11 +6510,7 @@
    },
    "koUnmatchedKeys": [
     "ev3",
-    "hyundai",
-    "model",
-    "nmax",
-    "palisade",
-    "yamaha"
+    "model"
    ],
    "jaUnmatchedKeys": [
     "nissan",
@@ -6533,7 +6524,7 @@
    "ko1": {
     "name": "아이나비",
     "slug": "아이나비",
-    "score": 100.0,
+    "score": 98.0,
     "prev": 1,
     "move": "유지"
    },
@@ -6570,7 +6561,7 @@
    "ko1": {
     "name": "금호 마제스티 X 솔루스 TA92",
     "slug": "금호-마제스티-x-솔루스-ta92",
-    "score": 90.3,
+    "score": 81.4,
     "prev": 1,
     "move": "유지"
    },
@@ -6591,12 +6582,13 @@
     "verified": true
    },
    "koUnmatchedKeys": [
+    "crossclimate2",
     "gtx",
     "hankook",
     "hpx",
     "ion",
+    "michelin",
     "priz",
-    "suv",
     "ta21",
     "ta51",
     "ta92"
@@ -6619,7 +6611,7 @@
    "ko1": {
     "name": "라미 사파리",
     "slug": "라미-사파리",
-    "score": 109.9,
+    "score": 96.7,
     "prev": 1,
     "move": "유지"
    },

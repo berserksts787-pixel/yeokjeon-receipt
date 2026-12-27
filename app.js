@@ -281,7 +281,14 @@ var STATUS_UI = (function () {
     p.set('fx', String(Math.round(s.fx * 100) / 100));
     p.set('cat', selectedCatKey);
     p.set('rev', reversalMode);
-    return location.origin + location.pathname + '?' + p.toString();
+    var q = p.toString();
+    try {
+      var cur = new URLSearchParams(location.search);
+      if (cur.has('spot')) q += '&spot=' + encodeURIComponent(cur.get('spot'));
+    } catch (e) {}
+    var h = '';
+    try { h = location.hash && /^#[a-z0-9_-]+$/i.test(location.hash) ? location.hash : ''; } catch (e2) {}
+    return location.origin + location.pathname + '?' + q + h;
   }
 
   function setTax(v) {
@@ -438,7 +445,7 @@ var STATUS_UI = (function () {
 
   function editionText() {
     var m = (INSIGHTS && INSIGHTS.meta) || {};
-    var ko = m.ko || { edition: '2026-12-20', version: '7.2', cadence: '주간' };
+    var ko = m.ko || { edition: '2026-12-27', version: '7.3', cadence: '주간' };
     var ja = m.ja || { edition: '2026-11-29', version: '6.1', cadence: '월간' };
     return {
       ko: ko.edition + ' ' + ko.cadence + ' v' + ko.version,
@@ -1734,6 +1741,23 @@ var STATUS_UI = (function () {
     window.addEventListener('scroll', function () { if (tourOpen) tourLayout(); }, true);
   }
 
+  var pendingCalcKey = null;
+  function applyOpenCalc(key) {
+    if (key && CATALOG && getCat(key)) {
+      if ($('quickPick')) $('quickPick').value = '';
+      selectCategory(key);
+      pendingCalcKey = null;
+    } else if (key) {
+      pendingCalcKey = key;
+    }
+  }
+  try {
+    window.addEventListener('yj:open-calc', function (ev) {
+      var d = (ev && ev.detail) || {};
+      if (d.key) applyOpenCalc(d.key);
+    });
+  } catch (e0) {}
+
   function ensureCalculator() {
     if (calcInited) return;
     calcInited = true;
@@ -1799,7 +1823,9 @@ var STATUS_UI = (function () {
         var data = arr[0], ins = arr[1], fxRes = arr[2];
         if (!data || !data.categories) throw new Error('catalog.json 형식 오류');
         CATALOG = data;
+        try { window.YJ_CATALOG = data; } catch (e0) {}
         INSIGHTS = (ins && ins.categories) ? ins : null;
+        try { window.YJ_INSIGHTS = INSIGHTS; } catch (e0b) {}
         if (fxRes && fxRes.fx) {
           applyFxValues(fxRes.fx, null);
         } else {
@@ -1813,6 +1839,7 @@ var STATUS_UI = (function () {
         ensureCalculator();
         initCatalog();
         calc();
+        if (pendingCalcKey) applyOpenCalc(pendingCalcKey);
         var ed = data.meta.editions || {};
         STATUS_UI.setState('ready', '157개 카테고리 로드 완료 · ko ' + (ed.ko && ed.ko.week_start) + ' 주간 v' + (ed.ko && ed.ko.methodology_version) + ' / ja ' + (ed.ja && ed.ja.week_start) + ' 월간 v' + (ed.ja && ed.ja.methodology_version) + (INSIGHTS ? '' : ' · insights.json 없음 — 첫 HTML 값 유지'));
         if (DEBUG_EMPTY) {
@@ -1832,4 +1859,571 @@ var STATUS_UI = (function () {
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
+})();
+
+/* ============================================================================
+ * v5 controller — 발견 / 변화·관심 / 계산기·환급 탭, 한국 브랜드 스포트라이트 필터,
+ * localStorage 관심 목록(계정·서버 저장 없음), KO 4주 변동·타임라인.
+ * - 모든 localStorage 접근은 try/catch: 저장소 차단·손상 JSON에도 화면은 계속 동작.
+ * - 같은 회차 재방문(lastSeenKoWeek === 현재 KO 회차)이면 신규 배지 0.
+ * - 4주 관측: null(미관측)을 11위/0점으로 치환하지 않음. 순위 차는 양쪽 회차 모두 있을 때만.
+ * ========================================================================== */
+(function () {
+  'use strict';
+  var WATCH_KEY = 'yj_watch_v5';
+  var SEEN_KEY = 'yj_seen_ko_week_v5';
+  var TABS = ['discover', 'changes', 'calc'];
+  var SPOT_FILTERS = ['all', 'unobserved', 'top1'];
+  var GENRANK = 'https://www.genrank.com';
+
+  var KR = null, HIST = null;
+  var MOVES = [];
+  var WEEKS = [];
+  var koWeek = null, koVer = null, koWeekCode = null;
+  var BRAND_KO = {};
+  var spotFilter = 'all';
+  var chgFilter = 'all';
+  var chgShown = 24;
+  var storageOk = true;
+  var watchCache = null;
+  var lastSeenBefore = null;
+  var tlKey = null;
+  var exampleBest = null;
+
+  function $(id) { return document.getElementById(id); }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function lsGet(k) {
+    try { return window.localStorage.getItem(k); } catch (e) { storageOk = false; return null; }
+  }
+  function lsSet(k, v) {
+    try { window.localStorage.setItem(k, v); return true; } catch (e) { storageOk = false; return false; }
+  }
+  function readWatch() {
+    var raw = lsGet(WATCH_KEY);
+    var arr = [];
+    if (raw) {
+      try { arr = JSON.parse(raw); } catch (e) { arr = []; lsSet(WATCH_KEY, '[]'); }
+    } else if (watchCache) {
+      arr = watchCache.slice();
+    }
+    if (!Array.isArray(arr)) arr = [];
+    arr = arr.filter(function (x) { return x && typeof x.id === 'string' && x.id && x.kind; });
+    watchCache = arr.slice();
+    return arr;
+  }
+  function writeWatch(list) {
+    watchCache = list.slice();
+    return lsSet(WATCH_KEY, JSON.stringify(list));
+  }
+  function findWatchIdx(list, id) {
+    for (var i = 0; i < list.length; i++) if (list[i].id === id) return i;
+    return -1;
+  }
+
+  /* ---------------- URL / tabs ---------------- */
+  function queryParams() {
+    try { return new URLSearchParams(location.search || ''); } catch (e) { return null; }
+  }
+  function tabFromUrl() {
+    var h = String(location.hash || '').replace(/^#/, '');
+    var p = queryParams();
+    var qtab = p && p.get ? p.get('tab') : null;
+    if (TABS.indexOf(h) !== -1) return h;
+    if (h === 'receiptCard' || h === 'stampBox' || h === 'cartSection' || h === 'icsBox' || h === 'shareFold' || h === 'detailsResearch' || h === 'detailsData' || h === 'detailsInsights' || h === 'detailsCatalog' || h === 'detailsDirectory' || h === 'quickPick' || h === 'revisitBar') return 'calc';
+    if (qtab && TABS.indexOf(qtab) !== -1) return qtab;
+    return 'discover';
+  }
+  function spotFromUrl() {
+    var p = queryParams();
+    var s = p && p.get ? p.get('spot') : null;
+    return SPOT_FILTERS.indexOf(s) === -1 ? 'all' : s;
+  }
+  function setUrl(opts) {
+    opts = opts || {};
+    try {
+      var p = new URLSearchParams(location.search || '');
+      if (opts.spot !== undefined) {
+        if (opts.spot === 'all') p.delete('spot'); else p.set('spot', opts.spot);
+      }
+      var q = p.toString();
+      var h = opts.hash !== undefined ? (opts.hash ? '#' + opts.hash : '') : (location.hash || '');
+      var target = location.pathname + (q ? '?' + q : '') + h;
+      if (opts.push) history.pushState({ yj: 1 }, '', target);
+      else history.replaceState({ yj: 1 }, '', target);
+    } catch (e) { /* history unavailable */ }
+  }
+  function showTab(name, opts) {
+    opts = opts || {};
+    if (TABS.indexOf(name) === -1) name = 'discover';
+    for (var i = 0; i < TABS.length; i++) {
+      var t = TABS[i], on = t === name;
+      var btn = $('tab-' + t), panel = $('panel-' + t);
+      if (btn) { btn.setAttribute('aria-selected', on ? 'true' : 'false'); btn.tabIndex = on ? 0 : -1; }
+      if (panel) panel.hidden = !on;
+    }
+    if (opts.push || opts.replace) {
+      setUrl({ hash: name === 'discover' ? '' : name, push: !!opts.push });
+    }
+    if (name === 'changes') renderChgList();
+    if (opts.scroll) {
+      try { window.scrollTo({ top: 0, behavior: 'auto' }); } catch (e2) { window.scrollTo(0, 0); }
+    }
+  }
+  function syncFromUrl() {
+    showTab(tabFromUrl());
+    applySpotFilter(spotFromUrl(), { url: false });
+  }
+
+  /* ---------------- spotlight filters ---------------- */
+  function applySpotFilter(name, opts) {
+    opts = opts || {};
+    if (SPOT_FILTERS.indexOf(name) === -1) name = 'all';
+    spotFilter = name;
+    var cards = document.querySelectorAll('#spotGrid .spot-card');
+    var shown = 0;
+    for (var i = 0; i < cards.length; i++) {
+      var c = cards[i];
+      var ok = name === 'all'
+        || (name === 'unobserved' && c.getAttribute('data-unobserved') === '1')
+        || (name === 'top1' && c.getAttribute('data-top1') === '1');
+      c.hidden = !ok;
+      if (ok) shown++;
+    }
+    var btns = document.querySelectorAll('[data-spot-filter]');
+    for (var j = 0; j < btns.length; j++) {
+      var on = btns[j].getAttribute('data-spot-filter') === name;
+      btns[j].classList.toggle('is-active', on);
+      btns[j].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+    var cnt = $('spotCount'); if (cnt) cnt.textContent = shown + '행 표시';
+    var empty = $('spotEmpty'); if (empty) empty.hidden = shown !== 0;
+    if (opts.url !== false) setUrl({ spot: name });
+  }
+
+  /* ---------------- watchlist ---------------- */
+  function brandKoOf(brand) { return BRAND_KO[brand] || ''; }
+  function nameMatchesBrand(name, w) {
+    var n = String(name || '').toLowerCase();
+    var cands = [w.brand, w.brandKo || brandKoOf(w.brand)];
+    for (var i = 0; i < cands.length; i++) {
+      var t = String(cands[i] || '').toLowerCase().trim();
+      if (t && n.indexOf(t) !== -1) return true;
+    }
+    return false;
+  }
+  function hasChange(w) {
+    var i;
+    if (w.kind === 'cat') {
+      for (i = 0; i < MOVES.length; i++) if (MOVES[i].key === w.key) return true;
+      return false;
+    }
+    if (w.kind === 'brand') {
+      for (i = 0; i < MOVES.length; i++) if (MOVES[i].key === w.key && nameMatchesBrand(MOVES[i].name, w)) return true;
+      return false;
+    }
+    if (w.kind === 'entity') {
+      for (i = 0; i < MOVES.length; i++) if (MOVES[i].key === w.key && MOVES[i].name === w.name) return true;
+      return false;
+    }
+    return false;
+  }
+  function watchMatchMove(wl, m) {
+    for (var i = 0; i < wl.length; i++) {
+      var w = wl[i];
+      if (w.kind === 'cat' && w.key === m.key) return true;
+      if (w.kind === 'brand' && w.key === m.key && nameMatchesBrand(m.name, w)) return true;
+      if (w.kind === 'entity' && w.key === m.key && w.name === m.name) return true;
+    }
+    return false;
+  }
+  function refreshWatchUI() {
+    var list = readWatch();
+    var ids = {};
+    for (var i = 0; i < list.length; i++) ids[list[i].id] = 1;
+    var btns = document.querySelectorAll('.watch-btn');
+    for (var b = 0; b < btns.length; b++) {
+      var btn = btns[b];
+      var id = btn.getAttribute('data-watch-id');
+      if (!id) continue;
+      var on = !!ids[id];
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      var base = btn.getAttribute('data-label-base') || btn.textContent.replace(/^[★☆]\s*/, '');
+      btn.setAttribute('data-label-base', base);
+      btn.textContent = (on ? '★ ' : '☆ ') + base;
+    }
+    var catSet = {};
+    var changeCount = 0;
+    for (var k = 0; k < list.length; k++) {
+      if (list[k].key) catSet[list[k].key] = 1;
+      if (hasChange(list[k])) changeCount++;
+    }
+    var totalCats = (HIST && HIST.meta && HIST.meta.categories) || 157;
+    var newBadge = (koWeek && lastSeenBefore === koWeek) ? 0 : changeCount;
+    var ws = $('watchSummary');
+    if (ws) {
+      ws.textContent = '관심 항목 ' + list.length + '건 · 추적 카테고리 ' + Object.keys(catSet).length + ' / ' + totalCats + '개 카테고리 · '
+        + '이번 회차 변동 ' + changeCount + '건 · 신규 배지 ' + newBadge + '건'
+        + (storageOk ? '' : ' · 저장소 사용 불가로 이번 방문에만 유지');
+    }
+    var badge = $('tabWatchBadge');
+    if (badge) {
+      if (newBadge > 0) { badge.textContent = String(newBadge); badge.hidden = false; }
+      else { badge.hidden = true; badge.textContent = '0'; }
+    }
+    window.YJ_V5_STATE = {
+      watchCount: list.length, watchedCategories: Object.keys(catSet).length, totalCategories: totalCats,
+      roundChanges: changeCount, newBadge: newBadge, lastSeenBefore: lastSeenBefore, koWeek: koWeek, storageOk: storageOk
+    };
+  }
+  function toggleWatch(item) {
+    var list = readWatch();
+    var i = findWatchIdx(list, item.id);
+    if (i >= 0) list.splice(i, 1); else list.push(item);
+    writeWatch(list);
+    refreshWatchUI();
+    if (chgFilter === 'watch') renderChgList();
+  }
+  function watchItemFromBtn(btn) {
+    var kind = btn.getAttribute('data-watch-kind');
+    var id = btn.getAttribute('data-watch-id');
+    var key = btn.getAttribute('data-watch-key');
+    if (kind === 'brand') {
+      var brand = btn.getAttribute('data-watch-brand');
+      return { id: id, kind: 'brand', key: key, brand: brand, brandKo: brandKoOf(brand), label: btn.getAttribute('data-watch-label') || brand };
+    }
+    if (kind === 'cat') {
+      return { id: id || ('cat|' + key), kind: 'cat', key: key, label: btn.getAttribute('data-watch-label') || key };
+    }
+    return { id: id, kind: 'entity', key: key, name: btn.getAttribute('data-watch-name'), label: btn.getAttribute('data-watch-label') || btn.getAttribute('data-watch-name') };
+  }
+
+  /* ---------------- KO 4-week movements ---------------- */
+  function buildMovements(hist) {
+    var out = [];
+    var cats = (hist && hist.categories) || {};
+    var weeks = (hist && hist.meta && hist.meta.weeks) || [];
+    var nW = weeks.length;
+    Object.keys(cats).forEach(function (k) {
+      var c = cats[k];
+      (c.e || []).forEach(function (e) {
+        var r = e.r || [];
+        if (nW < 2) return;
+        var pr = r[nW - 2], nr = r[nW - 1];
+        var obs = 0;
+        for (var i = 0; i < r.length; i++) if (r[i] != null && r[i] <= 10) obs++;
+        var type = null;
+        if (nr != null && nr <= 10 && (pr == null || pr > 10)) type = 'new';
+        else if (pr != null && pr <= 10 && (nr == null || nr > 10)) type = 'exit';
+        else if (pr != null && nr != null && pr <= 10 && nr <= 10 && nr < pr) type = 'up';
+        else if (pr != null && nr != null && pr <= 10 && nr <= 10 && nr > pr) type = 'down';
+        if (!type) return;
+        // 순위 차이는 양쪽 회차 모두 관측됐을 때만 계산한다 (미관측을 0·11위로 치환하지 않음)
+        var delta = (pr != null && nr != null) ? (pr - nr) : null;
+        out.push({
+          key: k, category: c.name_ko || k, name: e.n, slug: e.s,
+          r: r, sc: e.sc || [], prev: pr, now: nr, obs: obs, type: type, delta: delta
+        });
+      });
+    });
+    var typeOrder = { 'new': 0, 'exit': 1, 'up': 2, 'down': 3 };
+    out.sort(function (a, b) {
+      if (typeOrder[a.type] !== typeOrder[b.type]) return typeOrder[a.type] - typeOrder[b.type];
+      if (a.type === 'new') return ((b.delta == null ? -1 : b.delta) - (a.delta == null ? -1 : a.delta)) || (a.now - b.now) || a.key.localeCompare(b.key) || String(a.name).localeCompare(String(b.name));
+      if (a.type === 'exit') return (a.prev - b.prev) || a.key.localeCompare(b.key) || String(a.name).localeCompare(String(b.name));
+      if (a.type === 'up') return (b.delta - a.delta) || (a.now - b.now) || a.key.localeCompare(b.key);
+      return (a.delta - b.delta) || (a.now - b.now) || a.key.localeCompare(b.key);
+    });
+    return out;
+  }
+  function fmtRank(v) { return v == null ? '미관측' : (v <= 10 ? '#' + v : 'TOP10 밖 ' + v + '위'); }
+  function entityUrl(slug) {
+    return slug ? (GENRANK + '/ko-kr/e/' + encodeURIComponent(slug)) : null;
+  }
+  function weekUrl(code, key) { return GENRANK + '/ko-kr/w/' + code + '/c/' + key; }
+  function moveRowHtml(m, watchedIds) {
+    var typeLabel = { 'new': '신규 진입', 'exit': 'TOP10 이탈', 'up': '순위 상승', 'down': '순위 하락' }[m.type];
+    var tagCls = { 'new': 'tag-new', 'exit': 'tag-exit', 'up': 'tag-up', 'down': 'tag-down' }[m.type];
+    var d = m.delta;
+    var deltaTxt = (d != null && d !== 0) ? (d > 0 ? ' <b class="delta up">▲' + d + '</b>' : ' <b class="delta down">▼' + (-d) + '</b>') : '';
+    var moveTxt = fmtRank(m.prev) + ' → ' + fmtRank(m.now) + deltaTxt;
+    var scoreTxt = (m.sc && m.sc[m.sc.length - 1] != null) ? ('점수 ' + Number(m.sc[m.sc.length - 1]).toFixed(1)) : '';
+    var cells = WEEKS.map(function (w, i) {
+      var v = m.r[i]; var cls = 'w-none', txt = '미관측';
+      if (v != null && v <= 10) { cls = 'w-in'; txt = '#' + v; }
+      else if (v != null) { cls = 'w-out'; txt = '밖 ' + v + '위'; }
+      return '<span class="w-cell" title="' + esc(String(w.week_start) + ' v' + w.methodology_version) + '">' + esc(String(w.week_start).slice(5)) + ' <span class="' + cls + '">' + esc(txt) + '</span></span>';
+    }).join('');
+    var wid = 'ent|' + m.key + '|' + m.name;
+    var watched = watchedIds && watchedIds[wid];
+    var eu = entityUrl(m.slug);
+    var links = [
+      '<a class="deep-link" href="' + esc(weekUrl(koWeekCode, m.key)) + '" target="_blank" rel="noopener noreferrer">KO w/' + esc(koWeekCode) + ' 원본 ↗</a>'
+    ];
+    if (eu) links.push('<a class="deep-link" href="' + esc(eu) + '" target="_blank" rel="noopener noreferrer">GenRank 항목 페이지 ↗</a>');
+    links.push('<a class="deep-link" href="c/' + esc(m.key) + '.html">카테고리 시트 →</a>');
+    return '<article class="chg-row' + (watched ? ' is-watched' : '') + '" data-type="' + esc(m.type) + '" data-key="' + esc(m.key) + '">'
+      + '<div class="cr-top"><span class="cr-tag ' + tagCls + '">' + esc(typeLabel) + '</span>'
+      + '<span class="cr-cat">' + esc(m.category) + '</span>'
+      + '<span class="cr-obs">4회 중 ' + m.obs + '회 관측</span></div>'
+      + '<div class="cr-main"><strong class="cr-name">' + esc(m.name) + '</strong>'
+      + '<span class="cr-move">' + moveTxt.replace(/<b/g, '<b').replace(/class="delta/g, 'class="delta') + '</span>'
+      + '<span class="cr-score">' + esc(scoreTxt) + '</span></div>'
+      + '<div class="cr-weeks">' + cells + '</div>'
+      + '<div class="cr-actions">'
+      + '<button type="button" class="watch-btn" data-watch-id="' + esc(wid) + '" data-watch-kind="entity" data-watch-key="' + esc(m.key) + '" data-watch-name="' + esc(m.name) + '" data-watch-label="' + esc(m.name) + '" aria-pressed="' + (watched ? 'true' : 'false') + '">' + (watched ? '★ ' : '☆ ') + '관심</button>'
+      + '<a class="calc-link" href="#calc" data-calc-key="' + esc(m.key) + '">계산기에서 보기 →</a>'
+      + links.join('')
+      + '</div></article>';
+  }
+  function filteredMoves() {
+    if (chgFilter === 'new') return MOVES.filter(function (m) { return m.type === 'new'; });
+    if (chgFilter === 'exit') return MOVES.filter(function (m) { return m.type === 'exit'; });
+    if (chgFilter === 'move') return MOVES.filter(function (m) { return m.type === 'up' || m.type === 'down'; });
+    if (chgFilter === 'watch') {
+      var wl = readWatch();
+      return MOVES.filter(function (m) { return watchMatchMove(wl, m); });
+    }
+    return MOVES;
+  }
+  function renderChgList() {
+    var listEl = $('chgList'), cntEl = $('chgCount'), moreBtn = $('chgMore');
+    if (!listEl) return;
+    if (!HIST) { listEl.innerHTML = '<p class="block-note">변화 데이터를 불러오지 못했습니다. 발견 탭의 정적 예시는 계속 볼 수 있습니다.</p>'; return; }
+    var list = filteredMoves();
+    var wl = readWatch(); var ids = {};
+    for (var i = 0; i < wl.length; i++) ids[wl[i].id] = 1;
+    var shown = Math.min(chgShown, list.length);
+    if (!list.length) {
+      listEl.innerHTML = (chgFilter === 'watch')
+        ? '<p class="block-note">아직 관심 항목이 없거나, 관심 항목 중 이번 회차 변동이 없습니다. 위 예시 변동을 보거나 발견 탭에서 한국 브랜드를 ☆ 관심으로 추가해 보세요.</p>'
+        : '<p class="block-note">조건에 맞는 변동이 없습니다.</p>';
+    } else {
+      var html = [];
+      for (var j = 0; j < shown; j++) html.push(moveRowHtml(list[j], ids));
+      listEl.innerHTML = html.join('');
+    }
+    if (cntEl) cntEl.textContent = '표시 ' + shown + ' / ' + list.length + '건 · 전체 변동 ' + MOVES.length + '건 (신규 ' + MOVES.filter(function (m) { return m.type === 'new'; }).length + ' · 이탈 ' + MOVES.filter(function (m) { return m.type === 'exit'; }).length + ' · 순위변동 ' + MOVES.filter(function (m) { return m.type === 'up' || m.type === 'down'; }).length + ')';
+    if (moreBtn) moreBtn.hidden = !(list.length > shown);
+    refreshWatchUI();
+  }
+  function buildExampleHtml() {
+    if (!exampleBest || !WEEKS.length) return '';
+    var ex = exampleBest;
+    var last = ex.r[ex.r.length - 1];
+    var sc = ex.sc[ex.sc.length - 1];
+    var prevTxt = ex.prev != null ? (ex.prev + '위') : '미관측';
+    var deltaTxt = (ex.delta != null && ex.delta > 0) ? ' <b class="delta up">▲' + ex.delta + '</b>' : '';
+    var w = WEEKS[WEEKS.length - 1];
+    var list = readWatch();
+    var label = list.length ? '이번 회차 예시 변동' : '첫 방문 예시 변동';
+    return '<span class="ex-k">' + label + '</span> <strong>' + esc(ex.name) + '</strong> · ' + esc(ex.category)
+      + ' — ' + esc(String(WEEKS[WEEKS.length - 2].week_start)) + ' v' + esc(WEEKS[WEEKS.length - 2].methodology_version) + ' ' + esc(prevTxt)
+      + ' → ' + esc(String(w.week_start)) + ' v' + esc(w.methodology_version) + ' <strong>#' + esc(last) + '</strong>' + deltaTxt
+      + ' · 점수 ' + esc(sc != null ? Number(sc).toFixed(1) : '') + ' · 4회 중 ' + ex.obs + '회 관측 '
+      + '<a class="src-chip" href="' + esc(weekUrl(w.week_code, ex.key)) + '" target="_blank" rel="noopener noreferrer">KO w/' + esc(w.week_code) + ' 원본 ↗</a> '
+      + '<a class="src-chip" href="c/' + esc(ex.key) + '.html">카테고리 시트 →</a>';
+  }
+
+  /* ---------------- 4-week timeline ---------------- */
+  function sparkSvg(ranks) {
+    var W = 108, H = 26, pad = 4, n = Math.max(1, ranks.length);
+    var pts = [];
+    for (var i = 0; i < ranks.length; i++) {
+      var v = ranks[i];
+      var x = n > 1 ? pad + (W - 2 * pad) * (i / (n - 1)) : W / 2;
+      if (v == null) pts.push([x, null, 'none']);
+      else if (v <= 10) pts.push([x, pad + (H - 2 * pad) * ((v - 1) / 9), 'in']);
+      else pts.push([x, H - 4, 'out']);
+    }
+    var segs = [], cur = [];
+    for (var p = 0; p < pts.length; p++) {
+      if (pts[p][2] === 'in') cur.push(pts[p][0].toFixed(1) + ',' + pts[p][1].toFixed(1));
+      else { if (cur.length >= 2) segs.push(cur); cur = []; }
+    }
+    if (cur.length >= 2) segs.push(cur);
+    var s = [];
+    for (var q = 0; q < segs.length; q++) s.push('<polyline points="' + segs[q].join(' ') + '" fill="none" stroke="#0E6944" stroke-width="1.6"/>');
+    for (var r = 0; r < pts.length; r++) {
+      var k = pts[r][2], cx = pts[r][0].toFixed(1);
+      if (k === 'in') s.push('<circle cx="' + cx + '" cy="' + pts[r][1].toFixed(1) + '" r="2.4" fill="#0E6944"/>');
+      else if (k === 'out') s.push('<circle cx="' + cx + '" cy="' + (H - 4) + '" r="2.1" fill="#FFFDF7" stroke="#B42329" stroke-width="1.2"/>');
+      else s.push('<circle cx="' + cx + '" cy="' + (H - 4) + '" r="1.1" fill="#9A9384"/>');
+    }
+    var title = ranks.map(function (v) { return v == null ? '미관측' : (v > 10 ? 'TOP10 밖 ' + v + '위' : '#' + v); }).join(' · ');
+    return '<svg class="spark" viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" role="img" aria-label="4회 순위: ' + esc(title) + '"><title>' + esc(title) + '</title>' + s.join('') + '</svg>';
+  }
+  function weekCellsJs(r, e) {
+    var out = '';
+    for (var i = 0; i < WEEKS.length; i++) {
+      var v = r[i]; var cls = 'rk-none', txt = '미관측';
+      if (v != null && v <= 10) { cls = 'rk-in'; txt = '#' + v; }
+      else if (v != null) { cls = 'rk-out'; txt = '밖 ' + v + '위'; }
+      var sc = (e.sc || [])[i];
+      out += '<td class="' + cls + '"><span' + '>' + esc(txt) + '</span><small>' + esc(sc != null ? Number(sc).toFixed(1) : '') + '</small></td>';
+    }
+    return out;
+  }
+  function renderTimeline(key) {
+    key = key || tlKey;
+    var body = $('timelineBody');
+    if (!body || !HIST) return;
+    var cats = HIST.categories || {};
+    var c = cats[key];
+    if (!c) { body.innerHTML = '<p class="block-note">이 카테고리의 4주 히스토리가 없습니다.</p>'; return; }
+    tlKey = key;
+    var sel = $('chgCatSelect'); if (sel && sel.value !== key) sel.value = key;
+    var wks = WEEKS.map(function (w) {
+      return '<a class="wk-chip" href="' + esc(weekUrl(w.week_code, key)) + '" target="_blank" rel="noopener noreferrer">' + esc(String(w.week_start).slice(5)) + ' v' + esc(w.methodology_version) + ' · w/' + esc(w.week_code) + ' ↗</a>';
+    }).join('');
+    var rows = '';
+    var list = (c.e || []).slice(0, 12);
+    for (var i = 0; i < list.length; i++) {
+      var e = list[i], r = e.r || [];
+      var obs = 0; for (var j = 0; j < r.length; j++) if (r[j] != null && r[j] <= 10) obs++;
+      var eu = entityUrl(e.s);
+      var nm = eu ? '<a href="' + esc(eu) + '" target="_blank" rel="noopener noreferrer">' + esc(e.n) + '</a>' : esc(e.n);
+      rows += '<tr><td class="tl-name">' + nm + '</td>' + weekCellsJs(r, e)
+        + '<td class="tl-obs"><strong>4회 중 ' + obs + '회 관측</strong></td><td class="tl-spark">' + sparkSvg(r) + '</td></tr>';
+    }
+    var head = WEEKS.map(function (w) { return '<th>' + esc(String(w.week_start).slice(5)) + '<small>v' + esc(w.methodology_version) + '</small></th>'; }).join('');
+    body.innerHTML = '<div class="tl-head"><strong>' + esc(c.name_ko || key) + '</strong> <span class="tl-links">' + wks + '</span></div>'
+      + '<div class="tl-scroll"><table class="tl-table"><thead><tr><th>항목</th>' + head + '<th>관측</th><th>4주 흐름</th></tr></thead><tbody>' + rows + '</tbody></table></div>'
+      + '<p class="tl-note">· <span class="rk-in">#N</span> = 해당 회차 TOP10 안 순위 · <span class="rk-out">밖 N위</span> = TOP10 밖 실제 순위 · <span class="rk-none">미관측</span> = 그 회차 데이터에 없음(순위 0·11위로 치환하지 않음) · 점수는 같은 카테고리 안에서만 비교. 도트가 없는 주는 그 회차에 관측되지 않았다는 뜻입니다.</p>';
+    var catBtn = $('watchCatBtn');
+    if (catBtn) {
+      catBtn.setAttribute('data-watch-id', 'cat|' + key);
+      catBtn.setAttribute('data-watch-key', key);
+      catBtn.setAttribute('data-watch-label', c.name_ko || key);
+      catBtn.setAttribute('data-label-base', '이 카테고리 관심');
+    }
+    var tlCalc = $('tlCalcLink'); if (tlCalc) tlCalc.setAttribute('data-calc-key', key);
+    refreshWatchUI();
+  }
+  function populateTimelineSelect() {
+    var sel = $('chgCatSelect');
+    if (!sel || !HIST) return;
+    var cats = HIST.categories || {};
+    var keys = Object.keys(cats).sort(function (a, b) { return String(cats[a].name_ko || a).localeCompare(String(cats[b].name_ko || b), 'ko'); });
+    var html = [];
+    for (var i = 0; i < keys.length; i++) html.push('<option value="' + esc(keys[i]) + '">' + esc(cats[keys[i]].name_ko || keys[i]) + '</option>');
+    sel.innerHTML = html.join('');
+    tlKey = (exampleBest && exampleBest.key && cats[exampleBest.key]) ? exampleBest.key : keys[0];
+    sel.value = tlKey;
+  }
+
+  /* ---------------- events ---------------- */
+  function bindEvents() {
+    var tabbar = $('tabbar');
+    if (tabbar) {
+      tabbar.addEventListener('click', function (ev) {
+        var b = ev.target && ev.target.closest ? ev.target.closest('[data-tab]') : null;
+        if (!b) return;
+        showTab(b.getAttribute('data-tab'), { push: tabFromUrl() !== b.getAttribute('data-tab'), scroll: true });
+      });
+      tabbar.addEventListener('keydown', function (ev) {
+        if (ev.key !== 'ArrowRight' && ev.key !== 'ArrowLeft') return;
+        var cur = tabFromUrl();
+        var idx = TABS.indexOf(cur);
+        var next = TABS[(idx + (ev.key === 'ArrowRight' ? 1 : TABS.length - 1)) % TABS.length];
+        showTab(next, { push: false });
+        var btn = $('tab-' + next); if (btn) btn.focus();
+      });
+    }
+    document.addEventListener('click', function (ev) {
+      var t = ev.target;
+      if (!t || !t.closest) return;
+      var sf = t.closest('[data-spot-filter]');
+      if (sf) { applySpotFilter(sf.getAttribute('data-spot-filter'), { url: true }); return; }
+      if (t.closest('#spotReset')) { applySpotFilter('all', { url: true }); return; }
+      var wb = t.closest('.watch-btn');
+      if (wb) { toggleWatch(watchItemFromBtn(wb)); return; }
+      var cf = t.closest('[data-chgf]');
+      if (cf) {
+        chgFilter = cf.getAttribute('data-chgf'); chgShown = 24;
+        var all = document.querySelectorAll('[data-chgf]');
+        for (var i = 0; i < all.length; i++) {
+          var on = all[i] === cf;
+          all[i].classList.toggle('is-active', on);
+          all[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+        }
+        renderChgList();
+        return;
+      }
+      if (t.closest('#chgMore')) { chgShown += 24; renderChgList(); return; }
+      if (t.closest('#goChanges')) { showTab('changes', { push: true, scroll: true }); return; }
+      var cl = t.closest('[data-calc-key]');
+      if (cl) {
+        ev.preventDefault();
+        var key = cl.getAttribute('data-calc-key');
+        showTab('calc', { push: true, scroll: true });
+        try { window.dispatchEvent(new CustomEvent('yj:open-calc', { detail: { key: key } })); } catch (e1) {}
+        setTimeout(function () {
+          var rc = $('receiptCard');
+          if (rc && rc.scrollIntoView) { try { rc.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e2) { rc.scrollIntoView(); } }
+        }, 60);
+        return;
+      }
+    });
+    var sel = $('chgCatSelect');
+    if (sel) sel.addEventListener('change', function () { renderTimeline(sel.value); });
+    window.addEventListener('popstate', syncFromUrl);
+    window.addEventListener('hashchange', function () {
+      if (/^#(discover|changes|calc)$/.test(location.hash || '')) showTab(tabFromUrl());
+    });
+  }
+
+  function initV5() {
+    bindEvents();
+    showTab(tabFromUrl());
+    applySpotFilter(spotFromUrl(), { url: false });
+    var get = function (url) {
+      return fetch(url, { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+    };
+    Promise.all([get('./data/kr_brands_ja.json'), get('./data/ko_history.json')]).then(function (arr) {
+      KR = arr[0]; HIST = arr[1];
+      if (KR && KR.rows) {
+        for (var i = 0; i < KR.rows.length; i++) {
+          if (KR.rows[i].brand && KR.rows[i].brand_ko) BRAND_KO[KR.rows[i].brand] = KR.rows[i].brand_ko;
+        }
+      }
+      if (HIST && HIST.meta && HIST.meta.weeks) {
+        WEEKS = HIST.meta.weeks || [];
+        var sum = HIST.meta.summary || {};
+        koWeek = sum.now_week || (WEEKS[WEEKS.length - 1] || {}).week_start || null;
+        koVer = sum.now_version || (WEEKS[WEEKS.length - 1] || {}).methodology_version || null;
+        koWeekCode = sum.now_week_code || (WEEKS[WEEKS.length - 1] || {}).week_code || null;
+        MOVES = buildMovements(HIST);
+        exampleBest = null;
+        for (var m = 0; m < MOVES.length; m++) {
+          var mv = MOVES[m];
+          if (mv.type !== 'new' || mv.delta == null) continue;
+          if (!exampleBest || mv.delta > (exampleBest.delta == null ? -1 : exampleBest.delta)) exampleBest = mv;
+        }
+        lastSeenBefore = lsGet(SEEN_KEY);
+        populateTimelineSelect();
+        if (tlKey) renderTimeline(tlKey);
+        var exEl = $('exampleChange');
+        if (exEl && exampleBest) exEl.innerHTML = buildExampleHtml();
+        renderChgList();
+        refreshWatchUI();
+        if (koWeek && lastSeenBefore !== koWeek) lsSet(SEEN_KEY, koWeek);
+      } else {
+        var exEl2 = $('exampleChange'); if (exEl2) exEl2.textContent = '변화 데이터를 불러오지 못했습니다. 발견 탭의 정적 예시는 계속 볼 수 있습니다.';
+        var listEl = $('chgList'); if (listEl) listEl.innerHTML = '<p class="block-note">변화 데이터(ko_history.json)를 불러오지 못했습니다.</p>';
+      }
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initV5);
+  else initV5();
+  try {
+    window.YJ_V5 = {
+      showTab: showTab, applySpotFilter: applySpotFilter, refreshWatchUI: refreshWatchUI,
+      readWatch: readWatch, toggleWatch: toggleWatch, getMoves: function () { return MOVES; },
+      getState: function () { return window.YJ_V5_STATE || null; }
+    };
+  } catch (e) {}
 })();
