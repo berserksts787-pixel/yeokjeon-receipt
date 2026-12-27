@@ -712,18 +712,23 @@ def compute_insights(catalog: dict, catalog_bytes: bytes) -> tuple[dict, dict]:
 def calc_verdict(jp: float, kr: float, bag: float, usd: float, tax: float, opened: bool, fx100: float) -> dict:
     fx = fx100 / 100.0
     jp_tax_in = jp * (1 + tax)
-    eligible = bag >= 5000 and not opened
+    bag_invalid = jp > 0 and bag < jp
+    judge = (jp > 0 and kr > 0) and not bag_invalid
+    eligible = (not bag_invalid) and bag >= 5000 and not opened
     refund = jp * tax if eligible else 0.0
     jp_eff = jp if eligible else jp_tax_in
     jp_eff_krw = jp_eff * fx
     jp_tax_in_krw = jp_tax_in * fx
     diff = kr - jp_eff_krw
-    if abs(diff) < 300:
-        stamp_cls, title = "stamp jp", f"가격 거의 동일 (±₩{fmt_int(abs(diff))})"
-    elif diff > 0:
-        stamp_cls, title = "stamp", f"일본 구매 유리 (+₩{fmt_int(diff)})"
+    if judge:
+        if abs(diff) < 300:
+            stamp_cls, title = "stamp jp", f"가격 거의 동일 (±₩{fmt_int(abs(diff))})"
+        elif diff > 0:
+            stamp_cls, title = "stamp", f"일본 구매 유리 (+₩{fmt_int(diff)})"
+        else:
+            stamp_cls, title = "stamp warn", f"한국 구매 유리 (+₩{fmt_int(abs(diff))})"
     else:
-        stamp_cls, title = "stamp warn", f"한국 구매 유리 (+₩{fmt_int(abs(diff))})"
+        stamp_cls, title = "stamp jp", ""
     breakeven = kr / fx if eligible else kr / (fx * (1 + tax))
     notes, bad = [], False
     if opened:
@@ -741,13 +746,14 @@ def calc_verdict(jp: float, kr: float, bag: float, usd: float, tax: float, opene
     else:
         notes.append(f"한국 기본 면세 여유 ${fmt_int(800 - usd)} (1인 $800 이내) · 별도 면세: 술 2L·$400 / 담배 200개비 / 향수 100ml")
     return {
-        "priced": jp > 0 and kr > 0, "mode": "before",
+        "priced": jp > 0 and kr > 0, "judge": judge, "bag_invalid": bag_invalid, "mode": "before",
+        "jp_pre": jp, "bag": bag,
         "stamp_cls": stamp_cls, "title": title, "eligible": eligible, "refund": refund, "jp_tax_in": jp_tax_in,
-        "jp_eff_krw": jp_eff_krw, "jp_tax_in_krw": jp_tax_in_krw, "diff": diff, "breakeven": breakeven,
+        "jp_eff_krw": jp_eff_krw, "jp_tax_in_krw": jp_tax_in_krw, "diff": diff if judge else 0.0,
+        "breakeven": breakeven if judge else 0.0,
         "tax_status_label": "리펀드 후 세전가" if eligible else "소비세 포함 · 환급 불가",
         "bad": bad, "notes": notes, "jp_favorable": diff > 300, "tax": tax, "fx": fx,
     }
-
 
 def _editions(insights: dict) -> dict:
     return insights["meta"]
@@ -763,6 +769,8 @@ def frame_label(a: dict, v: dict) -> tuple[str, str]:
         jo_txt = f" · JA TOP10 관측 · KO TOP10 미관측 후보: {jo['name']} (JA {jo['rank']}위 · 한국 AI TOP10엔 없음)"
     elif jo.get("name"):
         jo_txt = f" · 일본 AI TOP10 단독 관측 후보: {jo['name']} (표기 매칭 미확인)"
+    if v.get("bag_invalid"):
+        return ("합계 확인 필요", f"같은 매장 합계(¥{fmt_int(v.get('bag', 0))})는 상품 세전가(¥{fmt_int(v.get('jp_pre', 0))}) 이상이어야 합니다 — 합계를 맞추면 판정합니다")
     if not v.get("priced"):
         return ("가격 입력 후 판정", f"{who}의 일본·한국 가격을 입력해야 판정할 수 있어요{jo_txt}")
     if v["diff"] > 300:
@@ -901,8 +909,9 @@ def build_alt_inline(cat: dict, a: dict, ins: dict, v: dict) -> str:
 
 
 def build_reversal_switch_html(cat: dict, a: dict, ins: dict, v: dict) -> str:
-    """v4 BEFORE(한국 AI 1위) 상태의 BEFORE ↔ AFTER 역전 스위치 정적 HTML (기본 예시).
-    JS renderReversalSwitch() 와 같은 문구·구조를 유지한다. 환급 문구는 v['tax_status_label'] 하나만 쓴다."""
+    """v4.1 BEFORE(한국 AI 1위) 상태의 BEFORE ↔ AFTER 역전 스위치 정적 HTML (기본 예시).
+    JS renderReversalSwitch() 와 같은 문구·구조를 유지한다: 활성 후보 요약(rs-money)을 후보 이름 바로 아래 두고,
+    대체품 소개(rs-rank)는 구분선 라벨(.rs-sublabel)로 분리한다. 환급 문구는 v['tax_status_label'] 하나만 쓴다."""
     ko1 = a.get("ko1") or {}
     ja1 = a.get("ja1") or {}
     jo = a.get("jaOnly") or {}
@@ -920,37 +929,34 @@ def build_reversal_switch_html(cat: dict, a: dict, ins: dict, v: dict) -> str:
         head = "한국 구매 +₩" + fmt_int(abs(diff))
     else:
         head = "가격 거의 동일 (±₩" + fmt_int(abs(diff)) + ")"
-    if not usable:
-        cand = f'한국 AI 1위 {ko_name} · KO 1위 {ko1.get("score")}'
-        rank = f'이 카테고리는 일본 AI 단독 후보의 표기 매칭이 확인되지 않아 대체품 전환을 제공하지 않습니다 · JA 1위 {esc(ja1.get("name"))} ({ja1.get("score")})'
-        money = f'예시 가격 ¥{jp} → 일본 실부담 ₩{eff} ({esc(tax_label)}) · 한국 구매가 ₩{kr} → {esc(v["title"])}'
-        return (
-            '<div class="reversal-switch" id="reversalSwitch" data-mode="before">'
-            '<div class="rs-panel" id="rsPanel">'
-            f'<div class="rs-head"><span class="rs-badge" id="rsBadge">BEFORE</span> <span class="rs-cand" id="rsCand">{cand}</span></div>'
-            f'<div class="rs-rank" id="rsRank">{rank}</div>'
-            f'<div class="rs-money" id="rsMoney">{money}</div>'
-            '<div class="rs-saving" id="rsSaving" hidden></div>'
-            '</div>'
-            '<button type="button" class="rs-toggle" id="reversalBtn" aria-pressed="false" disabled>일본 AI만 미는 대체품 매칭 없음</button>'
-            '</div>'
-        )
+    ko_line = f"<strong>BEFORE 후보 {ko_name} 기준</strong>"
     cand = f'한국 AI 1위 {ko_name} · KO 1위 {ko1.get("score")}'
+    saving = '<div class="rs-saving" id="rsSaving" hidden></div>'
+    head_html = f'<div class="rs-head"><span class="rs-badge" id="rsBadge">BEFORE</span> <span class="rs-cand" id="rsCand">{cand}</span></div>'
+    if not usable:
+        money = f'{ko_line} · 예시 가격 ¥{jp} → 일본 실부담 ₩{eff} ({esc(tax_label)}) · 한국 구매가 ₩{kr} → {esc(v["title"])}'
+        rank = f'이 카테고리는 일본 AI TOP10 단독 후보의 표기 매칭이 확인되지 않아 대체품 전환을 제공하지 않습니다 · JA 1위 {esc(ja1.get("name"))} ({ja1.get("score")})'
+        return (
+            '<div class="reversal-switch" id="reversalSwitch" data-mode="before"><div class="rs-panel" id="rsPanel">'
+            + head_html
+            + f'<div class="rs-money" id="rsMoney">{money}</div>'
+            + f'<div class="rs-rank" id="rsRank">{rank}</div>'
+            + saving
+            + '</div><button type="button" class="rs-toggle" id="reversalBtn" aria-pressed="false" disabled>일본 AI TOP10 단독 후보 매칭 없음</button></div>'
+        )
+    money = f'{ko_line} · 예시 가격 ¥{jp} → 일본 실부담 ₩{eff} ({esc(tax_label)}) vs 한국 구매가 ₩{kr} → {head} · 손익분기 ¥{be}'
     rank = (
+        '<span class="rs-sublabel">대체품 소개 · 별도 가격 입력</span> '
         f'일본 AI TOP10 관측 후보: {ja_name} (JA {jo.get("rank")}위 {jo.get("score")} · KO TOP10 미관측 · 한국 AI TOP10엔 없음) '
         + _src_chip(category_url_verified(cat, "ja"), "GenRank JA ↗")
     )
-    money = f'예시 가격 ¥{jp} → 일본 실부담 ₩{eff} ({esc(tax_label)}) vs 한국 구매가 ₩{kr} → {head} · 손익분기 ¥{be}'
     return (
-        '<div class="reversal-switch" id="reversalSwitch" data-mode="before">'
-        '<div class="rs-panel" id="rsPanel">'
-        f'<div class="rs-head"><span class="rs-badge" id="rsBadge">BEFORE</span> <span class="rs-cand" id="rsCand">{cand}</span></div>'
-        f'<div class="rs-rank" id="rsRank">{rank}</div>'
-        f'<div class="rs-money" id="rsMoney">{money}</div>'
-        '<div class="rs-saving" id="rsSaving" hidden></div>'
-        '</div>'
-        '<button type="button" class="rs-toggle" id="reversalBtn" aria-pressed="false">일본 AI만 미는 대체품으로 바꾸기 ⇄</button>'
-        '</div>'
+        '<div class="reversal-switch" id="reversalSwitch" data-mode="before"><div class="rs-panel" id="rsPanel">'
+        + head_html
+        + f'<div class="rs-money" id="rsMoney">{money}</div>'
+        + f'<div class="rs-rank" id="rsRank">{rank}</div>'
+        + saving
+        + '</div><button type="button" class="rs-toggle" id="reversalBtn" aria-pressed="false">일본 AI TOP10 관측 후보로 바꾸기 ⇄</button></div>'
     )
 
 
@@ -984,14 +990,20 @@ def build_static_verdict_html(cat: dict, a: dict, ins: dict, fx: dict) -> str:
         f' · <a href="#detailsInsights">실측 ↓</a>'
     )
     lk = _store_links(cat, a)
+
+    def _sa(sa_id: str, name: str, url: str, ok: bool, need: str) -> str:
+        if ok and url:
+            return f'<a class="sa-link" id="{sa_id}" href="{esc(url)}" target="_blank" rel="noopener noreferrer">{esc(name)} ↗</a>'
+        return f'<span class="sa-link" id="{sa_id}" aria-disabled="true">{esc(need)}</span>'
+
     quick = (
         '<div class="stamp-actions" id="stampActions">'
-        f'<a class="sa-link" id="saDonki" href="{esc(lk["jp"][0][1])}" target="_blank" rel="noopener noreferrer">돈키호테 ↗</a>'
-        f'<a class="sa-link" id="saRakuten" href="{esc(lk["jp"][1][1])}" target="_blank" rel="noopener noreferrer">라쿠텐 ↗</a>'
-        f'<a class="sa-link" id="saNaver" href="{esc(lk["kr"][0][1])}" target="_blank" rel="noopener noreferrer">네이버쇼핑 ↗</a>'
-        f'<a class="sa-link" id="saCoupang" href="{esc(lk["kr"][1][1])}" target="_blank" rel="noopener noreferrer">쿠팡 ↗</a>'
-        '<button type="button" class="sa-link sa-btn js-cart-add" id="stampCartBtn">캐리어에 담기</button>'
-        '</div>'
+        + _sa("saDonki", lk["jp"][0][0], lk["jp"][0][1], lk["jp_ok"], "영문/일본어명 필요")
+        + _sa("saRakuten", lk["jp"][1][0], lk["jp"][1][1], lk["jp_ok"], "영문/일본어명 필요")
+        + _sa("saNaver", lk["kr"][0][0], lk["kr"][0][1], lk["kr_ok"], "한국어명 필요")
+        + _sa("saCoupang", lk["kr"][1][0], lk["kr"][1][1], lk["kr_ok"], "한국어명 필요")
+        + '<button type="button" class="sa-link sa-btn js-cart-add" id="stampCartBtn">캐리어에 담기</button>'
+        + '</div>'
     )
     return (
         f'<div class="{v["stamp_cls"]}" id="stampBox">\n'
@@ -1022,29 +1034,78 @@ def build_static_rule_html(cat: dict, fx: dict) -> str:
     )
 
 
+HANGUL_RE = re.compile(r"[\uac00-\ud7a3]")
+
+
+def _latin_brand_token(name: str) -> str:
+    """v4.1: 한국어 상품명에서 일본 몰에 쓸 수 있는 영문 브랜드 토큰만 보수적으로 추출."""
+    n = str(name or "")
+    m = re.match(r"^([A-Za-z][A-Za-z0-9&+.\-]*)(?=\s|$)", n)
+    if m:
+        t = m.group(1)
+        if len(t) >= 3 or (len(t) == 2 and t.isupper()):
+            return t
+    m = re.search(r"\(([A-Za-z][A-Za-z0-9&+.\- ]*)\)", n)
+    if m and not HANGUL_RE.search(m.group(1)) and len(m.group(1).strip()) >= 2:
+        return m.group(1).strip()
+    return ""
+
+
+def _jp_store_query(cat: dict, a: dict, mode: str) -> tuple[str, str]:
+    """일본 쇼핑몰 검색어 — 한글 상품명을 그대로 넘기지 않는다.
+    우선순위: ① JA 후보 상품명(AFTER) ② 영문 상품명(한글 없음) ③ 상품명 속 영문 브랜드 토큰 ④ 카테고리 日本語名. 없으면 빈 문자열(링크 비활성)."""
+    if mode == "after":
+        name = (a.get("jaOnly") or {}).get("name") or (a.get("ja1") or {}).get("name") or ""
+        if name:
+            return name, "JA 후보 상품명"
+        if cat.get("name_ja"):
+            return cat["name_ja"], "카테고리 日本語名"
+        return "", ""
+    ko_name = (a.get("ko1") or {}).get("name") or ""
+    if ko_name and not HANGUL_RE.search(ko_name):
+        return ko_name, "한국 후보 영문 상품명"
+    tok = _latin_brand_token(ko_name)
+    if tok:
+        return tok, "한국 후보 영문 브랜드"
+    if cat.get("name_ja"):
+        return cat["name_ja"], "카테고리 日本語名 · 상품 일본어명 없음"
+    return "", ""
+
+
+def _kr_store_query(cat: dict, a: dict, mode: str) -> tuple[str, str]:
+    """한국 쇼핑몰 검색어 — 한국어/영문 브랜드를 유지한다."""
+    if mode == "after":
+        name = (a.get("jaOnly") or {}).get("name") or (a.get("ja1") or {}).get("name") or ""
+        tok = _latin_brand_token(name)
+        if tok:
+            return tok, "JA 후보 영문 브랜드"
+        if cat.get("name_ko"):
+            return cat["name_ko"], "카테고리 한국어명"
+        return "", ""
+    ko_name = (a.get("ko1") or {}).get("name") or cat.get("name_ko") or ""
+    if ko_name:
+        return ko_name, "한국 후보 상품명"
+    return "", ""
+
+
 def _store_links(cat: dict, a: dict, mode: str = "before") -> dict:
-    """v4: 검색 바로가기는 그 모드의 실제 후보 상품명만 사용한다."""
-    ko1 = a.get("ko1") or {}
-    jo = a.get("jaOnly") or {}
-    ja1 = a.get("ja1") or {}
-    after_name = jo.get("name") or ja1.get("name") or cat.get("name_ja") or cat.get("name_ko") or ""
-    before_name = ko1.get("name") or cat.get("name_ko") or ""
-    q_ja = after_name if mode == "after" else before_name
-    q_ko = after_name if mode == "after" else before_name
-    q_ja_plus = quote_plus(q_ja)
-    q_ko_plus = quote_plus(q_ko)
+    """v4.1: 모드별 후보의 검색어를 쓰되, 일본 몰에는 일본어/영문 검색어만 넣는다."""
+    q_ja, q_ja_src = _jp_store_query(cat, a, mode)
+    q_ko, q_ko_src = _kr_store_query(cat, a, mode)
+    jp_ok = bool(q_ja)
+    kr_ok = bool(q_ko)
     return {
-        "q_ja": q_ja, "q_ko": q_ko,
+        "q_ja": q_ja, "q_ko": q_ko, "q_ja_src": q_ja_src, "q_ko_src": q_ko_src, "jp_ok": jp_ok, "kr_ok": kr_ok,
         "jp": [
-            ("돈키호테", f"https://www.donki.com/search/?q={q_ja_plus}"),
-            ("라쿠텐", f"https://search.rakuten.co.jp/search/mall/{quote(q_ja, safe='')}/"),
-            ("아마존JP", f"https://www.amazon.co.jp/s?k={q_ja_plus}"),
-            ("Google 쇼핑", f"https://www.google.com/search?tbm=shop&q={q_ja_plus}"),
+            ("돈키호테", f"https://www.donki.com/search/?q={quote_plus(q_ja)}" if jp_ok else ""),
+            ("라쿠텐", f"https://search.rakuten.co.jp/search/mall/{quote(q_ja, safe='')}/" if jp_ok else ""),
+            ("아마존JP", f"https://www.amazon.co.jp/s?k={quote_plus(q_ja)}" if jp_ok else ""),
+            ("Google 쇼핑", f"https://www.google.com/search?tbm=shop&q={quote_plus(q_ja)}" if jp_ok else ""),
         ],
         "kr": [
-            ("네이버쇼핑", f"https://search.shopping.naver.com/search/all?query={q_ko_plus}"),
-            ("쿠팡", f"https://www.coupang.com/np/search?q={q_ko_plus}"),
-            ("올리브영", f"https://www.oliveyoung.co.kr/store/search/getSearchMain.do?query={q_ko_plus}"),
+            ("네이버쇼핑", f"https://search.shopping.naver.com/search/all?query={quote_plus(q_ko)}" if kr_ok else ""),
+            ("쿠팡", f"https://www.coupang.com/np/search?q={quote_plus(q_ko)}" if kr_ok else ""),
+            ("올리브영", f"https://www.oliveyoung.co.kr/store/search/getSearchMain.do?query={quote_plus(q_ko)}" if kr_ok else ""),
         ],
     }
 
@@ -1107,7 +1168,8 @@ def build_static_cross_html(cat: dict, a: dict, catalog: dict, ins: dict, fx: di
 
 
 def build_alt_html(cat: dict, a: dict, ins: dict, fx: dict) -> str:
-    """v4 BEFORE(한국 AI 1위) 상태 기본 예시: 원래 후보만 자기 가격으로 판정하고,
+    """v4.1 BEFORE(한국 AI 1위) 상태 기본 예시: BEFORE 요약·손익분기는 BEFORE 후보 카드 안에
+    'BEFORE 후보 <상품명> 기준' 문장으로 귀속하고, 대체품 소개는 구분선 라벨(.alt-sep)로 분리한다.
     대체 후보(AFTER)는 가격이 따로 필요하므로 미입력 안내만 표시한다 (교차 상품 가격 혼합 금지)."""
     fx100 = round(float(fx.get("jpy_to_krw") or 8.2416) * 100, 2)
     d = DEFAULT_INPUT
@@ -1134,6 +1196,11 @@ def build_alt_html(cat: dict, a: dict, ins: dict, fx: dict) -> str:
     tax_label = v.get("tax_status_label") or ("리펀드 후 세전가" if v.get("eligible") else "소비세 포함 · 환급 불가")
     be_ok = v["breakeven"]
     be_bad = d["kr"] / (v["fx"] * (1 + v["tax"]))
+    be_html = (
+        f'    <p class="alt-breakeven" id="altBreakeven"><strong>BEFORE 후보 {orig_name} 기준</strong> · 손익분기 일본 세전가 <strong>¥{fmt_int(be_ok)}</strong> — '
+        f'리펀드 조건(같은 매장·같은 날 세전 ¥5,000 이상 · 미개봉) 충족 시 이 가격 이하이면 일본 구매 유리. '
+        f'환급 불가(합계 미달·개봉) 시 손익분기 ¥{fmt_int(be_bad)}. 현재 입력 ¥{fmt_int(d["jp"])}는 {esc(v["title"])}.</p>\n'
+    )
     body = (
         '<div class="alt-grid">\n'
         '  <article class="alt-card" id="altOriginal">\n'
@@ -1141,16 +1208,16 @@ def build_alt_html(cat: dict, a: dict, ins: dict, fx: dict) -> str:
         f'    <h3>{orig_html}</h3>\n'
         f'    <p class="alt-sub">KO 전주 대비: {esc(ko1.get("move"))} · 예시 가격 ¥{fmt_int(d["jp"])} / ₩{fmt_int(d["kr"])} 기준</p>\n'
         f'    <div class="alt-receipt">일본 실부담 ₩{fmt_int(v["jp_eff_krw"])} ({esc(tax_label)}) → <strong>{esc(v["title"])}</strong></div>\n'
+        + be_html +
         '  </article>\n'
         '  <article class="alt-card" id="altSubstitute">\n'
+        '    <div class="alt-sep"><span>대체품 소개 · 가격은 AFTER에서 별도 입력</span></div>\n'
         f'    <div class="alt-tag">대체 후보 · {esc(jo_label)} | JA {jo.get("rank")}위 (JA {jo.get("score")}) {_src_chip(jl or ja_url, "GenRank JA ↗")}</div>\n'
         f'    <h3>{sub_html}</h3>\n'
         f'    <p class="alt-sub">JA {jo.get("rank")}위 · JA TOP10 관측 · KO TOP10 미관측(한국 AI TOP10엔 없음) — {esc(sub_name_raw)}의 일본·한국 가격을 입력해야 판정할 수 있어요 (AFTER로 전환해 입력)</p>\n'
         '    <div class="alt-receipt">가격 입력 후 판정</div>\n'
         '  </article>\n'
         '</div>\n'
-        f'<p class="alt-breakeven" id="altBreakeven"><strong>손익분기 일본 세전가 ¥{fmt_int(be_ok)}</strong> — 리펀드 조건(같은 매장·같은 날 세전 ¥5,000 이상 · 미개봉) 충족 시 이 가격 이하이면 일본 구매 유리. '
-        f'환급 불가(합계 미달·개봉) 시 손익분기 ¥{fmt_int(be_bad)}. 현재 입력 ¥{fmt_int(d["jp"])}는 {esc(v["title"])} (BEFORE 후보 {orig_name}).</p>\n'
         f'<p class="alt-meta" id="altMeta">가격은 후보별로 입력한 값을 그 후보에만 적용하며 실제 매장가가 아닙니다. 손익분기 = 한국 구매가 ÷ 적용 환율(100 JPY = ₩{fx100}). '
         f'측정 주·버전 차이(ko {esc(ins["meta"]["ko"]["edition"])} 주간 v{esc(ins["meta"]["ko"]["version"])} / ja {esc(ins["meta"]["ja"]["edition"])} 월간 v{esc(ins["meta"]["ja"]["version"])})로 '
         f'<strong>TOP10 관측 여부 참고 비교</strong>이며 순위 차 단정이 아닙니다. TOP10 밖이라도 추천하지 않거나 품질이 낮다는 뜻이 아닙니다. '
@@ -1161,14 +1228,27 @@ def build_alt_html(cat: dict, a: dict, ins: dict, fx: dict) -> str:
 
 def build_actions_html(cat: dict, a: dict) -> str:
     lk = _store_links(cat, a)
-    jp = "".join(
-        f'<a class="na-link" href="{esc(u)}" target="_blank" rel="noopener noreferrer">{esc(n)} ↗</a>' for n, u in lk["jp"]
+
+    def links(arr, ok: bool, need: str) -> str:
+        if ok:
+            return "".join(
+                f'<a class="na-link" href="{esc(u)}" target="_blank" rel="noopener noreferrer">{esc(n)} ↗</a>'
+                for n, u in arr if u
+            )
+        return "".join(f'<span class="na-link" aria-disabled="true">{esc(n)} · {esc(need)}</span>' for n, _ in arr)
+
+    q_ja = (
+        f'<strong>{esc(lk["q_ja"])}</strong> <span class="na-src">({esc(lk["q_ja_src"])})</span>'
+        if lk["q_ja"] else '<span class="na-src">영문/일본어명 필요 — 일본어·영문 상품명이 없어 일본 몰 검색을 비활성화했습니다</span>'
     )
-    kr = "".join(
-        f'<a class="na-link" href="{esc(u)}" target="_blank" rel="noopener noreferrer">{esc(n)} ↗</a>' for n, u in lk["kr"]
+    q_ko = (
+        f'<strong>{esc(lk["q_ko"])}</strong> <span class="na-src">({esc(lk["q_ko_src"])})</span>'
+        if lk["q_ko"] else '<span class="na-src">한국어명 필요</span>'
     )
+    jp = links(lk["jp"], lk["jp_ok"], "영문/일본어명 필요")
+    kr = links(lk["kr"], lk["kr_ok"], "한국어명 필요")
     return '<div id="naBody">' + (
-        f'<div class="na-query">일본 검색어: <strong>{esc(lk["q_ja"])}</strong> · 한국 검색어: <strong>{esc(lk["q_ko"])}</strong></div>\n'
+        f'<div class="na-query">일본 검색어: {q_ja} · 한국 검색어: {q_ko}</div>\n'
         '<div class="na-grid">\n'
         f'  <div class="na-group"><div class="na-label">일본 구매처 검색 (새 창)</div><div class="na-links">{jp}</div></div>\n'
         f'  <div class="na-group"><div class="na-label">한국 최저가 비교 (새 창)</div><div class="na-links">{kr}</div></div>\n'
@@ -1255,7 +1335,7 @@ def build_insights_html(ins: dict) -> str:
         jtxt = " · ".join(f'{esc(b["label"])} <strong>{b["count"]}개</strong>' for b in jb[:2])
         ktxt = " · ".join(f'{esc(b["label"])} <strong>{b["count"]}개</strong>' for b in kb[:2])
         out.append(
-            '      <article class="wow-card"><span class="wow-k">③ 한쪽 AI만 미는 브랜드</span>'
+            '      <article class="wow-card"><span class="wow-k">③ 한쪽 AI TOP10에만 관측된 브랜드</span>'
             f'<h3>일본 AI: {jtxt} <span class="wow-vs">vs</span> 한국 AI: {ktxt}</h3>'
             f'<p class="wow-sub">카테고리 관측 수 기준 · GenRank.com API v2 스냅샷 · '
             f'<a href="#dirTitle">157개 카테고리 색인 ↓</a></p></article>'

@@ -6,7 +6,7 @@
 <title>역전영수증 · 계산대 앞 10초 구매판정 — 일본 현지가 vs 한국가 · 공항 리펀드</title>
 <meta name="description" content="한국 AI TOP10엔 없고, 일본 AI는 추천 — 계산대 앞 10초 구매판정. 일본 현지가(¥)와 한국 구매가(₩)를 넣으면 2026-11-01 일본 리펀드제와 한국 관세청고시 제2026-16호(휴대품 면세 $800)로 사라·말아라와 손익분기 ¥을 즉시 판정합니다. GenRank.com API v2 응답 스냅샷의 한국·일본 AI 추천 157개 카테고리에서 일본 AI TOP10 관측 후보로 바꾸기(BEFORE ↔ AFTER) 비교와 후보별 가격 판정을 보여 줍니다. AI 모델 추천 순위이며 판매량·품질 순위가 아닙니다.">
 <meta property="og:title" content="역전영수증 · 계산대 앞 10초 구매판정 (일본 현지가 vs 한국가 · 공항 리펀드)">
-<meta property="og:description" content="한국 AI TOP10엔 없고, 일본 AI는 추천 — 일본에서만 뜨는 물건인지, 지금 살지 계산대 앞 10초 판정 영수증. 2026-11-01 일본 리펀드제·한국 면세 $800 반영, 일본 AI TOP10 관측 후보 BEFORE ↔ AFTER 후보별 가격 비교.">
+<meta property="og:description" content="한국 AI TOP10엔 없고, 일본 AI는 추천 — 한국 AI TOP10 미관측 · 일본 AI TOP10 관측 후보인지, 지금 살지 계산대 앞 10초 판정 영수증. 2026-11-01 일본 리펀드제·한국 면세 $800 반영, 일본 AI TOP10 관측 후보 BEFORE ↔ AFTER 후보별 가격 비교.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://berserksts787-pixel.github.io/yeokjeon-receipt/">
 <meta property="og:site_name" content="역전영수증 (Yeokjeon Receipt)">
@@ -17,7 +17,7 @@
 <meta property="og:image:alt" content="역전영수증 — 계산대 앞 10초 구매판정 영수증">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="역전영수증 · 계산대 앞 10초 구매판정 (일본 현지가 vs 한국가 · 공항 리펀드)">
-<meta name="twitter:description" content="한국 AI TOP10엔 없고, 일본 AI는 추천 — 일본에서만 뜨는 물건인지, 지금 살지 계산대 앞 10초 판정 영수증. 2026-11-01 일본 리펀드제·한국 면세 $800 반영, 일본 AI TOP10 관측 후보 BEFORE ↔ AFTER 후보별 가격 비교.">
+<meta name="twitter:description" content="한국 AI TOP10엔 없고, 일본 AI는 추천 — 한국 AI TOP10 미관측 · 일본 AI TOP10 관측 후보인지, 지금 살지 계산대 앞 10초 판정 영수증. 2026-11-01 일본 리펀드제·한국 면세 $800 반영, 일본 AI TOP10 관측 후보 BEFORE ↔ AFTER 후보별 가격 비교.">
 <meta name="twitter:image" content="https://berserksts787-pixel.github.io/yeokjeon-receipt/assets/og-yeokjeon-receipt.png">
 <meta name="twitter:image:alt" content="역전영수증 — 계산대 앞 10초 구매판정 영수증">
 <link rel="canonical" href="https://berserksts787-pixel.github.io/yeokjeon-receipt/">
@@ -748,10 +748,11 @@
     .evidence-line { margin-top: 3px; padding-top: 3px; font-size: 8px; line-height: 1.36; }
     .stamp-note { font-size: 7.5px; line-height: 1.32; margin-top: 3px; }
     .revisit-bar { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; margin-top: 5px; }
-    .revisit-btn { min-height: 42px; padding: 3px 2px; font-size: 10px; line-height: 1.15; flex-direction: column; gap: 1px; }
+    .revisit-btn { min-height: 44px; padding: 4px 2px; font-size: 10px; line-height: 1.2; flex-direction: column; gap: 2px; }
     .revisit-btn .rv-full { display: none; }
-    .revisit-btn .rv-short { display: inline; }
-    .revisit-btn span { font-size: 8.5px; }
+    .revisit-btn .rv-short { display: inline; font-size: 10px; line-height: 1.15; }
+    .revisit-btn span { font-size: 8.5px; line-height: 1.2; }
+    #revisitCartTotal { font-family: var(--mono); font-size: 8.5px; line-height: 1.2; white-space: nowrap; }
     .week-change { font-size: 9px; padding: 4px 6px; }
     .rule-wrap { margin-top: 5px; }
     .rule-wrap .rule-box { padding: 5px 7px; font-size: 9.5px; line-height: 1.32; }
@@ -764,6 +765,17 @@
 
   .sa-link[disabled], .na-link[disabled], .revisit-btn[disabled] { opacity: .55; cursor: not-allowed; }
   .rule-wrap .rule-box[hidden] { display: none; }
+  /* ================= v4.1: 합계 모순 가드 · 검색어 출처 · 손익분기 귀속 ================= */
+  .bag-fix { margin-top: 5px; min-height: 34px; font-size: 10.5px; background: var(--sheet); }
+  .na-src { color: var(--muted); font-size: 9.5px; }
+  .rs-sublabel { display: inline-block; font-family: var(--sans); font-size: 8.5px; font-weight: 800; padding: 0 4px; border: 1px solid currentColor; margin-right: 3px; vertical-align: 1px; }
+  .reversal-switch[data-mode="before"] .rs-rank { border-top: 1px dashed var(--line); padding-top: 3px; margin-top: 1px; }
+  .alt-sep { display: flex; align-items: center; gap: 6px; font-family: var(--mono); font-size: 9.5px; font-weight: 700; color: var(--muted); margin: 0 0 5px; }
+  .alt-sep::after { content: ""; flex: 1; border-top: 1px dashed var(--line); }
+  .sa-link[aria-disabled="true"], .na-link[aria-disabled="true"] { opacity: .55; cursor: not-allowed; }
+  @media (max-width: 460px) {
+    .bag-fix { min-height: 32px; font-size: 10px; padding: 4px 8px; }
+  }
 </style>
 </head>
 <body>
@@ -852,8 +864,8 @@
           <div class="big" id="verdictTitle">한국 구매 유리 (+₩352)</div>
           <div class="detail" id="verdictDetail">일본 실부담 ₩22,252 (리펀드 후 세전가) · <strong class="be">손익분기 ¥2,657</strong><br>선결제 ¥2,970 · 환급 ¥270 (₩2,225)</div>
           <div class="reversal-fact" id="reversalFact"><span class="rf-k">역수입 역전 팩트</span><p class="rf-main" id="reversalMain">일본 AI 1위로 민 쿠션이 한국 브랜드(<a href="https://www.genrank.com/ja-jp/e/tirtir-%E3%83%9E%E3%82%B9%E3%82%AF-%E3%83%95%E3%82%A3%E3%83%83%E3%83%88-%E3%83%AC%E3%83%83%E3%83%89-%E3%82%AF%E3%83%83%E3%82%B7%E3%83%A7%E3%83%B3" target="_blank" rel="noopener noreferrer">TIRTIR</a>) — 한국 AI TOP10엔 없음 · 가격을 각각 넣어 비교하세요</p></div>
-          <div class="reversal-switch" id="reversalSwitch" data-mode="before"><div class="rs-panel" id="rsPanel"><div class="rs-head"><span class="rs-badge" id="rsBadge">BEFORE</span> <span class="rs-cand" id="rsCand">한국 AI 1위 <a href="https://www.genrank.com/ko-kr/e/%EC%A0%95%EC%83%98%EB%AC%BC-%EC%97%90%EC%84%BC%EC%85%9C-%EC%8A%A4%ED%82%A8-%EB%88%84%EB%8D%94-%EC%BF%A0%EC%85%98" target="_blank" rel="noopener noreferrer">정샘물 에센셜 스킨 누더 쿠션</a> · KO 1위 83.1</span></div><div class="rs-rank" id="rsRank">일본 AI TOP10 관측 후보: <a href="https://www.genrank.com/ja-jp/e/tirtir-%E3%83%9E%E3%82%B9%E3%82%AF-%E3%83%95%E3%82%A3%E3%83%83%E3%83%88-%E3%83%AC%E3%83%83%E3%83%89-%E3%82%AF%E3%83%83%E3%82%B7%E3%83%A7%E3%83%B3" target="_blank" rel="noopener noreferrer">TIRTIR マスク フィット レッド クッション</a> (JA 1위 61.6 · KO TOP10 미관측 · 한국 AI TOP10엔 없음) <a class="src-chip" href="https://www.genrank.com/ja-jp/c/products-beauty-base-makeup" target="_blank" rel="noopener noreferrer">GenRank JA ↗</a></div><div class="rs-money" id="rsMoney">예시 가격 ¥2,700 → 일본 실부담 ₩22,252 (리펀드 후 세전가) vs 한국 구매가 ₩21,900 → 한국 구매 +₩352 · 손익분기 ¥2,657</div><div class="rs-saving" id="rsSaving" hidden></div></div><button type="button" class="rs-toggle" id="reversalBtn" aria-pressed="false">일본 AI만 미는 대체품으로 바꾸기 ⇄</button></div>
-          <div class="stamp-actions" id="stampActions"><a class="sa-link" id="saDonki" href="https://www.donki.com/search/?q=%EC%A0%95%EC%83%98%EB%AC%BC+%EC%97%90%EC%84%BC%EC%85%9C+%EC%8A%A4%ED%82%A8+%EB%88%84%EB%8D%94+%EC%BF%A0%EC%85%98" target="_blank" rel="noopener noreferrer">돈키호테 ↗</a><a class="sa-link" id="saRakuten" href="https://search.rakuten.co.jp/search/mall/%EC%A0%95%EC%83%98%EB%AC%BC%20%EC%97%90%EC%84%BC%EC%85%9C%20%EC%8A%A4%ED%82%A8%20%EB%88%84%EB%8D%94%20%EC%BF%A0%EC%85%98/" target="_blank" rel="noopener noreferrer">라쿠텐 ↗</a><a class="sa-link" id="saNaver" href="https://search.shopping.naver.com/search/all?query=%EC%A0%95%EC%83%98%EB%AC%BC+%EC%97%90%EC%84%BC%EC%85%9C+%EC%8A%A4%ED%82%A8+%EB%88%84%EB%8D%94+%EC%BF%A0%EC%85%98" target="_blank" rel="noopener noreferrer">네이버쇼핑 ↗</a><a class="sa-link" id="saCoupang" href="https://www.coupang.com/np/search?q=%EC%A0%95%EC%83%98%EB%AC%BC+%EC%97%90%EC%84%BC%EC%85%9C+%EC%8A%A4%ED%82%A8+%EB%88%84%EB%8D%94+%EC%BF%A0%EC%85%98" target="_blank" rel="noopener noreferrer">쿠팡 ↗</a><button type="button" class="sa-link sa-btn js-cart-add" id="stampCartBtn">캐리어에 담기</button></div>
+          <div class="reversal-switch" id="reversalSwitch" data-mode="before"><div class="rs-panel" id="rsPanel"><div class="rs-head"><span class="rs-badge" id="rsBadge">BEFORE</span> <span class="rs-cand" id="rsCand">한국 AI 1위 <a href="https://www.genrank.com/ko-kr/e/%EC%A0%95%EC%83%98%EB%AC%BC-%EC%97%90%EC%84%BC%EC%85%9C-%EC%8A%A4%ED%82%A8-%EB%88%84%EB%8D%94-%EC%BF%A0%EC%85%98" target="_blank" rel="noopener noreferrer">정샘물 에센셜 스킨 누더 쿠션</a> · KO 1위 83.1</span></div><div class="rs-money" id="rsMoney"><strong>BEFORE 후보 <a href="https://www.genrank.com/ko-kr/e/%EC%A0%95%EC%83%98%EB%AC%BC-%EC%97%90%EC%84%BC%EC%85%9C-%EC%8A%A4%ED%82%A8-%EB%88%84%EB%8D%94-%EC%BF%A0%EC%85%98" target="_blank" rel="noopener noreferrer">정샘물 에센셜 스킨 누더 쿠션</a> 기준</strong> · 예시 가격 ¥2,700 → 일본 실부담 ₩22,252 (리펀드 후 세전가) vs 한국 구매가 ₩21,900 → 한국 구매 +₩352 · 손익분기 ¥2,657</div><div class="rs-rank" id="rsRank"><span class="rs-sublabel">대체품 소개 · 별도 가격 입력</span> 일본 AI TOP10 관측 후보: <a href="https://www.genrank.com/ja-jp/e/tirtir-%E3%83%9E%E3%82%B9%E3%82%AF-%E3%83%95%E3%82%A3%E3%83%83%E3%83%88-%E3%83%AC%E3%83%83%E3%83%89-%E3%82%AF%E3%83%83%E3%82%B7%E3%83%A7%E3%83%B3" target="_blank" rel="noopener noreferrer">TIRTIR マスク フィット レッド クッション</a> (JA 1위 61.6 · KO TOP10 미관측 · 한국 AI TOP10엔 없음) <a class="src-chip" href="https://www.genrank.com/ja-jp/c/products-beauty-base-makeup" target="_blank" rel="noopener noreferrer">GenRank JA ↗</a></div><div class="rs-saving" id="rsSaving" hidden></div></div><button type="button" class="rs-toggle" id="reversalBtn" aria-pressed="false">일본 AI TOP10 관측 후보로 바꾸기 ⇄</button></div>
+          <div class="stamp-actions" id="stampActions"><a class="sa-link" id="saDonki" href="https://www.donki.com/search/?q=%E3%83%99%E3%83%BC%E3%82%B9%E3%83%A1%E3%82%A4%E3%82%AF" target="_blank" rel="noopener noreferrer">돈키호테 ↗</a><a class="sa-link" id="saRakuten" href="https://search.rakuten.co.jp/search/mall/%E3%83%99%E3%83%BC%E3%82%B9%E3%83%A1%E3%82%A4%E3%82%AF/" target="_blank" rel="noopener noreferrer">라쿠텐 ↗</a><a class="sa-link" id="saNaver" href="https://search.shopping.naver.com/search/all?query=%EC%A0%95%EC%83%98%EB%AC%BC+%EC%97%90%EC%84%BC%EC%85%9C+%EC%8A%A4%ED%82%A8+%EB%88%84%EB%8D%94+%EC%BF%A0%EC%85%98" target="_blank" rel="noopener noreferrer">네이버쇼핑 ↗</a><a class="sa-link" id="saCoupang" href="https://www.coupang.com/np/search?q=%EC%A0%95%EC%83%98%EB%AC%BC+%EC%97%90%EC%84%BC%EC%85%9C+%EC%8A%A4%ED%82%A8+%EB%88%84%EB%8D%94+%EC%BF%A0%EC%85%98" target="_blank" rel="noopener noreferrer">쿠팡 ↗</a><button type="button" class="sa-link sa-btn js-cart-add" id="stampCartBtn">캐리어에 담기</button></div>
           <p class="evidence-line" id="evidenceLine"><strong>실측 근거</strong> · 1위 불일치 <strong>144/157(91.7%)</strong> · TOP10 일치 <strong>0/10</strong> <a class="src-chip" href="https://www.genrank.com/ko-kr/c/products-beauty-base-makeup" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a> <a class="src-chip" href="https://www.genrank.com/ja-jp/c/products-beauty-base-makeup" target="_blank" rel="noopener noreferrer">GenRank JA ↗</a> · ko 12-20 / ja 11-29 · <a href="#detailsInsights">실측 ↓</a></p>
           <p class="stamp-note" id="stampNote">※ 예시 가격(시뮬레이션) · ko 2026-12-20 주간 v7.2 / ja 2026-11-29 월간 v6.1 측정 주·버전 차이 · 표기 매칭 기준 참고 비교 · AI 추천 순위(판매량·품질 순위 아님)</p>
         </div>
@@ -886,7 +898,7 @@
 후보: 정샘물 에센셜 스킨 누더 쿠션 (BEFORE · 한국 AI 1위)
 판정: 한국 구매 유리 (+₩352)
 역수입 역전 팩트: 일본 AI 1위로 민 쿠션이 한국 브랜드(TIRTIR) — 한국 AI TOP10엔 없음 · 가격을 각각 넣어 비교하세요
-비교 모드: BEFORE · 한국 AI 1위 — BEFORE | 한국 AI 1위 정샘물 에센셜 스킨 누더 쿠션 · KO 1위 83.1 | 일본 AI TOP10 관측 후보: TIRTIR マスク フィット レッド クッション (JA 1위 61.6 · KO TOP10 미관측 · 한국 AI TOP10엔 없음) GenRank JA ↗ | 예시 가격 ¥2,700 → 일본 실부담 ₩22,252 (리펀드 후 세전가) vs 한국 구매가 ₩21,900 → 한국 구매 +₩352 · 손익분기 ¥2,657
+비교 모드: BEFORE · 한국 AI 1위 — BEFORE | 한국 AI 1위 정샘물 에센셜 스킨 누더 쿠션 · KO 1위 83.1 | BEFORE 후보 정샘물 에센셜 스킨 누더 쿠션 기준 · 예시 가격 ¥2,700 → 일본 실부담 ₩22,252 (리펀드 후 세전가) vs 한국 구매가 ₩21,900 → 한국 구매 +₩352 · 손익분기 ¥2,657 | 대체품 소개 · 별도 가격 입력 일본 AI TOP10 관측 후보: TIRTIR マスク フィット レッド クッション (JA 1위 61.6 · KO TOP10 미관측 · 한국 AI TOP10엔 없음) GenRank JA ↗
 입력: 일본 세전가 ¥2,700 · 한국 구매가 ₩21,900 · 같은 매장 합계 ¥5,400 · 총 입국 구매액 $320
 조건: 소비세 10% · 출국 전 미개봉 유지
 환율: 100 JPY = 824.16원 (ECB 2026-12-24 기준 · 직접 조정값)
@@ -929,15 +941,16 @@ GREEN · 리펀드·면세 통과:
     <h3><a href="https://www.genrank.com/ko-kr/e/%EC%A0%95%EC%83%98%EB%AC%BC-%EC%97%90%EC%84%BC%EC%85%9C-%EC%8A%A4%ED%82%A8-%EB%88%84%EB%8D%94-%EC%BF%A0%EC%85%98" target="_blank" rel="noopener noreferrer">정샘물 에센셜 스킨 누더 쿠션</a></h3>
     <p class="alt-sub">KO 전주 대비: 유지 · 예시 가격 ¥2,700 / ₩21,900 기준</p>
     <div class="alt-receipt">일본 실부담 ₩22,252 (리펀드 후 세전가) → <strong>한국 구매 유리 (+₩352)</strong></div>
+    <p class="alt-breakeven" id="altBreakeven"><strong>BEFORE 후보 정샘물 에센셜 스킨 누더 쿠션 기준</strong> · 손익분기 일본 세전가 <strong>¥2,657</strong> — 리펀드 조건(같은 매장·같은 날 세전 ¥5,000 이상 · 미개봉) 충족 시 이 가격 이하이면 일본 구매 유리. 환급 불가(합계 미달·개봉) 시 손익분기 ¥2,416. 현재 입력 ¥2,700는 한국 구매 유리 (+₩352).</p>
   </article>
   <article class="alt-card" id="altSubstitute">
+    <div class="alt-sep"><span>대체품 소개 · 가격은 AFTER에서 별도 입력</span></div>
     <div class="alt-tag">대체 후보 · JA TOP10 관측 · KO TOP10 미관측 (한국 AI TOP10엔 없음 · 표기 매칭 확인) | JA 1위 (JA 61.6) <a class="src-chip" href="https://www.genrank.com/ja-jp/e/tirtir-%E3%83%9E%E3%82%B9%E3%82%AF-%E3%83%95%E3%82%A3%E3%83%83%E3%83%88-%E3%83%AC%E3%83%83%E3%83%89-%E3%82%AF%E3%83%83%E3%82%B7%E3%83%A7%E3%83%B3" target="_blank" rel="noopener noreferrer">GenRank JA ↗</a></div>
     <h3><a href="https://www.genrank.com/ja-jp/e/tirtir-%E3%83%9E%E3%82%B9%E3%82%AF-%E3%83%95%E3%82%A3%E3%83%83%E3%83%88-%E3%83%AC%E3%83%83%E3%83%89-%E3%82%AF%E3%83%83%E3%82%B7%E3%83%A7%E3%83%B3" target="_blank" rel="noopener noreferrer">TIRTIR マスク フィット レッド クッション</a></h3>
     <p class="alt-sub">JA 1위 · JA TOP10 관측 · KO TOP10 미관측(한국 AI TOP10엔 없음) — TIRTIR マスク フィット レッド クッション의 일본·한국 가격을 입력해야 판정할 수 있어요 (AFTER로 전환해 입력)</p>
     <div class="alt-receipt">가격 입력 후 판정</div>
   </article>
 </div>
-<p class="alt-breakeven" id="altBreakeven"><strong>손익분기 일본 세전가 ¥2,657</strong> — 리펀드 조건(같은 매장·같은 날 세전 ¥5,000 이상 · 미개봉) 충족 시 이 가격 이하이면 일본 구매 유리. 환급 불가(합계 미달·개봉) 시 손익분기 ¥2,416. 현재 입력 ¥2,700는 한국 구매 유리 (+₩352) (BEFORE 후보 정샘물 에센셜 스킨 누더 쿠션).</p>
 <p class="alt-meta" id="altMeta">가격은 후보별로 입력한 값을 그 후보에만 적용하며 실제 매장가가 아닙니다. 손익분기 = 한국 구매가 ÷ 적용 환율(100 JPY = ₩824.16). 측정 주·버전 차이(ko 2026-12-20 주간 v7.2 / ja 2026-11-29 월간 v6.1)로 <strong>TOP10 관측 여부 참고 비교</strong>이며 순위 차 단정이 아닙니다. TOP10 밖이라도 추천하지 않거나 품질이 낮다는 뜻이 아닙니다. <a href="https://www.genrank.com/ko-kr/c/products-beauty-base-makeup" target="_blank" rel="noopener noreferrer">GenRank KO 카테고리 ↗</a> · <a href="https://www.genrank.com/ja-jp/c/products-beauty-base-makeup" target="_blank" rel="noopener noreferrer">GenRank JA 카테고리 ↗</a></p></div>
   <!-- STATIC_ALT:END -->
     </section>
@@ -945,9 +958,9 @@ GREEN · 리펀드·면세 통과:
     <section class="next-actions" id="nextActions" aria-labelledby="naTitle">
       <div class="na-title" id="naTitle">다음 행동 — 판정 뒤 바로 이어서</div>
       <!-- STATIC_ACTIONS:START -->
-<div id="naBody"><div class="na-query">일본 검색어: <strong>정샘물 에센셜 스킨 누더 쿠션</strong> · 한국 검색어: <strong>정샘물 에센셜 스킨 누더 쿠션</strong></div>
+<div id="naBody"><div class="na-query">일본 검색어: <strong>ベースメイク</strong> <span class="na-src">(카테고리 日本語名 · 상품 일본어명 없음)</span> · 한국 검색어: <strong>정샘물 에센셜 스킨 누더 쿠션</strong> <span class="na-src">(한국 후보 상품명)</span></div>
 <div class="na-grid">
-  <div class="na-group"><div class="na-label">일본 구매처 검색 (새 창)</div><div class="na-links"><a class="na-link" href="https://www.donki.com/search/?q=%EC%A0%95%EC%83%98%EB%AC%BC+%EC%97%90%EC%84%BC%EC%85%9C+%EC%8A%A4%ED%82%A8+%EB%88%84%EB%8D%94+%EC%BF%A0%EC%85%98" target="_blank" rel="noopener noreferrer">돈키호테 ↗</a><a class="na-link" href="https://search.rakuten.co.jp/search/mall/%EC%A0%95%EC%83%98%EB%AC%BC%20%EC%97%90%EC%84%BC%EC%85%9C%20%EC%8A%A4%ED%82%A8%20%EB%88%84%EB%8D%94%20%EC%BF%A0%EC%85%98/" target="_blank" rel="noopener noreferrer">라쿠텐 ↗</a><a class="na-link" href="https://www.amazon.co.jp/s?k=%EC%A0%95%EC%83%98%EB%AC%BC+%EC%97%90%EC%84%BC%EC%85%9C+%EC%8A%A4%ED%82%A8+%EB%88%84%EB%8D%94+%EC%BF%A0%EC%85%98" target="_blank" rel="noopener noreferrer">아마존JP ↗</a><a class="na-link" href="https://www.google.com/search?tbm=shop&amp;q=%EC%A0%95%EC%83%98%EB%AC%BC+%EC%97%90%EC%84%BC%EC%85%9C+%EC%8A%A4%ED%82%A8+%EB%88%84%EB%8D%94+%EC%BF%A0%EC%85%98" target="_blank" rel="noopener noreferrer">Google 쇼핑 ↗</a></div></div>
+  <div class="na-group"><div class="na-label">일본 구매처 검색 (새 창)</div><div class="na-links"><a class="na-link" href="https://www.donki.com/search/?q=%E3%83%99%E3%83%BC%E3%82%B9%E3%83%A1%E3%82%A4%E3%82%AF" target="_blank" rel="noopener noreferrer">돈키호테 ↗</a><a class="na-link" href="https://search.rakuten.co.jp/search/mall/%E3%83%99%E3%83%BC%E3%82%B9%E3%83%A1%E3%82%A4%E3%82%AF/" target="_blank" rel="noopener noreferrer">라쿠텐 ↗</a><a class="na-link" href="https://www.amazon.co.jp/s?k=%E3%83%99%E3%83%BC%E3%82%B9%E3%83%A1%E3%82%A4%E3%82%AF" target="_blank" rel="noopener noreferrer">아마존JP ↗</a><a class="na-link" href="https://www.google.com/search?tbm=shop&amp;q=%E3%83%99%E3%83%BC%E3%82%B9%E3%83%A1%E3%82%A4%E3%82%AF" target="_blank" rel="noopener noreferrer">Google 쇼핑 ↗</a></div></div>
   <div class="na-group"><div class="na-label">한국 최저가 비교 (새 창)</div><div class="na-links"><a class="na-link" href="https://search.shopping.naver.com/search/all?query=%EC%A0%95%EC%83%98%EB%AC%BC+%EC%97%90%EC%84%BC%EC%85%9C+%EC%8A%A4%ED%82%A8+%EB%88%84%EB%8D%94+%EC%BF%A0%EC%85%98" target="_blank" rel="noopener noreferrer">네이버쇼핑 ↗</a><a class="na-link" href="https://www.coupang.com/np/search?q=%EC%A0%95%EC%83%98%EB%AC%BC+%EC%97%90%EC%84%BC%EC%85%9C+%EC%8A%A4%ED%82%A8+%EB%88%84%EB%8D%94+%EC%BF%A0%EC%85%98" target="_blank" rel="noopener noreferrer">쿠팡 ↗</a><a class="na-link" href="https://www.oliveyoung.co.kr/store/search/getSearchMain.do?query=%EC%A0%95%EC%83%98%EB%AC%BC+%EC%97%90%EC%84%BC%EC%85%9C+%EC%8A%A4%ED%82%A8+%EB%88%84%EB%8D%94+%EC%BF%A0%EC%85%98" target="_blank" rel="noopener noreferrer">올리브영 ↗</a></div></div>
   <div class="na-group"><div class="na-label">이 영수증 이어가기</div><div class="na-links"><button type="button" class="na-link na-btn" id="cartAddBtn">내 장바구니에 담기 ($800 누적)</button><a class="na-link" href="#cartSection">공항 리펀드 체크리스트 &amp; .ics 알림</a></div></div>
 </div></div>
@@ -994,7 +1007,7 @@ GREEN · 리펀드·면세 통과:
     <div class="wow-grid">
       <article class="wow-card"><span class="wow-k">① 역수입 역전</span><h3>한국 브랜드인데 일본 AI TOP3에 뜬 3곳</h3><ul class="wow-list"><li><strong>베이스 메이크업</strong> JA 1위 TIRTIR マスク フィット レッド クッション · <span class="wow-brand">TIRTIR</span> <a class="src-chip" href="https://www.genrank.com/ja-jp/e/tirtir-%E3%83%9E%E3%82%B9%E3%82%AF-%E3%83%95%E3%82%A3%E3%83%83%E3%83%88-%E3%83%AC%E3%83%83%E3%83%89-%E3%82%AF%E3%83%83%E3%82%B7%E3%83%A7%E3%83%B3" target="_blank" rel="noopener noreferrer">GenRank ↗</a> <a href="c/products-beauty-base-makeup.html">시트 →</a></li><li><strong>네일 케어</strong> JA 1위 ohora · <span class="wow-brand">OHORA</span> <a class="src-chip" href="https://www.genrank.com/ja-jp/e/ohora-2" target="_blank" rel="noopener noreferrer">GenRank ↗</a> <a href="c/products-beauty-nails.html">시트 →</a></li><li><strong>마스크팩</strong> JA 2위 innisfree スーパーヴォルカニック ポア クレイマスク · <span class="wow-brand">INNISFREE</span> <a class="src-chip" href="https://www.genrank.com/ja-jp/e/innisfree-%E3%82%B9%E3%83%BC%E3%83%91%E3%83%BC%E3%83%B4%E3%82%A9%E3%83%AB%E3%82%AB%E3%83%8B%E3%83%83%E3%82%AF-%E3%83%9D%E3%82%A2-%E3%82%AF%E3%83%AC%E3%82%A4%E3%83%9E%E3%82%B9%E3%82%AF" target="_blank" rel="noopener noreferrer">GenRank ↗</a> <a href="c/products-beauty-masks.html">시트 →</a></li></ul></article>
       <article class="wow-card"><span class="wow-k">② 한국 주간 급상승 1위</span><h3>아디다스 아디제로 드롭셋 프로 132위 → 9위 <span class="gain-num">▲123</span></h3><p class="wow-sub">러닝화 및 러닝 장비 · 점수 61.9 · ko 주간 v7.2 <a class="src-chip" href="https://www.genrank.com/ko-kr/e/%EC%95%84%EB%94%94%EB%8B%A4%EC%8A%A4-%EC%95%84%EB%94%94%EC%A0%9C%EB%A1%9C-%EB%93%9C%EB%A1%AD%EC%85%8B-%ED%94%84%EB%A1%9C" target="_blank" rel="noopener noreferrer">GenRank 브랜드 ↗</a> <a class="src-chip" href="https://www.genrank.com/ko-kr/c/products-sports-running" target="_blank" rel="noopener noreferrer">GenRank 카테고리 ↗</a> <a href="https://berserksts787-pixel.github.io/yeokjeon-receipt/c/products-sports-running.html">카테고리 시트 →</a></p></article>
-      <article class="wow-card"><span class="wow-k">③ 한쪽 AI만 미는 브랜드</span><h3>일본 AI: Panasonic <strong>16개</strong> · MUJI (無印良品) <strong>11개</strong> <span class="wow-vs">vs</span> 한국 AI: 다이소 <strong>9개</strong> · Round Lab <strong>8개</strong></h3><p class="wow-sub">카테고리 관측 수 기준 · GenRank.com API v2 스냅샷 · <a href="#dirTitle">157개 카테고리 색인 ↓</a></p></article>
+      <article class="wow-card"><span class="wow-k">③ 한쪽 AI TOP10에만 관측된 브랜드</span><h3>일본 AI: Panasonic <strong>16개</strong> · MUJI (無印良品) <strong>11개</strong> <span class="wow-vs">vs</span> 한국 AI: 다이소 <strong>9개</strong> · Round Lab <strong>8개</strong></h3><p class="wow-sub">카테고리 관측 수 기준 · GenRank.com API v2 스냅샷 · <a href="#dirTitle">157개 카테고리 색인 ↓</a></p></article>
     </div>
     <div class="insight-block">
       <h3>① TOP10 겹침 0/10 ‘별개 시장’ 후보 TOP 5 <small>별칭 사전 기준 일치 0/10 · 브랜드 풀 합계 큰 순</small></h3>
