@@ -239,6 +239,28 @@ var STATUS_UI = (function () {
     var n = Number(v);
     return isFinite(n) && n > 0 ? n : 0;
   }
+  /* v5.1: 예시(시뮬레이션) 가격 숫자 바로 옆에 (예시 가격) 배지 — 실제 매장가로 오인되지 않게. */
+  function exBadge(v) {
+    return (v && v.isExample) ? ' <span class="ex-badge">(예시 가격)</span>' : '';
+  }
+  function priceTag(v, sym, num) {
+    return sym + fmt(num) + exBadge(v);
+  }
+  function updatePriceBadges() {
+    var st = priceByMode[reversalMode] || emptyPriceState();
+    var ex = !!st.isExample && (priceNumber(st.jp) > 0 || priceNumber(st.kr) > 0);
+    ['jpExBadge', 'krExBadge'].forEach(function (id) {
+      var el = $(id); if (el) el.hidden = !ex;
+    });
+  }
+  function setHandoffNote(text, kind) {
+    var el = $('handoffNote');
+    if (!el) return;
+    if (!text) { el.hidden = true; el.textContent = ''; el.removeAttribute('data-kind'); return; }
+    el.hidden = false;
+    el.setAttribute('data-kind', kind || 'info');
+    el.innerHTML = esc(text);
+  }
   function writePriceInputs(mode) {
     var st = priceByMode[mode] || emptyPriceState();
     var jp = $('jpPrice'), kr = $('krPrice');
@@ -371,6 +393,7 @@ var STATUS_UI = (function () {
     var vd = $('verdictDetail');
     var e = editionText();
     var cand = candidateName(reversalMode);
+    updatePriceBadges();
 
     if (v.bagInvalid) {
       // v4.1: 모순 가드 — 합계가 상품 세전가보다 작으면 환급·유불리·GREEN을 보류하고 원클릭 보조 버튼만 표시
@@ -382,7 +405,7 @@ var STATUS_UI = (function () {
       stamp.className = v.stampClass;
       vt.textContent = v.title;
       vd.innerHTML =
-        '일본 실부담 ₩' + fmt(v.jpEffKrw) + ' (' + v.taxStatusLabel + ')' +
+        '일본 실부담 ₩' + fmt(v.jpEffKrw) + exBadge(v) + ' (' + v.taxStatusLabel + ')' +
         ' · <strong class="be">손익분기 ¥' + fmt(v.breakeven) + '</strong>' +
         '<br>선결제 ¥' + fmt(v.jpTaxIn) + ' · 환급 ¥' + fmt(v.refundYen) +
         (v.refundYen > 0 ? ' (₩' + fmt(v.refundYen * v.fx) + ')' : '');
@@ -690,13 +713,13 @@ var STATUS_UI = (function () {
 
     if (!usable) {
       if (badge) badge.textContent = 'BEFORE';
-      if (cand) cand.innerHTML = '한국 AI 1위 ' + koName + ' · KO 1위 ' + ko1.score;
+      if (cand) cand.innerHTML = '한국 AI 1위 ' + koName;
       if (money) {
         money.innerHTML = koLine + ' · ' + (v.judge
-          ? priceWord + ' ¥' + fmt(v.jpPre) + ' → 일본 실부담 ₩' + fmt(v.jpEffKrw) + ' (' + esc(v.taxStatusLabel) + ') · 한국 구매가 ₩' + fmt(v.kr) + ' → ' + esc(v.title)
+          ? priceTag(v, '¥', v.jpPre) + ' → 일본 실부담 ₩' + fmt(v.jpEffKrw) + ' (' + esc(v.taxStatusLabel) + ') · 한국 구매가 ' + priceTag(v, '₩', v.kr) + ' → ' + esc(v.title)
           : (v.bagInvalid ? esc(guardTxt) + ' — 합계를 맞추면 판정합니다' : esc(ko1.name || '한국 AI 1위 후보') + pendingTxt));
       }
-      if (rank) rank.innerHTML = '이 카테고리는 일본 AI TOP10 단독 후보의 표기 매칭이 확인되지 않아 대체품 전환을 제공하지 않습니다 · JA 1위 ' + esc(ja1.name) + ' (' + ja1.score + ')';
+      if (rank) rank.innerHTML = '이 카테고리는 일본 AI TOP10 단독 후보의 표기 매칭이 확인되지 않아 대체품 전환을 제공하지 않습니다 · JA 1위 ' + esc(ja1.name);
       if (saving) { saving.hidden = true; saving.textContent = ''; }
       if (btn) { btn.disabled = true; btn.setAttribute('aria-pressed', 'false'); btn.textContent = '일본 AI TOP10 단독 후보 매칭 없음'; }
       return;
@@ -704,22 +727,22 @@ var STATUS_UI = (function () {
     if (btn) btn.disabled = false;
     if (reversalMode === 'before') {
       if (badge) badge.textContent = 'BEFORE';
-      if (cand) cand.innerHTML = '한국 AI 1위 ' + koName + ' · KO 1위 ' + ko1.score;
+      if (cand) cand.innerHTML = '한국 AI 1위 ' + koName;
       if (money) {
         money.innerHTML = koLine + ' · ' + (v.judge
-          ? priceWord + ' ¥' + fmt(v.jpPre) + ' → 일본 실부담 ₩' + fmt(v.jpEffKrw) + ' (' + esc(v.taxStatusLabel) + ') vs 한국 구매가 ₩' + fmt(v.kr) + ' → ' + priceHeadline(v.diff) + ' · 손익분기 ¥' + fmt(v.breakeven)
+          ? priceTag(v, '¥', v.jpPre) + ' → 일본 실부담 ₩' + fmt(v.jpEffKrw) + ' (' + esc(v.taxStatusLabel) + ') vs 한국 구매가 ' + priceTag(v, '₩', v.kr) + ' → ' + priceHeadline(v.diff) + ' · 손익분기 ¥' + fmt(v.breakeven)
           : (v.bagInvalid ? esc(guardTxt) + ' — 합계를 맞추면 판정합니다' : esc(ko1.name || '한국 AI 1위 후보') + pendingTxt));
       }
-      if (rank) rank.innerHTML = subLabel + '일본 AI TOP10 관측 후보: ' + jaName + ' (JA ' + jo.rank + '위 ' + jo.score + ' · KO TOP10 미관측 · 한국 AI TOP10엔 없음)' + srcChip(catUrl(cat, 'ja'), 'GenRank JA ↗');
+      if (rank) rank.innerHTML = subLabel + '일본 AI TOP10 관측 후보: ' + jaName + ' (JA ' + jo.rank + '위 · KO TOP10 미관측 · 한국 AI TOP10엔 없음)' + srcChip(catUrl(cat, 'ja'), 'GenRank JA ↗');
       if (saving) { saving.hidden = true; saving.textContent = ''; }
       if (btn) { btn.setAttribute('aria-pressed', 'false'); btn.textContent = '일본 AI TOP10 관측 후보로 바꾸기 ⇄'; }
     } else {
       if (badge) badge.textContent = 'AFTER';
       if (cand) cand.innerHTML = jaName;
-      if (rank) rank.innerHTML = '순위 역전: KO 1위 ' + esc(brandShort(ko1.name)) + ' ' + ko1.score + ' → JA ' + jo.rank + '위 ' + esc(brandShort(jo.name)) + ' ' + jo.score + ' · KO TOP10 미관측 · JA TOP10 관측 · 한국 AI TOP10엔 없음' + srcChip(catUrl(cat, 'ja'), 'GenRank JA ↗') + srcChip(catUrl(cat, 'ko'), 'GenRank KO ↗');
+      if (rank) rank.innerHTML = '순위 역전: KO 1위 ' + esc(brandShort(ko1.name)) + ' → JA ' + jo.rank + '위 ' + esc(brandShort(jo.name)) + ' · KO TOP10 미관측 · JA TOP10 관측 · 한국 AI TOP10엔 없음' + srcChip(catUrl(cat, 'ja'), 'GenRank JA ↗') + srcChip(catUrl(cat, 'ko'), 'GenRank KO ↗');
       if (v.judge) {
         var saveTxt = v.diff > 300 ? '' : (v.diff >= -300 ? ' · 절감 거의 없음 — 순위·브랜드 역전 근거 중심' : ' · 절감 없음 — 순위·브랜드 역전 근거 중심');
-        if (money) money.innerHTML = jaLine + ' · ' + priceWord + ' ¥' + fmt(v.jpPre) + ' → 일본 실부담 ₩' + fmt(v.jpEffKrw) + ' (' + esc(v.taxStatusLabel) + ') · 한국 구매가 ₩' + fmt(v.kr) + ' 대비 차액 ' + (v.diff > 0 ? '+₩' + fmt(v.diff) : (v.diff < 0 ? '−₩' + fmt(Math.abs(v.diff)) : '₩0')) + saveTxt;
+        if (money) money.innerHTML = jaLine + ' · ' + priceTag(v, '¥', v.jpPre) + ' → 일본 실부담 ₩' + fmt(v.jpEffKrw) + ' (' + esc(v.taxStatusLabel) + ') · 한국 구매가 ' + priceTag(v, '₩', v.kr) + ' 대비 차액 ' + (v.diff > 0 ? '+₩' + fmt(v.diff) : (v.diff < 0 ? '−₩' + fmt(Math.abs(v.diff)) : '₩0')) + saveTxt;
         if (saving) {
           if (v.diff > 300) {
             saving.hidden = false;
@@ -758,9 +781,9 @@ var STATUS_UI = (function () {
     var ja1Html = jl ? '<a title="' + esc(ja1.name) + '" href="' + esc(jl) + '" target="_blank" rel="noopener noreferrer">' + esc(brandShort(ja1.name)) + '</a>' : esc(brandShort(ja1.name));
     var kl = brandLink('ko', ko1.slug);
     var ko1Html = kl ? '<a title="' + esc(ko1.name) + '" href="' + esc(kl) + '" target="_blank" rel="noopener noreferrer">' + esc(brandShort(ko1.name)) + '</a>' : esc(brandShort(ko1.name));
-    var txt = '<strong>' + esc(cat.name_ko) + '</strong> · KO 1위 ' + ko1Html + '(' + ko1.score + ') vs JA 1위 ' + ja1Html + '(' + ja1.score + ')';
+    var txt = '<strong>' + esc(cat.name_ko) + '</strong> · KO 1위 ' + ko1Html + ' vs JA 1위 ' + ja1Html;
     if (jo.name && jo.verified && jo.name !== ja1.name) {
-      txt += ' · JA ' + jo.rank + '위 ' + esc(brandShort(jo.name)) + '(' + jo.score + ') · KO TOP10 미관측 · JA TOP10 관측';
+      txt += ' · JA ' + jo.rank + '위 ' + esc(brandShort(jo.name)) + ' · KO TOP10 미관측 · JA TOP10 관측';
     } else if (jo.name && jo.verified) {
       txt += ' · KO TOP10 미관측 · JA TOP10 관측';
     }
@@ -790,7 +813,7 @@ var STATUS_UI = (function () {
     var koName = kl ? '<a href="' + esc(kl) + '" target="_blank" rel="noopener noreferrer">' + esc(a.ko1.name) + '</a>' : esc(a.ko1.name);
     var jaName = jl ? '<a href="' + esc(jl) + '" target="_blank" rel="noopener noreferrer">' + esc(a.ja1.name) + '</a>' : esc(a.ja1.name);
     var jo = a.jaOnly;
-    var joTxt = jo ? ('JA TOP10 관측 · KO TOP10 미관측 후보: ' + esc(jo.name) + ' (JA ' + jo.rank + '위 · 점수 ' + jo.score + ') — ' + (jo.verified ? '한국 AI TOP10엔 없음(표기 매칭 확인)' : '표기 매칭 미확인(단독 추천 단정 안 함)')) : '일본 AI TOP10에만 관측 후보 없음(표기 매칭 기준)';
+    var joTxt = jo ? ('JA TOP10 관측 · KO TOP10 미관측 후보: ' + esc(jo.name) + ' (JA ' + jo.rank + '위) — ' + (jo.verified ? '한국 AI TOP10엔 없음(표기 매칭 확인)' : '표기 매칭 미확인(단독 추천 단정 안 함)')) : '일본 AI TOP10에만 관측 후보 없음(표기 매칭 기준)';
     var links = ['<a href="c/' + esc(cat.key) + '.html">카테고리 시트 →</a>'];
     links.push('<a href="' + esc(catUrl(cat, 'ko')) + '" target="_blank" rel="noopener noreferrer">GenRank KO 원본 ↗</a>');
     links.push('<a href="' + esc(catUrl(cat, 'ja')) + '" target="_blank" rel="noopener noreferrer">GenRank JA 원본 ↗</a>');
@@ -800,8 +823,8 @@ var STATUS_UI = (function () {
       '<div class="cross-line"><strong>' + esc(cat.name_ko) + '</strong> · TOP10 브랜드 표기 일치 <strong>' + a.match + '/10</strong> · ' + (a.r1Match ? '1위 일치' : '1위 불일치') +
       srcChip(catUrl(cat, 'ko'), 'GenRank KO ↗') + srcChip(catUrl(cat, 'ja'), 'GenRank JA ↗') +
       ' · ko ' + esc(m.ko.edition) + ' 주간 v' + esc(m.ko.version) + ' / ja ' + esc(m.ja.edition) + ' 월간 v' + esc(m.ja.version) + '</div>' +
-      '<div>한국 1위 ' + koName + ' (KO 점수 ' + a.ko1.score + ' · 전주 대비 ' + esc(a.ko1.move) + ')' + srcChip(kl || catUrl(cat, 'ko'), 'GenRank KO ↗') + '</div>' +
-      '<div>일본 1위 ' + jaName + ' (JA 점수 ' + a.ja1.score + ')' + srcChip(jl || catUrl(cat, 'ja'), 'GenRank JA ↗') + '</div>' +
+      '<div>한국 1위 ' + koName + ' (전주 대비 ' + esc(a.ko1.move) + ')' + srcChip(kl || catUrl(cat, 'ko'), 'GenRank KO ↗') + '</div>' +
+      '<div>일본 1위 ' + jaName + srcChip(jl || catUrl(cat, 'ja'), 'GenRank JA ↗') + '</div>' +
       '<div class="cross-note">' + joTxt + '</div>' +
       '<div class="cross-links">' + links.join(' · ') + '</div>';
     renderFrame(a, v);
@@ -822,27 +845,26 @@ var STATUS_UI = (function () {
     var cur = reversalMode === 'after' ? vA : vB;
     var curName = reversalMode === 'after' ? subName : ko1.name;
     var curLabel = reversalMode === 'after' ? 'AFTER 후보' : 'BEFORE 후보';
-    function pw(v) { return v.isExample ? '예시 가격' : '입력 가격'; }
     function cmpHtml(v) { return v.diff > 0 ? '일본 +₩' + fmt(v.diff) : (v.diff < 0 ? '한국 +₩' + fmt(Math.abs(v.diff)) : '±₩0'); }
     function pendingTxt(v, name) { return v.bagInvalid ? esc(bagGuardMsg(v)) + ' — 합계를 맞추면 판정합니다' : esc(name) + '의 일본·한국 가격을 입력해야 판정할 수 있어요'; }
     var origBody, subBody;
     if (reversalMode === 'before') {
       origBody = vB.judge
-        ? '<p class="alt-sub">KO 전주 대비: ' + esc(ko1.move) + ' · ' + pw(vB) + ' ¥' + fmt(vB.jpPre) + ' / ₩' + fmt(vB.kr) + ' 기준</p>' +
-          '<div class="alt-receipt">일본 실부담 ₩' + fmt(vB.jpEffKrw) + ' (' + esc(vB.taxStatusLabel) + ') → <strong>' + esc(vB.title) + '</strong></div>'
+        ? '<p class="alt-sub">KO 전주 대비: ' + esc(ko1.move) + ' · ' + priceTag(vB, '¥', vB.jpPre) + ' / ' + priceTag(vB, '₩', vB.kr) + ' 기준</p>' +
+          '<div class="alt-receipt">일본 실부담 ₩' + fmt(vB.jpEffKrw) + exBadge(vB) + ' (' + esc(vB.taxStatusLabel) + ') → <strong>' + esc(vB.title) + '</strong></div>'
         : '<p class="alt-sub">KO 전주 대비: ' + esc(ko1.move) + ' · ' + pendingTxt(vB, ko1.name) + '</p>' +
           '<div class="alt-receipt">' + (vB.bagInvalid ? '같은 매장 합계 확인 필요' : '가격 입력 후 판정') + '</div>';
       subBody = vA.judge
-        ? '<p class="alt-sub">' + pw(vA) + ' ¥' + fmt(vA.jpPre) + ' / ₩' + fmt(vA.kr) + ' 기준</p>' +
-          '<div class="alt-receipt">일본 실부담 ₩' + fmt(vA.jpEffKrw) + ' (' + esc(vA.taxStatusLabel) + ') · 한국가 ₩' + fmt(vA.kr) + ' 대비 ' + cmpHtml(vA) + ' → <strong>' + esc(vA.title) + '</strong></div>'
+        ? '<p class="alt-sub">' + priceTag(vA, '¥', vA.jpPre) + ' / ' + priceTag(vA, '₩', vA.kr) + ' 기준</p>' +
+          '<div class="alt-receipt">일본 실부담 ₩' + fmt(vA.jpEffKrw) + exBadge(vA) + ' (' + esc(vA.taxStatusLabel) + ') · 한국가 ' + priceTag(vA, '₩', vA.kr) + ' 대비 ' + cmpHtml(vA) + ' → <strong>' + esc(vA.title) + '</strong></div>'
         : '<p class="alt-sub">JA ' + (jo.rank || '') + '위 · JA TOP10 관측 · KO TOP10 미관측(한국 AI TOP10엔 없음) — ' + pendingTxt(vA, subName) + ' (AFTER로 전환해 입력)</p>' +
           '<div class="alt-receipt">' + (vA.bagInvalid ? '같은 매장 합계 확인 필요' : '가격 입력 후 판정') + '</div>';
     } else {
       origBody = '<p class="alt-sub">KO 전주 대비: ' + esc(ko1.move) + ' · 원래 후보(한국 AI 1위) — BEFORE로 돌아가면 이 후보의 가격 판정을 볼 수 있습니다</p>' +
-        '<div class="alt-receipt">한국 AI TOP10 1위 (KO ' + ko1.score + ') · JA TOP10과 표기 일치 ' + (a.match || 0) + '/10</div>';
+        '<div class="alt-receipt">한국 AI TOP10 1위 · JA TOP10과 표기 일치 ' + (a.match || 0) + '/10</div>';
       subBody = vA.judge
-        ? '<p class="alt-sub">' + pw(vA) + ' ¥' + fmt(vA.jpPre) + ' / ₩' + fmt(vA.kr) + ' 기준 · 리펀드 조건(같은 매장·같은 날 세전 ¥5,000 이상 · 미개봉) 충족 시 손익분기 일본 세전가 ¥' + fmt(vA.breakeven) + ' 이하이면 일본 구매 유리</p>' +
-          '<div class="alt-receipt">현재 ¥' + fmt(vA.jpPre) + ' → 일본 실부담 ₩' + fmt(vA.jpEffKrw) + ' (' + esc(vA.taxStatusLabel) + ') · 한국가 ₩' + fmt(vA.kr) + ' 대비 ' + cmpHtml(vA) + ' → <strong>' + esc(vA.title) + '</strong></div>'
+        ? '<p class="alt-sub">' + priceTag(vA, '¥', vA.jpPre) + ' / ' + priceTag(vA, '₩', vA.kr) + ' 기준 · 리펀드 조건(같은 매장·같은 날 세전 ¥5,000 이상 · 미개봉) 충족 시 손익분기 일본 세전가 ¥' + fmt(vA.breakeven) + ' 이하이면 일본 구매 유리</p>' +
+          '<div class="alt-receipt">현재 ' + priceTag(vA, '¥', vA.jpPre) + ' → 일본 실부담 ₩' + fmt(vA.jpEffKrw) + exBadge(vA) + ' (' + esc(vA.taxStatusLabel) + ') · 한국가 ' + priceTag(vA, '₩', vA.kr) + ' 대비 ' + cmpHtml(vA) + ' → <strong>' + esc(vA.title) + '</strong></div>'
         : '<p class="alt-sub">JA ' + (jo.rank || '') + '위 · JA TOP10 관측 · KO TOP10 미관측(한국 AI TOP10엔 없음) — ' + pendingTxt(vA, subName) + '</p>' +
           '<div class="alt-receipt">' + (vA.bagInvalid ? '같은 매장 합계 확인 필요' : '가격 입력 후 판정') + '</div>';
     }
@@ -868,12 +890,12 @@ var STATUS_UI = (function () {
     var sepAfter = reversalMode === 'after' ? '<div class="alt-sep"><span>원래 후보 소개 · 가격은 BEFORE에서 입력</span></div>' : '';
     var beforeCard =
       '<article class="alt-card" id="altOriginal">' + sepAfter +
-      '<div class="alt-tag">원래 후보 · 한국 AI TOP10 | 1위 (KO ' + ko1.score + ')' + srcChip(kl || catUrl(cat, 'ko'), 'GenRank KO ↗') + '</div>' +
+      '<div class="alt-tag">원래 후보 · 한국 AI TOP10 | 1위' + srcChip(kl || catUrl(cat, 'ko'), 'GenRank KO ↗') + '</div>' +
       '<h3>' + origHtml + '</h3>' + origBody +
       (reversalMode === 'before' ? beHtml : '') + '</article>';
     var afterCard =
       '<article class="alt-card" id="altSubstitute">' + sepBefore +
-      '<div class="alt-tag">대체 후보 · ' + esc(joLabel) + ' | JA ' + (jo.rank || '') + '위 (JA ' + (jo.score != null ? jo.score : ja1.score) + ')' + srcChip(jl || catUrl(cat, 'ja'), 'GenRank JA ↗') + '</div>' +
+      '<div class="alt-tag">대체 후보 · ' + esc(joLabel) + ' | JA ' + (jo.rank || '') + '위' + srcChip(jl || catUrl(cat, 'ja'), 'GenRank JA ↗') + '</div>' +
       '<h3>' + subHtml + '</h3>' + subBody +
       (reversalMode === 'after' ? beHtml : '') + '</article>';
     var body =
@@ -999,6 +1021,7 @@ var STATUS_UI = (function () {
   function applyPreset(i) {
     var p = PRESETS[i];
     if (!p) return;
+    setHandoffNote(null);
     presetLabel = p.name;
     var mode = p.mode === 'after' ? 'after' : 'before';
     priceByMode = { before: emptyPriceState(), after: emptyPriceState() };
@@ -1174,6 +1197,9 @@ var STATUS_UI = (function () {
     }
     // v4: 카테고리 전환 시마다 후보별 가격을 초기화한다 — 다른 상품의 가격을 끌고 오지 않는다.
     priceByMode = { before: emptyPriceState(), after: emptyPriceState() };
+    // v5.1: 같은 매장 합계(bag)도 섞이지 않게 빈 값으로 초기화 — 이전 상품의 합계(예: ¥10,000)가 이월되지 않는다.
+    if ($('bagTotal')) $('bagTotal').value = '';
+    setHandoffNote(null);
     reversalMode = matchJaOnlyBrand(typed, getAnalysis(key)) ? 'after' : 'before';
     presetLabel = '선택: ' + cat.name_ko;
     if ($('quickPick')) $('quickPick').value = cat.name_ko;
@@ -1741,20 +1767,72 @@ var STATUS_UI = (function () {
     window.addEventListener('scroll', function () { if (tourOpen) tourLayout(); }, true);
   }
 
-  var pendingCalcKey = null;
-  function applyOpenCalc(key) {
+  var pendingCalc = null;
+  function normCard(s) { return String(s == null ? '' : s).toLowerCase().replace(/\s+/g, ' ').trim(); }
+  /* v5.1: 카드 → 계산기 인계. 선택한 카드의 브랜드·상품이 이 카테고리 계산기의
+     BEFORE(한국 AI 1위) 또는 AFTER(일본 AI TOP10 단독 후보) 후보와 같은지 판정한다. */
+  function matchCardToCandidate(detail, a) {
+    if (!a) return { mode: null, exact: false };
+    var ko1 = a.ko1 || {}, jo = a.jaOnly || {}, ja1 = a.ja1 || {};
+    var name = normCard(detail && detail.name), brand = normCard(detail && detail.brand), bko = normCard(detail && detail.brandKo);
+    var koName = normCard(ko1.name), joName = normCard(jo.name), jaName = normCard(ja1.name);
+    if (name && koName && name === koName) return { mode: 'before', exact: true };
+    if (name && joName && name === joName) return { mode: 'after', exact: true };
+    if (name && jaName && name === jaName) return { mode: 'after', exact: true };
+    if (joName && jaOnlyUsable(a)) {
+      var keys = (jo.keys || []).map(function (k) { return String(k || '').toLowerCase(); });
+      var qs = [brand, bko, name];
+      for (var i = 0; i < qs.length; i++) {
+        var q = qs[i]; if (!q) continue;
+        for (var j = 0; j < keys.length; j++) if (keys[j] && q.indexOf(keys[j]) !== -1) return { mode: 'after', exact: false };
+        if (q.length >= 2 && joName.indexOf(q) !== -1) return { mode: 'after', exact: false };
+      }
+    }
+    if (koName) {
+      var bs = [brand, bko];
+      for (var b = 0; b < bs.length; b++) {
+        var qq = bs[b];
+        if (qq && qq.length >= 2 && (koName.indexOf(qq) !== -1 || qq.indexOf(koName) !== -1)) return { mode: 'before', exact: false };
+      }
+    }
+    if (detail && detail.mode === 'after' && jaOnlyUsable(a)) return { mode: 'after', exact: !!detail.exact };
+    if (detail && detail.mode === 'before') return { mode: 'before', exact: !!detail.exact };
+    return { mode: null, exact: false };
+  }
+  function applyOpenCalc(detail) {
+    if (typeof detail === 'string') detail = { key: detail };
+    detail = detail || {};
+    var key = detail.key;
     if (key && CATALOG && getCat(key)) {
       if ($('quickPick')) $('quickPick').value = '';
-      selectCategory(key);
-      pendingCalcKey = null;
+      selectCategory(key); // 후보 가격·같은 매장 합계 초기화
+      pendingCalc = null;
+      var cat = getCat(key), a = getAnalysis(key);
+      if ((detail.name || detail.brand) && cat) {
+        var m = matchCardToCandidate(detail, a);
+        var selLabel = detail.name || detail.brand || detail.label || cat.name_ko;
+        reversalMode = m.mode || 'before';
+        writePriceInputs(reversalMode);
+        presetLabel = '선택: ' + cat.name_ko + (detail.brand ? ' · ' + detail.brand : '');
+        var candName = currentCandidate(a, reversalMode).name || '';
+        if (m.mode === 'after') {
+          setHandoffNote('선택한 항목: ' + selLabel + (m.exact ? '' : ' (브랜드 매칭)') + ' → AFTER 후보 「' + candName + '」 기준으로 전환 · 가격 직접 입력', 'match');
+        } else if (m.mode === 'before') {
+          setHandoffNote('선택한 항목: ' + selLabel + (m.exact ? '' : ' (브랜드 매칭 · 다른 SKU일 수 있음)') + ' → BEFORE 후보 「' + candName + '」 기준으로 전환 · 가격 직접 입력', 'match');
+        } else {
+          var altName = jaOnlyUsable(a) ? (' / ' + ((a.jaOnly || {}).name || '')) : '';
+          setHandoffNote('선택한 항목: ' + selLabel + ' → 아래는 해당 카테고리 대표 비교(' + ((a && a.ko1 && a.ko1.name) || cat.name_ko) + altName + ', 다른 상품일 수 있음) · 가격 직접 입력', 'compare');
+        }
+        calc();
+      }
     } else if (key) {
-      pendingCalcKey = key;
+      pendingCalc = detail;
     }
   }
   try {
     window.addEventListener('yj:open-calc', function (ev) {
       var d = (ev && ev.detail) || {};
-      if (d.key) applyOpenCalc(d.key);
+      if (d && (d.key || typeof d === 'string')) applyOpenCalc(d);
     });
   } catch (e0) {}
 
@@ -1839,7 +1917,7 @@ var STATUS_UI = (function () {
         ensureCalculator();
         initCatalog();
         calc();
-        if (pendingCalcKey) applyOpenCalc(pendingCalcKey);
+        if (pendingCalc) applyOpenCalc(pendingCalc);
         var ed = data.meta.editions || {};
         STATUS_UI.setState('ready', '157개 카테고리 로드 완료 · ko ' + (ed.ko && ed.ko.week_start) + ' 주간 v' + (ed.ko && ed.ko.methodology_version) + ' / ja ' + (ed.ja && ed.ja.week_start) + ' 월간 v' + (ed.ja && ed.ja.methodology_version) + (INSIGHTS ? '' : ' · insights.json 없음 — 첫 HTML 값 유지'));
         if (DEBUG_EMPTY) {
@@ -2168,14 +2246,14 @@ var STATUS_UI = (function () {
     return '<article class="chg-row' + (watched ? ' is-watched' : '') + '" data-type="' + esc(m.type) + '" data-key="' + esc(m.key) + '">'
       + '<div class="cr-top"><span class="cr-tag ' + tagCls + '">' + esc(typeLabel) + '</span>'
       + '<span class="cr-cat">' + esc(m.category) + '</span>'
-      + '<span class="cr-obs">4회 중 ' + m.obs + '회 관측</span></div>'
+      + '<span class="cr-obs" title="4회 중 TOP10 안에 든 회차 수 (TOP10 밖 관측은 따로 셈)">4회 중 TOP10 ' + m.obs + '회</span></div>'
       + '<div class="cr-main"><strong class="cr-name">' + esc(m.name) + '</strong>'
       + '<span class="cr-move">' + moveTxt.replace(/<b/g, '<b').replace(/class="delta/g, 'class="delta') + '</span>'
       + '<span class="cr-score">' + esc(scoreTxt) + '</span></div>'
       + '<div class="cr-weeks">' + cells + '</div>'
       + '<div class="cr-actions">'
       + '<button type="button" class="watch-btn" data-watch-id="' + esc(wid) + '" data-watch-kind="entity" data-watch-key="' + esc(m.key) + '" data-watch-name="' + esc(m.name) + '" data-watch-label="' + esc(m.name) + '" aria-pressed="' + (watched ? 'true' : 'false') + '">' + (watched ? '★ ' : '☆ ') + '관심</button>'
-      + '<a class="calc-link" href="#calc" data-calc-key="' + esc(m.key) + '">계산기에서 보기 →</a>'
+      + '<a class="calc-link" href="#calc" data-calc-key="' + esc(m.key) + '" data-calc-label="' + esc(m.category) + '" data-calc-name="' + esc(m.name) + '">카테고리 비교 계산기 →</a>'
       + links.join('')
       + '</div></article>';
   }
@@ -2223,7 +2301,7 @@ var STATUS_UI = (function () {
     return '<span class="ex-k">' + label + '</span> <strong>' + esc(ex.name) + '</strong> · ' + esc(ex.category)
       + ' — ' + esc(String(WEEKS[WEEKS.length - 2].week_start)) + ' v' + esc(WEEKS[WEEKS.length - 2].methodology_version) + ' ' + esc(prevTxt)
       + ' → ' + esc(String(w.week_start)) + ' v' + esc(w.methodology_version) + ' <strong>#' + esc(last) + '</strong>' + deltaTxt
-      + ' · 점수 ' + esc(sc != null ? Number(sc).toFixed(1) : '') + ' · 4회 중 ' + ex.obs + '회 관측 '
+      + ' · 점수 ' + esc(sc != null ? Number(sc).toFixed(1) : '') + ' · 4회 중 TOP10 ' + ex.obs + '회 '
       + '<a class="src-chip" href="' + esc(weekUrl(w.week_code, ex.key)) + '" target="_blank" rel="noopener noreferrer">KO w/' + esc(w.week_code) + ' 원본 ↗</a> '
       + '<a class="src-chip" href="c/' + esc(ex.key) + '.html">카테고리 시트 →</a>';
   }
@@ -2287,7 +2365,7 @@ var STATUS_UI = (function () {
       var eu = entityUrl(e.s);
       var nm = eu ? '<a href="' + esc(eu) + '" target="_blank" rel="noopener noreferrer">' + esc(e.n) + '</a>' : esc(e.n);
       rows += '<tr><td class="tl-name">' + nm + '</td>' + weekCellsJs(r, e)
-        + '<td class="tl-obs"><strong>4회 중 ' + obs + '회 관측</strong></td><td class="tl-spark">' + sparkSvg(r) + '</td></tr>';
+        + '<td class="tl-obs" title="4회 중 TOP10 안에 든 회차 수"><strong>4회 중 TOP10 ' + obs + '회</strong></td><td class="tl-spark">' + sparkSvg(r) + '</td></tr>';
     }
     var head = WEEKS.map(function (w) { return '<th>' + esc(String(w.week_start).slice(5)) + '<small>v' + esc(w.methodology_version) + '</small></th>'; }).join('');
     body.innerHTML = '<div class="tl-head"><strong>' + esc(c.name_ko || key) + '</strong> <span class="tl-links">' + wks + '</span></div>'
@@ -2360,7 +2438,17 @@ var STATUS_UI = (function () {
         ev.preventDefault();
         var key = cl.getAttribute('data-calc-key');
         showTab('calc', { push: true, scroll: true });
-        try { window.dispatchEvent(new CustomEvent('yj:open-calc', { detail: { key: key } })); } catch (e1) {}
+        try {
+          window.dispatchEvent(new CustomEvent('yj:open-calc', { detail: {
+            key: key,
+            label: cl.getAttribute('data-calc-label') || '',
+            brand: cl.getAttribute('data-calc-brand') || '',
+            brandKo: cl.getAttribute('data-calc-brand-ko') || '',
+            name: cl.getAttribute('data-calc-name') || '',
+            mode: cl.getAttribute('data-calc-mode') || '',
+            exact: cl.getAttribute('data-calc-exact') === '1'
+          } }));
+        } catch (e1) {}
         setTimeout(function () {
           var rc = $('receiptCard');
           if (rc && rc.scrollIntoView) { try { rc.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e2) { rc.scrollIntoView(); } }
@@ -2401,6 +2489,8 @@ var STATUS_UI = (function () {
         for (var m = 0; m < MOVES.length; m++) {
           var mv = MOVES[m];
           if (mv.type !== 'new' || mv.delta == null) continue;
+          // v5.1: 4회 중 TOP10 관측 2회 이상인 변동만 예시로 쓴다(1회 급등은 'TOP10 1회'로 낡아 보임).
+          if (mv.obs < 2) continue;
           if (!exampleBest || mv.delta > (exampleBest.delta == null ? -1 : exampleBest.delta)) exampleBest = mv;
         }
         lastSeenBefore = lsGet(SEEN_KEY);

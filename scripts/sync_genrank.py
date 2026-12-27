@@ -675,6 +675,26 @@ def match_terms_in(name: str, terms: list) -> bool:
     return False
 
 
+def ko_match_level(ja_name: str, ko_name: str, terms: list) -> str:
+    """v5.1: KO 관측이 '같은 제품(SKU)'인지 '브랜드 매칭'인지 보수적으로 판정한다.
+    브랜드 표기(terms)를 뺀 뒤 영문·숫자 모델 토큰(2자 이상 & 숫자 포함 또는 4자 이상)이
+    양쪽에 공통으로 남을 때만 exact, 그 외에는 brand(브랜드 표기만 일치)로 본다."""
+    def toks(name: str) -> set:
+        low = _norm(name)
+        for t in terms or []:
+            t2 = _norm(t)
+            if t2:
+                low = low.replace(t2, " ")
+        out = set()
+        for tk in re.findall(r"[a-z0-9]+", low):
+            if len(tk) >= 2 and (any(ch.isdigit() for ch in tk) or len(tk) >= 4):
+                if tk not in STOP_TOKENS:
+                    out.add(tk)
+        return out
+    common = toks(ja_name) & toks(ko_name)
+    return "exact" if common else "brand"
+
+
 def build_kr_brands_ja(seed: dict, catalog: dict, hist: dict | None):
     cats = {c["key"]: c for c in catalog.get("categories") or []}
     meta = catalog.get("meta") or {}
@@ -744,6 +764,7 @@ def build_kr_brands_ja(seed: dict, catalog: dict, hist: dict | None):
             "ko_prev_week_rank": ko_prev_rank,
             "ko_status": "observed" if ko_best is not None else ("unobserved" if len(ko_rankings) >= 10 else "unavailable"),
             "ko_unobserved": ko_best is None and len(ko_rankings) >= 10,
+            "ko_match_level": (ko_match_level(ja_hit.get("name", ""), ko_best.get("name", ""), terms) if ko_best else None),
             "ja_top1": ja_rank == 1,
             "ja_top3": ja_rank <= 3,
             "note": r.get("note") or "",

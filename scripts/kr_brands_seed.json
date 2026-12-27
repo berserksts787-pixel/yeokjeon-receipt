@@ -82,13 +82,14 @@
     {
       "brand": "NudyCoco",
       "brand_ko": "누디코코",
-      "parent": "㈜코코엘(서울 금천, 한국 제조)",
+      "parent": "㈜비에스코퍼레이션(경북 경산 · 의료기기 제조허가 제허 13-2003호) / ㈜코코엘(KOKO-L·서울 금천, 렌즈타운)",
       "nationality": "대한민국",
-      "evidence_url": "https://www.lenstown.co.kr/home/product/detail.php?prdcode=G1000000140",
+      "evidence_url": "https://www.aesthetic-intelligence.ai/en/registry/device/2013009039",
       "match_terms": [
         "nudycoco",
         "누디코코"
-      ]
+      ],
+      "note": "2026-12-28 국적 근거 교체: 기존 렌즈타운 상품 상세 → 식약처 의료기기 품목허가 공공데이터 레코드(품목기준코드 2013009039 · 제허 13-2003호 · 허가권자(제조업) ㈜비에스코퍼레이션(경북 경산) · 허가 브랜드명에 NUDY COCO(누디코코) 포함). 제조사 공식 http://bs-lens.com/intro/intro_010100.html · 렌즈타운 공식몰 © KOKO-L Co.Ltd · 공정위 정보공개서 가맹본부 ㈜코코엘(서울 금천구 가산디지털1로 168, 사업자 106-86-92419). 공식 포털 emedi.mfds.go.kr에서 품목기준코드 2013009039로 조회 가능."
     },
     {
       "brand": "Torriden",

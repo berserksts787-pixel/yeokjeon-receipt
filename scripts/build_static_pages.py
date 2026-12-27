@@ -931,12 +931,12 @@ def build_reversal_switch_html(cat: dict, a: dict, ins: dict, v: dict) -> str:
     else:
         head = "가격 거의 동일 (±₩" + fmt_int(abs(diff)) + ")"
     ko_line = f"<strong>BEFORE 후보 {ko_name} 기준</strong>"
-    cand = f'한국 AI 1위 {ko_name} · KO 1위 {ko1.get("score")}'
+    cand = f'한국 AI 1위 {ko_name}'
     saving = '<div class="rs-saving" id="rsSaving" hidden></div>'
     head_html = f'<div class="rs-head"><span class="rs-badge" id="rsBadge">BEFORE</span> <span class="rs-cand" id="rsCand">{cand}</span></div>'
     if not usable:
-        money = f'{ko_line} · 예시 가격 ¥{jp} → 일본 실부담 ₩{eff} ({esc(tax_label)}) · 한국 구매가 ₩{kr} → {esc(v["title"])}'
-        rank = f'이 카테고리는 일본 AI TOP10 단독 후보의 표기 매칭이 확인되지 않아 대체품 전환을 제공하지 않습니다 · JA 1위 {esc(ja1.get("name"))} ({ja1.get("score")})'
+        money = f'{ko_line} · ¥{jp} <span class="ex-badge">(예시 가격)</span> → 일본 실부담 ₩{eff} ({esc(tax_label)}) · 한국 구매가 ₩{kr} <span class="ex-badge">(예시 가격)</span> → {esc(v["title"])}'
+        rank = f'이 카테고리는 일본 AI TOP10 단독 후보의 표기 매칭이 확인되지 않아 대체품 전환을 제공하지 않습니다 · JA 1위 {esc(ja1.get("name"))}'
         return (
             '<div class="reversal-switch" id="reversalSwitch" data-mode="before"><div class="rs-panel" id="rsPanel">'
             + head_html
@@ -945,10 +945,10 @@ def build_reversal_switch_html(cat: dict, a: dict, ins: dict, v: dict) -> str:
             + saving
             + '</div><button type="button" class="rs-toggle" id="reversalBtn" aria-pressed="false" disabled>일본 AI TOP10 단독 후보 매칭 없음</button></div>'
         )
-    money = f'{ko_line} · 예시 가격 ¥{jp} → 일본 실부담 ₩{eff} ({esc(tax_label)}) vs 한국 구매가 ₩{kr} → {head} · 손익분기 ¥{be}'
+    money = f'{ko_line} · ¥{jp} <span class="ex-badge">(예시 가격)</span> → 일본 실부담 ₩{eff} ({esc(tax_label)}) vs 한국 구매가 ₩{kr} <span class="ex-badge">(예시 가격)</span> → {head} · 손익분기 ¥{be}'
     rank = (
         '<span class="rs-sublabel">대체품 소개 · 별도 가격 입력</span> '
-        f'일본 AI TOP10 관측 후보: {ja_name} (JA {jo.get("rank")}위 {jo.get("score")} · KO TOP10 미관측 · 한국 AI TOP10엔 없음) '
+        f'일본 AI TOP10 관측 후보: {ja_name} (JA {jo.get("rank")}위 · KO TOP10 미관측 · 한국 AI TOP10엔 없음) '
         + _src_chip(category_url_verified(cat, "ja"), "GenRank JA ↗")
     )
     return (
@@ -969,7 +969,7 @@ def build_static_verdict_html(cat: dict, a: dict, ins: dict, fx: dict) -> str:
     r1 = ins["r1"]
     tax_label = v.get("tax_status_label") or ("리펀드 후 세전가" if v["eligible"] else "소비세 포함 · 환급 불가")
     detail = (
-        f"일본 실부담 ₩{fmt_int(v['jp_eff_krw'])} ({esc(tax_label)})"
+        f"일본 실부담 ₩{fmt_int(v['jp_eff_krw'])} <span class=\"ex-badge\">(예시 가격)</span> ({esc(tax_label)})"
         f" · <strong class=\"be\">손익분기 ¥{fmt_int(v['breakeven'])}</strong>"
         f"<br>선결제 ¥{fmt_int(v['jp_tax_in'])} · 환급 ¥{fmt_int(v['refund'])}"
         f"{' (₩' + fmt_int(v['refund'] * v['fx']) + ')' if v['refund'] > 0 else ''}"
@@ -1134,7 +1134,7 @@ def build_static_cross_html(cat: dict, a: dict, catalog: dict, ins: dict, fx: di
     r1_txt = "1위 일치" if a["r1Match"] else "1위 불일치"
     if jo:
         jo_txt = (
-            f"JA TOP10 관측 · KO TOP10 미관측 후보: {esc(jo.get('name'))} (JA {jo.get('rank')}위 · 점수 {jo.get('score')}) — "
+            f"JA TOP10 관측 · KO TOP10 미관측 후보: {esc(jo.get('name'))} (JA {jo.get('rank')}위) — "
             + ("한국 AI TOP10엔 없음(표기 매칭 확인)" if jo.get("verified") else "표기 매칭 미확인(단독 추천 단정 안 함)")
         )
     else:
@@ -1154,8 +1154,8 @@ def build_static_cross_html(cat: dict, a: dict, catalog: dict, ins: dict, fx: di
         f'<div class="cross-line"><strong>{esc(cat.get("name_ko"))}</strong> · TOP10 브랜드 표기 일치 <strong>{a["match"]}/10</strong> · {r1_txt}'
         f' {_src_chip(ko_url, "GenRank KO ↗")} {_src_chip(ja_url, "GenRank JA ↗")}'
         f' · ko {esc(ins["meta"]["ko"]["edition"])} 주간 v{esc(ins["meta"]["ko"]["version"])} / ja {esc(ins["meta"]["ja"]["edition"])} 월간 v{esc(ins["meta"]["ja"]["version"])}</div>'
-        f'<div>한국 1위 {ko_name} (KO 점수 {ko1.get("score")} · 전주 대비 {esc(ko1.get("move"))}) {_src_chip(kl or ko_url, "GenRank KO ↗")}</div>'
-        f'<div>일본 1위 {ja_name} (JA 점수 {ja1.get("score")}) {_src_chip(jl or ja_url, "GenRank JA ↗")}</div>'
+        f'<div>한국 1위 {ko_name} (전주 대비 {esc(ko1.get("move"))}) {_src_chip(kl or ko_url, "GenRank KO ↗")}</div>'
+        f'<div>일본 1위 {ja_name} {_src_chip(jl or ja_url, "GenRank JA ↗")}</div>'
         f'<div class="cross-note">{jo_txt}</div>'
         f'<div class="cross-links">{" · ".join(links)}</div>'
     )
@@ -1205,15 +1205,15 @@ def build_alt_html(cat: dict, a: dict, ins: dict, fx: dict) -> str:
     body = (
         '<div class="alt-grid">\n'
         '  <article class="alt-card" id="altOriginal">\n'
-        f'    <div class="alt-tag">원래 후보 · 한국 AI TOP10 | 1위 (KO {ko1.get("score")}) {_src_chip(kl or ko_url, "GenRank KO ↗")}</div>\n'
+        f'    <div class="alt-tag">원래 후보 · 한국 AI TOP10 | 1위 {_src_chip(kl or ko_url, "GenRank KO ↗")}</div>\n'
         f'    <h3>{orig_html}</h3>\n'
-        f'    <p class="alt-sub">KO 전주 대비: {esc(ko1.get("move"))} · 예시 가격 ¥{fmt_int(d["jp"])} / ₩{fmt_int(d["kr"])} 기준</p>\n'
+        f'    <p class="alt-sub">KO 전주 대비: {esc(ko1.get("move"))} · ¥{fmt_int(d["jp"])} <span class="ex-badge">(예시 가격)</span> / ₩{fmt_int(d["kr"])} <span class="ex-badge">(예시 가격)</span> 기준</p>\n'
         f'    <div class="alt-receipt">일본 실부담 ₩{fmt_int(v["jp_eff_krw"])} ({esc(tax_label)}) → <strong>{esc(v["title"])}</strong></div>\n'
         + be_html +
         '  </article>\n'
         '  <article class="alt-card" id="altSubstitute">\n'
         '    <div class="alt-sep"><span>대체품 소개 · 가격은 AFTER에서 별도 입력</span></div>\n'
-        f'    <div class="alt-tag">대체 후보 · {esc(jo_label)} | JA {jo.get("rank")}위 (JA {jo.get("score")}) {_src_chip(jl or ja_url, "GenRank JA ↗")}</div>\n'
+        f'    <div class="alt-tag">대체 후보 · {esc(jo_label)} | JA {jo.get("rank")}위 {_src_chip(jl or ja_url, "GenRank JA ↗")}</div>\n'
         f'    <h3>{sub_html}</h3>\n'
         f'    <p class="alt-sub">JA {jo.get("rank")}위 · JA TOP10 관측 · KO TOP10 미관측(한국 AI TOP10엔 없음) — {esc(sub_name_raw)}의 일본·한국 가격을 입력해야 판정할 수 있어요 (AFTER로 전환해 입력)</p>\n'
         '    <div class="alt-receipt">가격 입력 후 판정</div>\n'
@@ -1348,18 +1348,20 @@ def build_insights_html(ins: dict) -> str:
     out.append('      <h3>① TOP10 겹침 0/10 ‘별개 시장’ 후보 TOP 5 <small>별칭 사전 기준 일치 0/10 · 브랜드 풀 합계 큰 순</small></h3>')
     out.append('      <div class="insight-cards">')
     for z in ins["zero_top"]:
+        # v5.1: KO·JA 원점수를 나란히 표시하지 않는다(점수 직접 비교·합산 금지). 순위·포함 여부와 회차 영구주소만.
+        ko_ws, ja_ws = (m.get("ko") or {}).get("edition") or "", (m.get("ja") or {}).get("edition") or ""
         links = [f'<a href="{esc(z["page"])}">카테고리 시트 →</a>']
-        if z["ko_url"]:
-            links.append(f'<a href="{esc(z["ko_url"])}" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a>')
-        if z["ja_url"]:
-            links.append(f'<a href="{esc(z["ja_url"])}" target="_blank" rel="noopener noreferrer">GenRank JA ↗</a>')
+        if ko_ws:
+            links.append(f'<a href="{esc(week_permalink("ko", ko_ws, z["key"]))}" target="_blank" rel="noopener noreferrer">KO w/{esc(week_code_of(ko_ws))} 영구주소 ↗</a>')
+        if ja_ws:
+            links.append(f'<a href="{esc(week_permalink("ja", ja_ws, z["key"]))}" target="_blank" rel="noopener noreferrer">JA w/{esc(week_code_of(ja_ws))} 영구주소 ↗</a>')
         out.append(
             '        <article class="ins-card">'
             f'<div class="ins-badge">일치 0/10 · 1위 불일치</div>'
             f'<h4>{esc(z["name_ko"])}</h4>'
-            f'<div class="ins-vs"><span class="ins-side">KO 1위 <strong>{esc(z["ko1"])}</strong> ({z["ko1_score"]}) {_src_chip(z.get("ko1_url"), "GenRank KO ↗")}</span>'
-            f'<span class="ins-side">JA 1위 <strong>{esc(z["ja1"])}</strong> ({z["ja1_score"]}) {_src_chip(z.get("ja1_url"), "GenRank JA ↗")}</span></div>'
-            f'<div class="ins-meta">브랜드 수 KO {fmt_int(z["ko_brands"])} · JA {fmt_int(z["ja_brands"])} · {" · ".join(links)}</div>'
+            f'<div class="ins-vs"><span class="ins-side">KO 1위 <strong>{esc(z["ko1"])}</strong> {_src_chip(z.get("ko1_url"), "GenRank KO ↗")}</span>'
+            f'<span class="ins-side">JA 1위 <strong>{esc(z["ja1"])}</strong> {_src_chip(z.get("ja1_url"), "GenRank JA ↗")}</span></div>'
+            f'<div class="ins-meta">점수 비교 없이 TOP10 포함 여부만 · KO 브랜드 {fmt_int(z["ko_brands"])} / JA 브랜드 {fmt_int(z["ja_brands"])} · {" · ".join(links)}</div>'
             '</article>'
         )
     out.append('      </div>')
@@ -1762,7 +1764,7 @@ def build_category_page(cat: dict, meta: dict, cross: dict) -> str:
     jo = cross.get("jaOnly") or {}
     if jo:
         jo_txt = (
-            f'JA TOP10 관측 · KO TOP10 미관측 후보: {esc(jo.get("name"))} (JA {jo.get("rank")}위 · 점수 {jo.get("score")}) — '
+            f'JA TOP10 관측 · KO TOP10 미관측 후보: {esc(jo.get("name"))} (JA {jo.get("rank")}위) — '
             + ("한국 AI TOP10엔 없음(표기 매칭 확인)" if jo.get("verified") else "표기 매칭 미확인(단독 추천 단정 안 함)")
         )
     else:
@@ -2029,7 +2031,46 @@ def build_hero_stats_html(meta: dict, kr: dict) -> str:
     )
 
 
-def build_spotlight_html(kr: dict, meta: dict) -> str:
+def _spot_handoff(r: dict, a: dict) -> tuple[str, bool]:
+    """v5.1: 스포트라이트 카드 → 계산기 인계 시 이 카드의 브랜드·상품이
+    계산기의 BEFORE(한국 AI 1위) / AFTER(일본 AI TOP10 단독 관측 후보) 후보와
+    같은지 판정한다. 반환 (mode, exact). mode='none'이면 카테고리 대표 비교임을 알린다."""
+    if not a:
+        return "none", False
+    ko1 = a.get("ko1") or {}
+    jo = a.get("jaOnly") or {}
+    brand = str(r.get("brand") or "").strip()
+    bko = str(r.get("brand_ko") or "").strip()
+    ja_nm = str(r.get("ja_name") or "").strip()
+    ko1_nm = str(ko1.get("name") or "").strip()
+    after_nm = str(jo.get("name") or "").strip()
+
+    def norm(x: str) -> str:
+        return re.sub(r"\s+", " ", (x or "").lower()).strip()
+
+    if after_nm and norm(ja_nm) == norm(after_nm):
+        return "after", True
+    if ko1_nm and r.get("ko_v73_name") and r.get("ko_match_level") == "exact" and norm(str(r.get("ko_v73_name"))) == norm(ko1_nm):
+        return "before", True
+    if after_nm and jo.get("verified"):
+        keys = [str(k).lower() for k in (jo.get("keys") or []) if k]
+        a_low = after_nm.lower()
+        for q in (brand.lower(), bko.lower(), ja_nm.lower()):
+            if not q:
+                continue
+            if any(k in q for k in keys):
+                return "after", False
+            if q in a_low:
+                return "after", False
+    if ko1_nm:
+        k_low = ko1_nm.lower()
+        for q in (brand.lower(), bko.lower()):
+            if q and len(q) >= 2 and (q in k_low or k_low in q):
+                return "before", False
+    return "none", False
+
+
+def build_spotlight_html(kr: dict, meta: dict, analyses: dict | None = None) -> str:
     m = (kr or {}).get("meta") or {}
     c = m.get("counts") or {}
     rows = (kr or {}).get("rows") or []
@@ -2056,6 +2097,12 @@ def build_spotlight_html(kr: dict, meta: dict) -> str:
             badges.append('<span class="sc-badge sc-unavail">비교 불가</span>')
         else:
             badges.append(f'<span class="sc-badge sc-obs">KO #{esc(r.get("ko_v73_rank"))} 관측</span>')
+            # v5.1: KO 관측이 동일 제품(SKU)인지 브랜드 표기 매칭인지 명시
+            lvl = r.get("ko_match_level")
+            if lvl == "exact":
+                badges.append('<span class="sc-badge sc-match sc-match-exact" title="KO 관측과 같은 제품 모델 토큰 일치">제품 일치</span>')
+            else:
+                badges.append('<span class="sc-badge sc-match sc-match-brand" title="KO 관측은 브랜드 표기 일치 기준 — 동일 제품(SKU) 일치 여부는 확인하지 않았습니다">브랜드 매칭</span>')
         if r.get("strict"):
             badges.append('<span class="sc-badge sc-strict">엄격 기준</span>')
         # KO latest status line
@@ -2070,8 +2117,9 @@ def build_spotlight_html(kr: dict, meta: dict) -> str:
         else:
             ranks = r.get("ko_ranks") or []
             multi = (f' <span class="sc-ko-note">· TOP10 내 {len(ranks)}개 행 ' + esc(", ".join("#" + str(x) for x in ranks)) + '</span>') if len(ranks) > 1 else ""
+            # v5.1: JA 점수와 나란히 보이지 않도록 KO 원점수는 표시하지 않는다(순위·이름만).
             ko_line = (f'KO 최신({esc(ko_ws)} v{esc(ko_ver)}): <strong>#{esc(r.get("ko_v73_rank"))} '
-                       f'{esc(r.get("ko_v73_name"))}</strong> ({esc(_fmt_score(r.get("ko_v73_score")))}){multi}')
+                       f'{esc(r.get("ko_v73_name"))}</strong>{multi}')
         links = [
             f'<a class="deep-link" href="{esc(r.get("ja_category_url"))}" target="_blank" rel="noopener noreferrer">JA w/{esc(r.get("ja_week_code") or ja_wc)} 원본 ↗</a>',
             f'<a class="deep-link" href="{esc(r.get("ko_category_url"))}" target="_blank" rel="noopener noreferrer">KO w/{esc(r.get("ko_week_code") or ko_wc)} 원본 ↗</a>',
@@ -2088,6 +2136,8 @@ def build_spotlight_html(kr: dict, meta: dict) -> str:
         brand_ko = f' <small>{esc(r.get("brand_ko"))}</small>' if r.get("brand_ko") and r.get("brand_ko") != r.get("brand") else ""
         watch_id = f'brand|{r.get("category_key")}|{r.get("brand")}'
         watch_label = f'{r.get("brand")} · {r.get("category_name_ko")}'
+        h_mode, h_exact = _spot_handoff(r, (analyses or {}).get(r.get("category_key")) or {})
+        calc_lbl = "계산기에서 보기 →" if h_mode in ("after", "before") else "카테고리 비교 계산기 →"
         cards.append(
             f'<article class="spot-card{" is-strict" if r.get("strict") else ""}" '
             f'data-id="{esc(r.get("id"))}" data-key="{key}" data-brand="{brand}" '
@@ -2104,7 +2154,9 @@ def build_spotlight_html(kr: dict, meta: dict) -> str:
             f'<button type="button" class="watch-btn" data-watch-id="{esc(watch_id)}" data-watch-kind="brand" '
             f'data-watch-key="{key}" data-watch-brand="{brand}" data-watch-label="{esc(watch_label)}" '
             f'data-watch-ko="{1 if unobs else 0}" aria-pressed="false">☆ 관심</button>'
-            f'<a class="calc-link" href="#calc" data-calc-key="{key}" data-calc-label="{esc(r.get("category_name_ko"))}">계산기에서 보기 →</a>'
+            f'<a class="calc-link" href="#calc" data-calc-key="{key}" data-calc-label="{esc(r.get("category_name_ko"))}" '
+            f'data-calc-brand="{brand}" data-calc-brand-ko="{esc(r.get("brand_ko") or "")}" data-calc-name="{esc(r.get("ja_name") or "")}" '
+            f'data-calc-mode="{h_mode}" data-calc-exact="{1 if h_exact else 0}">{calc_lbl}</a>'
             f'</div>'
             f'</article>'
         )
@@ -2141,11 +2193,14 @@ def build_spotlight_html(kr: dict, meta: dict) -> str:
 
 
 def _pick_example_new(hist: dict):
+    """v5.1: 첫 방문 예시 변동 — 신규 진입(TOP10) 중 4회 중 TOP10 관측 2회 이상인 항목만.
+    (1회만 TOP10에 든 급등 항목은 '4회 중 TOP10 1회'로 낡아 보여 예시로 쓰지 않는다.)
+    정렬: 상승폭 큰 순 → 현재 순위 높은 순 → key → 이름 (JS exampleBest와 동일 규칙)."""
     cats = (hist or {}).get("categories") or {}
     weeks = ((hist or {}).get("meta") or {}).get("weeks") or []
     if len(weeks) < 2:
         return None
-    best = None
+    cands = []
     for k, c in cats.items():
         for e in c.get("e") or []:
             r = e.get("r") or []
@@ -2153,12 +2208,19 @@ def _pick_example_new(hist: dict):
                 continue
             pr, nr = r[-2], r[-1]
             if nr is not None and nr <= 10 and (pr is None or pr > 10):
+                obs = sum(1 for x in r if x is not None and x <= 10)
+                if obs < 2:
+                    continue
                 delta = (pr - nr) if pr is not None else None
-                cand = {"key": k, "category": c.get("name_ko"), "name": e.get("n"), "slug": e.get("s"),
-                        "r": r, "sc": e.get("sc") or [], "prev_rank": pr, "rank": nr, "delta": delta,
-                        "obs": sum(1 for x in r if x is not None and x <= 10)}
-                if best is None or (delta or -1) > (best.get("delta") or -1):
-                    best = cand
+                cands.append({"key": k, "category": c.get("name_ko"), "name": e.get("n"), "slug": e.get("s"),
+                              "r": r, "sc": e.get("sc") or [], "prev_rank": pr, "rank": nr, "delta": delta,
+                              "obs": obs,
+                              "_sort": (-(delta if delta is not None else -1), nr, k, str(e.get("n") or ""))})
+    if not cands:
+        return None
+    cands.sort(key=lambda x: x["_sort"])
+    best = cands[0]
+    best.pop("_sort", None)
     return best
 
 
@@ -2240,7 +2302,7 @@ def build_changes_summary_html(hist: dict, meta: dict, catalog: dict) -> str:
             '<span class="ex-k">첫 방문 예시 변동</span> '
             f'<strong>{esc(ex["name"])}</strong> · {esc(ex["category"])} — {esc(s.get("prev_week"))} v{esc(s.get("prev_version"))} {esc(prev_txt)} → '
             f'{esc(s.get("now_week"))} v{esc(s.get("now_version"))} <strong>#{esc(ex["rank"])}</strong>{d_txt} · 점수 {esc(_fmt_score(sc))} · '
-            f'4회 중 {ex["obs"]}회 관측 '
+            f'4회 중 TOP10 {ex["obs"]}회 '
             f'<a class="src-chip" href="{GENRANK_BASE}/ko-kr/w/{esc(wkc)}/c/{esc(ex["key"])}" target="_blank" rel="noopener noreferrer">KO w/{esc(wkc)} 원본 ↗</a> '
             f'<a class="src-chip" href="c/{esc(ex["key"])}.html">카테고리 시트 →</a>'
             '</div>'
@@ -2293,7 +2355,7 @@ def build_timeline_static_html(hist: dict, meta: dict, default_key: str) -> str:
         nm = f'<a href="{esc(href)}" target="_blank" rel="noopener noreferrer">{esc(e.get("n"))}</a>' if href else esc(e.get("n"))
         rows.append(
             f'<tr><td class="tl-name">{nm}</td>{_week_cells(r, weeks, e)}'
-            f'<td class="tl-obs"><strong>4회 중 {obs}회 관측</strong></td><td class="tl-spark">{_spark_svg(r, weeks)}</td></tr>'
+            f'<td class="tl-obs"><strong>4회 중 TOP10 {obs}회</strong></td><td class="tl-spark">{_spark_svg(r, weeks)}</td></tr>'
         )
     head = "".join(f'<th>{esc(str(w.get("week_start"))[5:])}<small>v{esc(w.get("methodology_version"))}</small></th>' for w in weeks)
     return (
@@ -2401,7 +2463,7 @@ def main() -> int:
             ("STATIC_ACTIONS", build_actions_html(default_cat, default_a)),
             ("STATIC_METHOD", build_method_html(meta)),
             ("STATIC_HERO_STATS", build_hero_stats_html(meta, kr_brands)),
-            ("STATIC_SPOTLIGHT", build_spotlight_html(kr_brands, meta)),
+            ("STATIC_SPOTLIGHT", build_spotlight_html(kr_brands, meta, analyses)),
             ("STATIC_CHANGES_SUMMARY", build_changes_summary_html(ko_history, meta, catalog)),
             ("STATIC_TIMELINE", build_timeline_static_html(ko_history, meta, (_pick_example_new(ko_history) or {}).get("key") or DEFAULT_CAT_KEY)),
             ("STATIC_JA_STATUS", build_ja_status_html(meta)),
