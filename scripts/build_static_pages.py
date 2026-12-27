@@ -899,6 +899,59 @@ def build_alt_inline(cat: dict, a: dict, ins: dict, v: dict) -> str:
     )
 
 
+def build_reversal_switch_html(cat: dict, a: dict, ins: dict, v: dict) -> str:
+    """v3.5 BEFORE(한국 AI 1위) 상태의 BEFORE ↔ AFTER 역전 스위치 정적 HTML (기본 예시).
+    JS renderReversalSwitch() 와 같은 문구·구조를 유지한다."""
+    ko1 = a.get("ko1") or {}
+    ja1 = a.get("ja1") or {}
+    jo = a.get("jaOnly") or {}
+    usable = bool(jo.get("name") and jo.get("verified"))
+    kl = _brand_link("ko", ko1.get("slug"))
+    ko_name = f'<a href="{esc(kl)}" target="_blank" rel="noopener noreferrer">{esc(ko1.get("name"))}</a>' if kl else esc(ko1.get("name"))
+    jl = _brand_link("ja", jo.get("slug") or ja1.get("slug"))
+    ja_name = f'<a href="{esc(jl)}" target="_blank" rel="noopener noreferrer">{esc(jo.get("name") or ja1.get("name"))}</a>' if jl else esc(jo.get("name") or ja1.get("name"))
+    jp = fmt_int(DEFAULT_INPUT["jp"]); kr = fmt_int(DEFAULT_INPUT["kr"]); eff = fmt_int(v["jp_eff_krw"]); be = fmt_int(v["breakeven"])
+    diff = v["diff"]
+    if diff > 300:
+        head = "일본 구매 +₩" + fmt_int(diff)
+    elif diff < -300:
+        head = "한국 구매 +₩" + fmt_int(abs(diff))
+    else:
+        head = "가격 거의 동일 (±₩" + fmt_int(abs(diff)) + ")"
+    if not usable:
+        cand = f'한국 AI 1위 {ko_name} · KO 1위 {ko1.get("score")}'
+        rank = f'이 카테고리는 일본 AI 단독 후보의 표기 매칭이 확인되지 않아 대체품 전환을 제공하지 않습니다 · JA 1위 {esc(ja1.get("name"))} ({ja1.get("score")})'
+        money = f'일본 예시 가격 ¥{jp} → 리펀드 후 실부담 ₩{eff} · 한국 구매가 ₩{kr} → {esc(v["title"])}'
+        return (
+            '<div class="reversal-switch" id="reversalSwitch" data-mode="before">'
+            '<div class="rs-panel" id="rsPanel">'
+            f'<div class="rs-head"><span class="rs-badge" id="rsBadge">BEFORE</span> <span class="rs-cand" id="rsCand">{cand}</span></div>'
+            f'<div class="rs-rank" id="rsRank">{rank}</div>'
+            f'<div class="rs-money" id="rsMoney">{money}</div>'
+            '<div class="rs-saving" id="rsSaving" hidden></div>'
+            '</div>'
+            '<button type="button" class="rs-toggle" id="reversalBtn" aria-pressed="false" disabled>일본 AI만 미는 대체품 매칭 없음</button>'
+            '</div>'
+        )
+    cand = f'한국 AI 1위 {ko_name} · KO 1위 {ko1.get("score")}'
+    rank = (
+        f'일본 AI만 미는 대체품: {ja_name} (JA {jo.get("rank")}위 {jo.get("score")}, 한국 TOP10엔 없음) '
+        + _src_chip(category_url_verified(cat, "ja"), "GenRank JA ↗")
+    )
+    money = f'예시 가격 ¥{jp} → 리펀드 후 일본 실부담 ₩{eff} vs 한국 구매가 ₩{kr} → {head} · 손익분기 ¥{be}'
+    return (
+        '<div class="reversal-switch" id="reversalSwitch" data-mode="before">'
+        '<div class="rs-panel" id="rsPanel">'
+        f'<div class="rs-head"><span class="rs-badge" id="rsBadge">BEFORE</span> <span class="rs-cand" id="rsCand">{cand}</span></div>'
+        f'<div class="rs-rank" id="rsRank">{rank}</div>'
+        f'<div class="rs-money" id="rsMoney">{money}</div>'
+        '<div class="rs-saving" id="rsSaving" hidden></div>'
+        '</div>'
+        '<button type="button" class="rs-toggle" id="reversalBtn" aria-pressed="false">일본 AI만 미는 대체품으로 바꾸기 ⇄</button>'
+        '</div>'
+    )
+
+
 def build_static_verdict_html(cat: dict, a: dict, ins: dict, fx: dict) -> str:
     fx100 = round(float(fx.get("jpy_to_krw") or 8.2416) * 100, 2)
     d = DEFAULT_INPUT
@@ -907,13 +960,17 @@ def build_static_verdict_html(cat: dict, a: dict, ins: dict, fx: dict) -> str:
     r1 = ins["r1"]
     detail = (
         f"일본 실부담 ₩{fmt_int(v['jp_eff_krw'])} ({'리펀드 후 세전가' if v['eligible'] else '환급 불가 · 세금 포함가'})"
-        f"<br>선결제 ¥{fmt_int(v['jp_tax_in'])} · 예상 환급 ¥{fmt_int(v['refund'])}"
+        f" · <strong class=\"be\">손익분기 ¥{fmt_int(v['breakeven'])}</strong>"
+        f"<br>선결제 ¥{fmt_int(v['jp_tax_in'])} · 환급 ¥{fmt_int(v['refund'])}"
         f"{' (₩' + fmt_int(v['refund'] * v['fx']) + ')' if v['refund'] > 0 else ''}"
-        f"<br><strong class=\"be\">손익분기 일본 세전가 ¥{fmt_int(v['breakeven'])}</strong>"
-        f"<br><span class=\"vd-disc\">※ 예시 가격 · ko {esc(ed['ko']['edition'])} 주간 v{esc(ed['ko']['version'])} / ja {esc(ed['ja']['edition'])} 월간 v{esc(ed['ja']['version'])} · AI 추천 순위(판매량·품질 순위 아님)</span>"
     )
-    fact_main, fact_fine = build_reversal_fact(cat, a, ins, v)
-    alt_inline = build_alt_inline(cat, a, ins, v)
+    fact_main, _fact_fine = build_reversal_fact(cat, a, ins, v)
+    switch_html = build_reversal_switch_html(cat, a, ins, v)
+    note = (
+        f"※ 예시 가격(시뮬레이션) · ko {esc(ed['ko']['edition'])} {esc(ed['ko']['cadence'])} v{esc(ed['ko']['version'])} / "
+        f"ja {esc(ed['ja']['edition'])} {esc(ed['ja']['cadence'])} v{esc(ed['ja']['version'])} 측정 주·버전 차이 · 표기 매칭 기준 참고 비교 · "
+        "AI 추천 순위(판매량·품질 순위 아님)"
+    )
     ko_url = category_url_verified(cat, "ko")
     ja_url = category_url_verified(cat, "ja")
     evidence = (
@@ -938,10 +995,11 @@ def build_static_verdict_html(cat: dict, a: dict, ins: dict, fx: dict) -> str:
         f'          <div class="stamp-kicker">계산대 앞 10초 판정 · 2026-11-01 리펀드 반영</div>\n'
         f'          <div class="big" id="verdictTitle">{esc(v["title"])}</div>\n'
         f'          <div class="detail" id="verdictDetail">{detail}</div>\n'
-        f'          <div class="reversal-fact" id="reversalFact"><span class="rf-k">역수입 역전 팩트</span><p class="rf-main" id="reversalMain">{fact_main}</p><p class="rf-fine" id="reversalFine">{fact_fine}</p></div>\n'
-        f'          <div class="sub-inline" id="altInline">{alt_inline}</div>\n'
+        f'          <div class="reversal-fact" id="reversalFact"><span class="rf-k">역수입 역전 팩트</span><p class="rf-main" id="reversalMain">{fact_main}</p></div>\n'
+        f'          {switch_html}\n'
         f'          {quick}\n'
         f'          <p class="evidence-line" id="evidenceLine">{evidence}</p>\n'
+        f'          <p class="stamp-note" id="stampNote">{esc(note)}</p>\n'
         f'        </div>'
     )
 

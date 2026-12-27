@@ -118,10 +118,10 @@ var STATUS_UI = (function () {
 
   var CATALOG = null;
   var PRESETS = [
-    { name: 'TIRTIR 쿠션 (역수입)', cat: 'products-beauty-base-makeup', jp: 2700, kr: 21900, bag: 5400, usd: 120, tax: 0.10 },
-    { name: '피노 헤어오일', cat: 'products-beauty-haircare', jp: 980, kr: 14900, bag: 6200, usd: 150, tax: 0.10 },
-    { name: 'Canon EOS R50 ($800 초과)', cat: 'products-electronics-cameras', jp: 105000, kr: 990000, bag: 105000, usd: 920, tax: 0.10 },
-    { name: '스낵 (소비세 8%)', cat: 'products-food-snacks', jp: 220, kr: 4500, bag: 3200, usd: 80, tax: 0.08 }
+    { name: 'TIRTIR 쿠션 (역수입)', cat: 'products-beauty-base-makeup', jp: 2700, kr: 21900, bag: 5400, usd: 120, tax: 0.10, mode: 'after' },
+    { name: '헤어케어 (오일·왁스)', cat: 'products-beauty-haircare', jp: 980, kr: 14900, bag: 6200, usd: 150, tax: 0.10, mode: 'before' },
+    { name: 'Canon EOS R50 ($800 초과)', cat: 'products-electronics-cameras', jp: 105000, kr: 990000, bag: 105000, usd: 920, tax: 0.10, mode: 'before' },
+    { name: '스낵 (소비세 8%)', cat: 'products-food-snacks', jp: 220, kr: 4500, bag: 3200, usd: 80, tax: 0.08, mode: 'before' }
   ];
 
   var taxRate = 0.10;
@@ -137,6 +137,7 @@ var STATUS_UI = (function () {
   /* ---------- state / insights / cart ---------- */
   var DEFAULT_CAT_KEY = 'products-beauty-base-makeup';
   var selectedCatKey = DEFAULT_CAT_KEY;
+  var reversalMode = 'before'; // v3.5: BEFORE(KO 1위) ↔ AFTER(일본 AI 단독 대체품)
   var INSIGHTS = null;
   var USD_KRW = 1334.75;
   var DEBUG_EMPTY = false;
@@ -238,6 +239,7 @@ var STATUS_UI = (function () {
     p.set('open', String(s.open));
     p.set('fx', String(Math.round(s.fx * 100) / 100));
     p.set('cat', selectedCatKey);
+    p.set('rev', reversalMode);
     return location.origin + location.pathname + '?' + p.toString();
   }
 
@@ -297,10 +299,12 @@ var STATUS_UI = (function () {
     }
     vd.innerHTML =
       '일본 실부담 ₩' + fmt(jpEffKrw) + ' (' + (eligible ? '리펀드 후 세전가' : '환급 불가 · 세금 포함가') + ')' +
-      '<br>선결제 ¥' + fmt(jpTaxIn) + ' · 예상 환급 ¥' + fmt(refundYen) +
-      (refundYen > 0 ? ' (₩' + fmt(refundYen * fx) + ')' : '') +
-      '<br><strong class="be">손익분기 일본 세전가 ¥' + fmt(breakeven) + '</strong>' +
-      '<br><span class="vd-disc">※ 예시 가격 · ko ' + e.koShort.split(' ')[1] + ' ' + e.koShort.split(' ')[2] + ' v' + (INSIGHTS && INSIGHTS.meta ? INSIGHTS.meta.ko.version : '7.2') + ' / ja ' + (INSIGHTS && INSIGHTS.meta ? INSIGHTS.meta.ja.edition : '2026-11-29') + ' 월간 v' + (INSIGHTS && INSIGHTS.meta ? INSIGHTS.meta.ja.version : '6.1') + ' · AI 추천 순위(판매량·품질 순위 아님)</span>';
+      ' · <strong class="be">손익분기 ¥' + fmt(breakeven) + '</strong>' +
+      '<br>선결제 ¥' + fmt(jpTaxIn) + ' · 환급 ¥' + fmt(refundYen) +
+      (refundYen > 0 ? ' (₩' + fmt(refundYen * fx) + ')' : '');
+    // v3.5: 핑크 스탬프 안 '예시 가격' 고지 1회만 (vd-disc·rf-fine 중복 제거 → stampNote 한 줄)
+    var sn = $('stampNote');
+    if (sn) sn.textContent = '※ 예시 가격(시뮬레이션) · ' + e.koShort + ' / ' + e.jaShort + ' 측정 주·버전 차이 · 표기 매칭 기준 참고 비교 · AI 추천 순위(판매량·품질 순위 아님)';
 
     var notes = [];
     var bad = false;
@@ -434,11 +438,9 @@ var STATUS_UI = (function () {
     return { name: name };
   }
   function renderReversal(cat, a, v) {
-    var mainEl = $('reversalMain'), fineEl = $('reversalFine');
+    var mainEl = $('reversalMain');
     if (!mainEl) return;
-    var e = editionText();
     var be = fmt(v.breakeven);
-    var fine = '※ ' + e.koShort + ' / ' + e.jaShort + ' 측정 주·버전 차이 · 표기 매칭 기준 참고 비교 · 예시 가격';
     var sig = cat.signals || {};
     var krBrands = sig.ja_top3_kr_brands || [];
     var jpBrands = sig.ko_top3_jp_brands || [];
@@ -483,25 +485,103 @@ var STATUS_UI = (function () {
       main = '한국 1위 ' + esc(ko1.name) + ' vs 일본 1위 ' + esc(ja1name) + ' · TOP10 브랜드 일치 ' + (a.match || 0) + '/10 · 손익분기 ¥' + be;
     }
     mainEl.innerHTML = main;
-    if (fineEl) fineEl.textContent = fine;
   }
 
-  function renderAltInline(cat, a, v) {
-    var el = $('altInline');
-    if (!el) return;
-    var jo = a.jaOnly || {}, ko1 = a.ko1 || {};
-    var be = fmt(v.breakeven);
-    if (!jo.name) {
-      el.innerHTML = '한국 1위 <strong>' + esc(ko1.name) + '</strong> · 손익분기 <strong>¥' + be + '</strong> 이하이면 일본 구매 유리' +
-        srcChip(catUrl(cat, 'ko'), 'GenRank KO ↗') + srcChip(catUrl(cat, 'ja'), 'GenRank JA ↗');
+  /* ---------- v3.5: BEFORE ↔ AFTER 역전 스위치 + 첫 화면 증거 카드 ---------- */
+  function jaOnlyUsable(a) {
+    return !!(a && a.jaOnly && a.jaOnly.name && a.jaOnly.verified);
+  }
+  function matchJaOnlyBrand(q, a) {
+    if (!jaOnlyUsable(a) || !q) return false;
+    var low = String(q).toLowerCase();
+    var keys = a.jaOnly.keys || [];
+    for (var i = 0; i < keys.length; i++) {
+      if (keys[i] && low.indexOf(String(keys[i]).toLowerCase()) !== -1) return true;
+    }
+    return false;
+  }
+  function priceHeadline(diff) {
+    if (diff > 300) return '일본 구매 +₩' + fmt(diff);
+    if (diff < -300) return '한국 구매 +₩' + fmt(Math.abs(diff));
+    return '가격 거의 동일 (±₩' + fmt(Math.abs(diff)) + ')';
+  }
+  function renderReversalSwitch(cat, a, v) {
+    var sw = $('reversalSwitch'); if (!sw) return;
+    var btn = $('reversalBtn');
+    var ko1 = a.ko1 || {}, ja1 = a.ja1 || {}, jo = a.jaOnly || {};
+    var usable = jaOnlyUsable(a);
+    if (!usable && reversalMode === 'after') reversalMode = 'before';
+    sw.setAttribute('data-mode', reversalMode);
+    var badge = $('rsBadge'), cand = $('rsCand'), rank = $('rsRank'), money = $('rsMoney'), saving = $('rsSaving');
+    var kl = brandLink('ko', ko1.slug);
+    var koName = kl ? '<a href="' + esc(kl) + '" target="_blank" rel="noopener noreferrer">' + esc(ko1.name) + '</a>' : esc(ko1.name);
+    var jl = brandLink('ja', jo.slug || ja1.slug);
+    var jaName = jl ? '<a href="' + esc(jl) + '" target="_blank" rel="noopener noreferrer">' + esc(jo.name || ja1.name) + '</a>' : esc(jo.name || ja1.name);
+    var jp = fmt(v.jpPre), kr = fmt(v.kr), eff = fmt(v.jpEffKrw), be = fmt(v.breakeven);
+    var diff = v.diff;
+
+    if (!usable) {
+      if (badge) badge.textContent = 'BEFORE';
+      if (cand) cand.innerHTML = '한국 AI 1위 ' + koName + ' · KO 1위 ' + ko1.score;
+      if (rank) rank.innerHTML = '이 카테고리는 일본 AI 단독 후보의 표기 매칭이 확인되지 않아 대체품 전환을 제공하지 않습니다 · JA 1위 ' + esc(ja1.name) + ' (' + ja1.score + ')';
+      if (money) money.innerHTML = '일본 예시 가격 ¥' + jp + ' → 리펀드 후 실부담 ₩' + eff + ' · 한국 구매가 ₩' + kr + ' → ' + esc(v.title);
+      if (saving) { saving.hidden = true; saving.textContent = ''; }
+      if (btn) { btn.disabled = true; btn.setAttribute('aria-pressed', 'false'); btn.textContent = '일본 AI만 미는 대체품 매칭 없음'; }
       return;
     }
-    var jl = brandLink('ja', jo.slug);
-    var nm = jl ? '<a href="' + esc(jl) + '" target="_blank" rel="noopener noreferrer">' + esc(jo.name) + '</a>' : esc(jo.name);
-    var tag = jo.verified ? '' : ' (표기 매칭 미확인 참고 후보)';
-    el.innerHTML = '일본 단독 대체 후보 <strong>' + nm + '</strong> · JA ' + jo.rank + '위' + tag +
-      srcChip(jl || catUrl(cat, 'ja'), 'GenRank ↗') +
-      ' · <strong>¥' + be + '</strong> 이하이면 일본 구매 유리';
+    if (btn) btn.disabled = false;
+    if (reversalMode === 'before') {
+      if (badge) badge.textContent = 'BEFORE';
+      if (cand) cand.innerHTML = '한국 AI 1위 ' + koName + ' · KO 1위 ' + ko1.score;
+      if (rank) rank.innerHTML = '일본 AI만 미는 대체품: ' + jaName + ' (JA ' + jo.rank + '위 ' + jo.score + ', 한국 TOP10엔 없음)' + srcChip(catUrl(cat, 'ja'), 'GenRank JA ↗');
+      if (money) money.innerHTML = '예시 가격 ¥' + jp + ' → 리펀드 후 일본 실부담 ₩' + eff + ' vs 한국 구매가 ₩' + kr + ' → ' + priceHeadline(diff) + ' · 손익분기 ¥' + be;
+      if (saving) { saving.hidden = true; saving.textContent = ''; }
+      if (btn) { btn.setAttribute('aria-pressed', 'false'); btn.textContent = '일본 AI만 미는 대체품으로 바꾸기 ⇄'; }
+    } else {
+      if (badge) badge.textContent = 'AFTER';
+      if (cand) cand.innerHTML = jaName;
+      if (rank) rank.innerHTML = '순위 역전: KO 1위 ' + esc(brandShort(ko1.name)) + ' ' + ko1.score + ' → JA ' + jo.rank + '위 ' + esc(brandShort(jo.name)) + ' ' + jo.score + ' · 한국 AI는 모름(KO TOP10 밖)' + srcChip(catUrl(cat, 'ja'), 'GenRank JA ↗') + srcChip(catUrl(cat, 'ko'), 'GenRank KO ↗');
+      var saveTxt = diff > 300 ? '' : (diff >= -300 ? ' · 절감 거의 없음 — 순위·브랜드 역전 근거 중심' : ' · 절감 없음 — 순위·브랜드 역전 근거 중심');
+      if (money) money.innerHTML = '예시 가격 ¥' + jp + ' 적용 → 일본 실부담 ₩' + eff + ' (리펀드 후) · 한국(원래 후보) ₩' + kr + ' 대비 차액 ' + (diff > 0 ? '+₩' + fmt(diff) : (diff < 0 ? '−₩' + fmt(Math.abs(diff)) : '₩0')) + saveTxt;
+      if (saving) {
+        if (diff > 300) {
+          saving.hidden = false;
+          saving.className = 'rs-saving plus';
+          saving.innerHTML = '순절감 +₩' + fmt(diff) + ' (예시 가격 기준) — 일본에서 이 대체품으로 바꾸면 ₩' + fmt(diff) + ' 절약';
+        } else {
+          saving.hidden = true;
+          saving.textContent = '';
+        }
+      }
+      if (btn) { btn.setAttribute('aria-pressed', 'true'); btn.textContent = '원래 후보(한국 AI 1위)로 되돌리기 ⇄'; }
+    }
+  }
+
+  function brandShort(name) {
+    var n = String(name || '').trim();
+    if (!n) return '';
+    if (n.length <= 14) return n;
+    var first = n.split(/\s+/)[0] || n;
+    return first.length > 14 ? first.slice(0, 14) + '…' : first + '…';
+  }
+  function renderHeroEvidence(cat, a, v) {
+    var box = $('heroEvidenceCard'); if (!box) return;
+    var ko1 = a.ko1 || {}, ja1 = a.ja1 || {}, jo = a.jaOnly || {};
+    var be = fmt(v.breakeven);
+    var jl = brandLink('ja', ja1.slug);
+    var ja1Html = jl ? '<a title="' + esc(ja1.name) + '" href="' + esc(jl) + '" target="_blank" rel="noopener noreferrer">' + esc(brandShort(ja1.name)) + '</a>' : esc(brandShort(ja1.name));
+    var kl = brandLink('ko', ko1.slug);
+    var ko1Html = kl ? '<a title="' + esc(ko1.name) + '" href="' + esc(kl) + '" target="_blank" rel="noopener noreferrer">' + esc(brandShort(ko1.name)) + '</a>' : esc(brandShort(ko1.name));
+    var txt = '<strong>' + esc(cat.name_ko) + '</strong> · KO 1위 ' + ko1Html + '(' + ko1.score + ') vs JA 1위 ' + ja1Html + '(' + ja1.score + ')';
+    if (jo.name && jo.verified && jo.name !== ja1.name) {
+      txt += ' · JA ' + jo.rank + '위 ' + esc(brandShort(jo.name)) + '(' + jo.score + ', KO TOP10 밖)';
+    } else if (jo.name && jo.verified) {
+      txt += ' · 한국 TOP10 밖';
+    }
+    if (a.match > 0) txt += ' · TOP10 일치 ' + a.match + '/10';
+    txt += ' · <strong>¥' + be + ' 이하이면 일본 구매 유리</strong>' + srcChip(catUrl(cat, 'ja'), 'GenRank JA ↗') + srcChip(catUrl(cat, 'ko'), 'GenRank KO ↗');
+    var el = $('heroEvidenceText'); if (el) el.innerHTML = txt;
+    var link = $('heroEvidenceLink'); if (link) link.href = 'c/' + cat.key + '.html';
   }
 
   function renderStampActions(cat, a) {
@@ -590,7 +670,8 @@ var STATUS_UI = (function () {
     renderEvidence(cat, a);
     renderFrame(a, v);
     renderReversal(cat, a, v);
-    renderAltInline(cat, a, v);
+    renderReversalSwitch(cat, a, v);
+    renderHeroEvidence(cat, a, v);
     renderStampActions(cat, a);
     renderCrossEvidence(cat, a);
     renderAlt(cat, a, v);
@@ -606,7 +687,14 @@ var STATUS_UI = (function () {
     lines.push('품목: ' + (cat ? cat.name_ko + (cat.name_ja ? ' (' + cat.name_ja + ')' : '') : selectedCatKey));
     lines.push('판정: ' + $('verdictTitle').textContent);
     if ($('reversalMain')) lines.push('역수입 역전 팩트: ' + $('reversalMain').textContent);
-    if ($('altInline')) lines.push('대체 후보: ' + $('altInline').textContent.replace(/\s+/g, ' ').trim());
+    if ($('reversalSwitch')) {
+      var rsBits = [];
+      ['rsCand', 'rsRank', 'rsMoney', 'rsSaving'].forEach(function (id) {
+        var el = $(id);
+        if (el && !el.hidden && el.textContent) rsBits.push(el.textContent.replace(/\s+/g, ' ').trim());
+      });
+      lines.push('비교 모드: ' + (reversalMode === 'after' ? 'AFTER · 일본 AI만 미는 대체품' : 'BEFORE · 한국 AI 1위') + ' — ' + rsBits.join(' | '));
+    }
     lines.push('입력: 일본 세전가 ¥' + fmt(r.jpPre) + ' · 한국 구매가 ₩' + fmt(r.kr) + ' · 같은 매장 합계 ¥' + fmt(r.bag) + ' · 총 입국 구매액 $' + fmt(r.tripUsd));
     lines.push('조건: 소비세 ' + Math.round(taxRate * 100) + '% · ' + (willOpen ? '여행 중 개봉·사용 예정' : '출국 전 미개봉 유지'));
     lines.push('환율: 100 JPY = ' + Number($('fxRate').value).toLocaleString('ko-KR', { maximumFractionDigits: 2 }) + '원 (ECB ' + fxDate + ' 기준 · 직접 조정값)');
@@ -632,6 +720,7 @@ var STATUS_UI = (function () {
     $('tripUsd').value = p.usd;
     setTax(p.tax);
     setOpen(false);
+    reversalMode = p.mode === 'after' ? 'after' : 'before';
     if (getCat(p.cat)) {
       selectedCatKey = p.cat;
       if ($('catSelect')) $('catSelect').value = p.cat;
@@ -662,6 +751,17 @@ var STATUS_UI = (function () {
         applyPreset(Number(ev.currentTarget.getAttribute('data-preset')));
       });
     }
+    var rbtn = $('reversalBtn');
+    if (rbtn) {
+      rbtn.addEventListener('click', function () {
+        if (rbtn.disabled) return;
+        reversalMode = reversalMode === 'after' ? 'before' : 'after';
+        var v = lastCalc || calc();
+        updateCrossOutputs(v);
+        if ($('shareFold') && $('shareFold').open && $('receiptPreview')) $('receiptPreview').textContent = receiptText();
+        toast(reversalMode === 'after' ? '일본 AI만 미는 대체품으로 바꿨습니다 — 다시 누르면 원래 후보로 복귀' : '원래 후보(한국 AI 1위)로 되돌렸습니다');
+      });
+    }
     if ($('shareFold')) {
       $('shareFold').addEventListener('toggle', function () {
         if ($('shareFold').open && $('receiptPreview')) $('receiptPreview').textContent = receiptText();
@@ -690,6 +790,7 @@ var STATUS_UI = (function () {
     var sp;
     try { sp = new URLSearchParams(location.search); } catch (e) { return; }
     if (sp.has('cat')) { var ck = sp.get('cat'); if (getCat(ck)) { selectedCatKey = ck; if ($('catSelect')) $('catSelect').value = ck; } }
+    if (sp.has('rev')) reversalMode = sp.get('rev') === 'after' ? 'after' : 'before';
     if (!sp.has('jp') && !sp.has('kr') && !sp.has('bag') && !sp.has('usd') && !sp.has('fx') && !sp.has('tax') && !sp.has('open')) return;
     if (sp.has('jp')) $('jpPrice').value = Number(sp.get('jp')) || 0;
     if (sp.has('kr')) $('krPrice').value = Number(sp.get('kr')) || 0;
@@ -738,6 +839,7 @@ var STATUS_UI = (function () {
   function selectCategory(key) {
     var cat = getCat(key);
     if (!cat) return;
+    var typed = $('quickPick') ? $('quickPick').value : '';
     selectedCatKey = key;
     var sel = $('catSelect');
     if (sel) {
@@ -746,6 +848,7 @@ var STATUS_UI = (function () {
       if (!has) { var o = document.createElement('option'); o.value = key; o.textContent = cat.name_ko; sel.appendChild(o); }
       sel.value = key;
     }
+    reversalMode = matchJaOnlyBrand(typed, getAnalysis(key)) ? 'after' : 'before';
     presetLabel = '선택: ' + cat.name_ko;
     if ($('quickPick')) $('quickPick').value = cat.name_ko;
     if ($('quickPickList')) { $('quickPickList').hidden = true; $('quickPickList').innerHTML = ''; }
@@ -1246,6 +1349,66 @@ var STATUS_UI = (function () {
       selectCategory(sel.value || DEFAULT_CAT_KEY);
     });
   }
+  /* ================= v3.5: 1분 투어 (3단계 하이라이트) ================= */
+  var TOUR_STEPS = [
+    { sel: '#quickPick', text: '① 품목 선택 — 품목·브랜드명을 치거나 예시 칩을 누르면 같은 카테고리의 한·일 AI 추천을 바로 불러옵니다.' },
+    { sel: '#stampBox', text: '② 판정 — 리펀드 후 실부담 ₩·손익분기 ¥과 한·일 AI 순위 차이. [일본 AI만 미는 대체품으로 바꾸기]로 BEFORE↔AFTER를 비교합니다.' },
+    { sel: '#revisitBar', text: '③ 행동 — 캐리어에 담기·출국 .ics 알림·이번 주 변동 체크·공유 카드. 투어는 우측 상단 1분 투어 버튼으로 다시 엽니다.' }
+  ];
+  var tourIdx = 0, tourOpen = false;
+  function tourLayout() {
+    if (!tourOpen) return;
+    var st = TOUR_STEPS[tourIdx]; var t = document.querySelector(st.sel); if (!t) return;
+    var r = t.getBoundingClientRect();
+    var spot = $('tourSpot'), tip = $('tourTip');
+    if (!spot || !tip) return;
+    spot.hidden = false;
+    var pad = 3;
+    spot.style.top = Math.max(0, Math.round(r.top - pad)) + 'px';
+    spot.style.left = Math.max(0, Math.round(r.left - pad)) + 'px';
+    spot.style.width = Math.round(Math.min(window.innerWidth, r.width + pad * 2)) + 'px';
+    spot.style.height = Math.round(r.height + pad * 2) + 'px';
+    var tw = tip.offsetWidth || 340, th = tip.offsetHeight || 120;
+    var below = r.bottom + 8;
+    var top = (below + th + 8 < window.innerHeight) ? below : Math.max(6, r.top - th - 8);
+    tip.style.top = Math.round(top) + 'px';
+    tip.style.left = Math.round(Math.max(6, (window.innerWidth - tw) / 2)) + 'px';
+  }
+  function tourShow(i) {
+    tourOpen = true; tourIdx = i;
+    var st = TOUR_STEPS[i]; var t = document.querySelector(st.sel);
+    if (t) {
+      var r = t.getBoundingClientRect();
+      if (r.top < 0 || r.bottom > window.innerHeight) {
+        try { t.scrollIntoView({ block: 'center' }); } catch (e) { t.scrollIntoView(); }
+      }
+    }
+    var tip = $('tourTip'), spot = $('tourSpot');
+    if (tip) tip.hidden = false;
+    if (spot) spot.hidden = false;
+    if ($('tourCount')) $('tourCount').textContent = '1분 투어 ' + (i + 1) + ' / ' + TOUR_STEPS.length;
+    if ($('tourText')) $('tourText').textContent = st.text;
+    if ($('tourNext')) $('tourNext').textContent = (i === TOUR_STEPS.length - 1) ? '완료' : '다음 →';
+    setTimeout(tourLayout, 60);
+    tourLayout();
+  }
+  function tourEnd() {
+    tourOpen = false;
+    var tip = $('tourTip'), spot = $('tourSpot');
+    if (tip) tip.hidden = true;
+    if (spot) spot.hidden = true;
+  }
+  function initTour() {
+    var btn = $('tourBtn');
+    if (btn) btn.addEventListener('click', function () { tourShow(0); });
+    if ($('tourNext')) $('tourNext').addEventListener('click', function () { if (tourIdx < TOUR_STEPS.length - 1) tourShow(tourIdx + 1); else tourEnd(); });
+    if ($('tourSkip')) $('tourSkip').addEventListener('click', tourEnd);
+    if ($('tourClose')) $('tourClose').addEventListener('click', tourEnd);
+    document.addEventListener('keydown', function (ev) { if (tourOpen && (ev.key === 'Escape' || ev.key === 'Esc')) tourEnd(); });
+    window.addEventListener('resize', function () { if (tourOpen) tourLayout(); });
+    window.addEventListener('scroll', function () { if (tourOpen) tourLayout(); }, true);
+  }
+
   function ensureCalculator() {
     if (calcInited) return;
     calcInited = true;
@@ -1255,6 +1418,7 @@ var STATUS_UI = (function () {
     initCartUI();
     initChecklist();
     initIcsUI();
+    initTour();
     if ($('quickPick') && getCat(selectedCatKey)) $('quickPick').value = getCat(selectedCatKey).name_ko;
     STATUS_UI.bind();
     STATUS_UI.onRetry(function () { location.reload(); });

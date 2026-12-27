@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>역전영수증 · 계산대 앞 10초 구매판정 — 일본 현지가 vs 한국가 · 공항 리펀드</title>
-<meta name="description" content="일본 계산대 앞 10초 구매판정. 일본 현지가(¥)와 한국 구매가(₩)를 넣으면 2026-11-01 일본 리펀드제와 한국 관세청고시 제2026-16호(휴대품 면세 $800)로 사라·말아라와 손익분기 ¥을 즉시 판정합니다. GenRank.com API v2 응답 스냅샷의 한국·일본 AI 추천 157개 카테고리가 일본 단독 대체 후보와 역수입 역전 팩트를 보여 줍니다. AI 모델 추천 순위이며 판매량·품질 순위가 아닙니다.">
+<meta name="description" content="한국 AI는 모르는데 일본 AI는 추천 — 계산대 앞 10초 구매판정. 일본 현지가(¥)와 한국 구매가(₩)를 넣으면 2026-11-01 일본 리펀드제와 한국 관세청고시 제2026-16호(휴대품 면세 $800)로 사라·말아라와 손익분기 ¥을 즉시 판정합니다. GenRank.com API v2 응답 스냅샷의 한국·일본 AI 추천 157개 카테고리에서 일본 AI만 미는 대체품으로 바꾸기(BEFORE ↔ AFTER) 비교와 역전 근거를 보여 줍니다. AI 모델 추천 순위이며 판매량·품질 순위가 아닙니다.">
 <meta property="og:title" content="역전영수증 · 계산대 앞 10초 구매판정 (일본 현지가 vs 한국가 · 공항 리펀드)">
-<meta property="og:description" content="일본에서만 뜨는 물건인지, 지금 살지 — 계산대 앞 10초 판정 영수증. 2026-11-01 일본 리펀드제·한국 면세 $800 반영.">
+<meta property="og:description" content="한국 AI는 모르는데 일본 AI는 추천 — 일본에서만 뜨는 물건인지, 지금 살지 계산대 앞 10초 판정 영수증. 2026-11-01 일본 리펀드제·한국 면세 $800 반영, 일본 AI만 미는 대체품 BEFORE ↔ AFTER 비교.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://berserksts787-pixel.github.io/yeokjeon-receipt/">
 <meta property="og:site_name" content="역전영수증 (Yeokjeon Receipt)">
@@ -17,7 +17,7 @@
 <meta property="og:image:alt" content="역전영수증 — 계산대 앞 10초 구매판정 영수증">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="역전영수증 · 계산대 앞 10초 구매판정 (일본 현지가 vs 한국가 · 공항 리펀드)">
-<meta name="twitter:description" content="일본에서만 뜨는 물건인지, 지금 살지 — 계산대 앞 10초 판정 영수증. 2026-11-01 일본 리펀드제·한국 면세 $800 반영.">
+<meta name="twitter:description" content="한국 AI는 모르는데 일본 AI는 추천 — 일본에서만 뜨는 물건인지, 지금 살지 계산대 앞 10초 판정 영수증. 2026-11-01 일본 리펀드제·한국 면세 $800 반영, 일본 AI만 미는 대체품 BEFORE ↔ AFTER 비교.">
 <meta name="twitter:image" content="https://berserksts787-pixel.github.io/yeokjeon-receipt/assets/og-yeokjeon-receipt.png">
 <meta name="twitter:image:alt" content="역전영수증 — 계산대 앞 10초 구매판정 영수증">
 <link rel="canonical" href="https://berserksts787-pixel.github.io/yeokjeon-receipt/">
@@ -650,6 +650,117 @@
     .share-fold > summary { padding: 8px 12px; }
   }
 
+  /* ================= v3.5: 첫 화면 압축 · BEFORE↔AFTER 역전 스위치 · 1분 투어 ================= */
+  .hero { padding: 8px 14px 6px; }
+  .rc-verdict .stamp { padding: 8px 10px 8px; }
+  .reversal-fact { margin: 6px 0 0; padding: 5px 0 4px; }
+  .reversal-fact .rf-k { display: inline-block; margin: 0 5px 0 0; padding: 0 5px; vertical-align: 1px; }
+  .reversal-fact .rf-main { display: inline; }
+  .rf-main { font-size: 12.5px; line-height: 1.34; }
+  .stamp-note { font-size: 8px; }
+  .revisit-bar { margin-top: 7px; }
+  .hero-top { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin: 0; padding: 0; border-bottom: none; }
+  .hero-top h1 { font-size: 22px; line-height: 1.1; margin: 0; }
+  .hero-meta { font-family: var(--mono); font-size: 9.5px; color: var(--muted); margin-left: auto; }
+  .tour-btn { flex: none; min-height: 28px; padding: 2px 8px; border: 1px solid var(--ink); background: var(--paper); font-family: var(--mono); font-size: 10px; font-weight: 800; cursor: pointer; white-space: nowrap; }
+  .tour-btn:active { background: var(--soft); }
+  .hero .lead { display: block; margin: 2px 0 0; padding: 0; border: none; font-size: 12px; font-weight: 700; line-height: 1.35; color: var(--ink); letter-spacing: -0.01em; }
+  .hero .lead strong { font-weight: 800; }
+  .hero .lead .lead-link { font-weight: 800; text-decoration: underline; white-space: nowrap; }
+  .hero-evidence-card { margin-top: 3px; padding: 3px 7px; border: 1px solid var(--ink); background: var(--sheet); font-family: var(--mono); font-size: 9.5px; line-height: 1.4; word-break: keep-all; }
+  .hec-k { display: inline-block; font-weight: 800; border: 1px solid var(--ink); padding: 0 4px; font-size: 9px; background: var(--paper); margin-right: 3px; }
+  .hero-evidence-card strong { font-weight: 800; }
+  .hero-evidence-card a { font-weight: 700; }
+
+  .reversal-switch { margin-top: 5px; padding: 4px 6px 5px; border: 1px dashed currentColor; background: var(--sheet); color: var(--ink); }
+  .rs-panel { display: grid; gap: 1px; font-family: var(--mono); font-size: 9.5px; line-height: 1.38; word-break: keep-all; }
+  .rs-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 5px; font-family: var(--sans); font-size: 11.5px; font-weight: 800; line-height: 1.35; }
+  .rs-badge { flex: none; display: inline-block; font-family: var(--mono); font-size: 8.5px; font-weight: 800; letter-spacing: 0.03em; padding: 0 4px; border: 1.5px solid var(--ink); background: var(--paper); }
+  .reversal-switch[data-mode="after"] .rs-badge { background: var(--ink); color: var(--sheet); }
+  .rs-cand a { font-weight: 800; text-decoration: underline; }
+  .rs-rank, .rs-money { color: #2F2B25; }
+  .rs-rank a, .rs-money a { font-weight: 700; }
+  .rs-saving { font-family: var(--sans); font-size: 11px; font-weight: 800; line-height: 1.35; color: var(--ink); }
+  .rs-saving.plus { color: var(--green); }
+  .rs-saving[hidden] { display: none; }
+  .rs-toggle { width: 100%; min-height: 34px; margin-top: 4px; padding: 4px 8px; border: 1.5px solid var(--ink); background: var(--ink); color: var(--sheet); font-family: var(--sans); font-size: 11px; font-weight: 800; cursor: pointer; letter-spacing: -0.01em; }
+  .reversal-switch[data-mode="after"] .rs-toggle { background: var(--sheet); color: var(--ink); }
+  .rs-toggle:active { transform: scale(.99); }
+  .rs-toggle[disabled] { background: var(--soft); color: var(--muted); border-style: dashed; cursor: not-allowed; }
+  .stamp-note { margin: 3px 0 0; font-family: var(--mono); font-size: 8px; line-height: 1.36; color: var(--ink); opacity: .78; word-break: keep-all; }
+  .receipt { padding-bottom: 5px; }
+
+  /* 1분 투어 (3단계 하이라이트 · 경량) */
+  .tour-spot { position: fixed; z-index: 90; border: 2px solid var(--ink); box-shadow: 0 0 0 9999px rgba(22, 21, 19, .55); pointer-events: none; }
+  .tour-spot[hidden] { display: none; }
+  .tour-tip { position: fixed; z-index: 91; width: min(360px, calc(100vw - 14px)); padding: 8px 10px 9px; border: 1.5px solid var(--ink); background: var(--sheet); box-shadow: 4px 4px 0 rgba(22, 21, 19, .25); }
+  .tour-tip[hidden] { display: none; }
+  .tour-count { font-family: var(--mono); font-size: 9.5px; font-weight: 800; }
+  .tour-text { margin: 2px 22px 6px 0; font-size: 12px; font-weight: 700; line-height: 1.45; word-break: keep-all; }
+  .tour-actions { display: flex; gap: 6px; }
+  .tour-skip { min-height: 36px; padding: 4px 10px; border: 1px solid var(--ink); background: var(--paper); color: var(--ink); font-size: 11px; font-weight: 700; cursor: pointer; }
+  .tour-next { flex: 1; min-height: 38px; padding: 4px 10px; border: 1.5px solid var(--ink); background: var(--ink); color: var(--sheet); font-size: 12px; font-weight: 800; cursor: pointer; }
+  .tour-close { position: absolute; top: 2px; right: 2px; width: 30px; height: 30px; border: none; background: none; color: var(--ink); font-size: 18px; line-height: 1; cursor: pointer; }
+  .rv-short { display: none; }
+  .revisit-btn .rv-full, .revisit-btn .rv-short { font-family: var(--sans); font-size: inherit; }
+
+  @media (max-width: 460px) {
+    .wrap { padding: 4px 5px 16px; }
+    .hero { padding: 5px 10px 5px; }
+    .hero-top { gap: 4px; }
+    .hero-top h1 { font-size: 20px; }
+    .hero-meta { font-size: 8.5px; }
+    .tour-btn { min-height: 26px; padding: 1px 6px; font-size: 9px; }
+    .hero .lead { margin-top: 2px; font-size: 11.5px; line-height: 1.32; }
+    .hero-evidence-card { margin-top: 3px; padding: 3px 6px; font-size: 9px; line-height: 1.38; }
+    .hec-k { font-size: 8px; padding: 0 3px; }
+    .status-banner { padding: 2px 10px; font-size: 9px; line-height: 1.35; }
+    .receipt { padding: 6px 9px 5px; }
+    .rc-head { display: none; }
+    .pick-row input { min-height: 40px; padding: 5px 9px; font-size: 13px; }
+    .quick-list { top: 42px; }
+    .presets { flex-wrap: wrap; gap: 3px 4px; margin-top: 3px; overflow-x: visible; padding-bottom: 0; }
+    .preset-label { font-size: 9px; }
+    .preset-btn { min-height: 26px; padding: 2px 6px; font-size: 10px; }
+    .rc-grid { margin-top: 5px; gap: 6px; }
+    .rc-inputs .grid2 { gap: 5px; }
+    .rc-inputs .field-wrap label { font-size: 9px; margin-bottom: 1px; }
+    .rc-inputs .field-wrap input { min-height: 36px; padding: 4px 7px; font-size: 13px; }
+    .seg-4 { margin-top: 4px; gap: 3px; }
+    .seg-4 .seg-btn { min-height: 34px; padding: 2px 1px; font-size: 10px; }
+    .more-cond { margin-top: 4px; }
+    .more-cond > summary { padding: 4px 7px; font-size: 9px; }
+    .rc-verdict .stamp { padding: 6px 8px 6px; }
+    .stamp-kicker { font-size: 8px; margin-bottom: 0; }
+    .rc-verdict .stamp .big { font-size: 16.5px; line-height: 1.2; }
+    .rc-verdict .stamp .detail { margin-top: 1px; font-size: 9.5px; line-height: 1.36; }
+    .stamp .detail .be { font-size: 10.5px; }
+    .reversal-fact { margin-top: 4px; padding: 3px 0 3px; }
+    .rf-k { font-size: 8px; padding: 0 4px; margin-bottom: 1px; }
+    .rf-main { font-size: 11.5px; line-height: 1.33; }
+    .reversal-switch { margin-top: 4px; padding: 4px 5px 5px; }
+    .rs-panel { font-size: 9px; line-height: 1.36; gap: 1px; }
+    .rs-head { font-size: 11px; }
+    .rs-saving { font-size: 10px; }
+    .rs-toggle { min-height: 36px; margin-top: 4px; font-size: 11px; }
+    .stamp-actions { margin-top: 4px; gap: 3px; }
+    .stamp-actions .sa-link { min-height: 32px; padding: 2px 4px; font-size: 8.5px; flex: 1 1 auto; }
+    .evidence-line { margin-top: 3px; padding-top: 3px; font-size: 8px; line-height: 1.36; }
+    .stamp-note { font-size: 7.5px; line-height: 1.32; margin-top: 3px; }
+    .revisit-bar { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; margin-top: 5px; }
+    .revisit-btn { min-height: 42px; padding: 3px 2px; font-size: 10px; line-height: 1.15; flex-direction: column; gap: 1px; }
+    .revisit-btn .rv-full { display: none; }
+    .revisit-btn .rv-short { display: inline; }
+    .revisit-btn span { font-size: 8.5px; }
+    .week-change { font-size: 9px; padding: 4px 6px; }
+    .rule-wrap { margin-top: 5px; }
+    .rule-wrap .rule-box { padding: 5px 7px; font-size: 9.5px; line-height: 1.32; }
+    .rule-wrap .rule-box strong { font-size: 9px; margin-bottom: 0; }
+    .share-fold > summary { padding: 7px 10px; font-size: 11.5px; }
+    details.fold { margin-top: 8px; }
+    details.fold > summary { padding: 9px 11px; font-size: 12.5px; }
+  }
+
 </style>
 </head>
 <body>
@@ -657,16 +768,12 @@
   <div class="sheet">
     <header class="hero">
       <div class="hero-top">
-        <span>역전영수증</span>
-        <span>JP 2026-11-01 리펀드 · KR $800 면세</span>
+        <h1>역전영수증</h1>
+        <span class="hero-meta">JP 2026-11-01 리펀드 · KR $800 면세</span>
+        <button type="button" class="tour-btn" id="tourBtn" aria-label="1분 투어 열기">1분 투어 ▶</button>
       </div>
-      <h1>역전영수증</h1>
-      <p class="lead">계산대 앞 10초 판정 — 일본에서만 뜨는 물건인지, 지금 살지.</p>
-      <div class="hero-chips">
-        <a href="#revisitBar">캐리어 <span id="heroCartSummary">$0 / $800</span></a>
-        <a href="#icsBox">출국 .ics</a>
-        <a href="#detailsInsights">실측 발견 ↓</a>
-      </div>
+      <p class="lead" id="heroLead"><strong>한국 AI는 모르는데, 일본 AI는 추천</strong> — 계산대 앞 10초 구매판정. <a class="lead-link" id="heroEvidenceLink" href="c/products-beauty-base-makeup.html">근거 →</a></p>
+      <div class="hero-evidence-card" id="heroEvidenceCard"><span class="hec-k">증거</span> <span id="heroEvidenceText"><strong>베이스 메이크업</strong> · KO 1위 <a title="정샘물 에센셜 스킨 누더 쿠션" href="https://www.genrank.com/ko-kr/e/%EC%A0%95%EC%83%98%EB%AC%BC-%EC%97%90%EC%84%BC%EC%85%9C-%EC%8A%A4%ED%82%A8-%EB%88%84%EB%8D%94-%EC%BF%A0%EC%85%98" target="_blank" rel="noopener noreferrer">정샘물…</a>(83.1) vs JA 1위 <a title="TIRTIR マスク フィット レッド クッション" href="https://www.genrank.com/ja-jp/e/tirtir-%E3%83%9E%E3%82%B9%E3%82%AF-%E3%83%95%E3%82%A3%E3%83%83%E3%83%88-%E3%83%AC%E3%83%83%E3%83%89-%E3%82%AF%E3%83%83%E3%82%B7%E3%83%A7%E3%83%B3" target="_blank" rel="noopener noreferrer">TIRTIR…</a>(61.6) · 한국 TOP10 밖 · <strong>¥2,657 이하이면 일본 구매 유리</strong> <a class="src-chip" href="https://www.genrank.com/ja-jp/c/products-beauty-base-makeup" target="_blank" rel="noopener noreferrer">GenRank JA ↗</a> <a class="src-chip" href="https://www.genrank.com/ko-kr/c/products-beauty-base-makeup" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a></span></div>
     </header>
 
     <div id="dataStatusBanner" class="status-banner" role="status" aria-live="polite" data-state="ready">
@@ -688,7 +795,7 @@
       <div class="presets" aria-label="시뮬레이션 예시 프리셋">
         <span class="preset-label">예시</span>
         <button type="button" class="preset-btn" data-preset="0">TIRTIR 쿠션</button>
-        <button type="button" class="preset-btn" data-preset="1">피노 헤어오일</button>
+        <button type="button" class="preset-btn" data-preset="1">헤어케어</button>
         <button type="button" class="preset-btn" data-preset="2">Canon EOS R50</button>
         <button type="button" class="preset-btn" data-preset="3">스낵 8%</button>
       </div>
@@ -740,21 +847,22 @@
 <div class="stamp warn" id="stampBox">
           <div class="stamp-kicker">계산대 앞 10초 판정 · 2026-11-01 리펀드 반영</div>
           <div class="big" id="verdictTitle">한국 구매 유리 (+₩352)</div>
-          <div class="detail" id="verdictDetail">일본 실부담 ₩22,252 (리펀드 후 세전가)<br>선결제 ¥2,970 · 예상 환급 ¥270 (₩2,225)<br><strong class="be">손익분기 일본 세전가 ¥2,657</strong><br><span class="vd-disc">※ 예시 가격 · ko 2026-12-20 주간 v7.2 / ja 2026-11-29 월간 v6.1 · AI 추천 순위(판매량·품질 순위 아님)</span></div>
-          <div class="reversal-fact" id="reversalFact"><span class="rf-k">역수입 역전 팩트</span><p class="rf-main" id="reversalMain">AI가 일본에서 1위로 민 쿠션이 사실 한국 브랜드(<a href="https://www.genrank.com/ja-jp/e/tirtir-%E3%83%9E%E3%82%B9%E3%82%AF-%E3%83%95%E3%82%A3%E3%83%83%E3%83%88-%E3%83%AC%E3%83%83%E3%83%89-%E3%82%AF%E3%83%83%E3%82%B7%E3%83%A7%E3%83%B3" target="_blank" rel="noopener noreferrer">TIRTIR</a>) · 지금 일본가 ¥2,657 이하면 역수입 이득!</p><p class="rf-fine" id="reversalFine">※ ko 2026-12-20 주간 v7.2 / ja 2026-11-29 월간 v6.1 측정 주·버전 차이 · 표기 매칭 기준 참고 비교 · 예시 가격</p></div>
-          <div class="sub-inline" id="altInline">일본 단독 대체 후보 <strong><a href="https://www.genrank.com/ja-jp/e/tirtir-%E3%83%9E%E3%82%B9%E3%82%AF-%E3%83%95%E3%82%A3%E3%83%83%E3%83%88-%E3%83%AC%E3%83%83%E3%83%89-%E3%82%AF%E3%83%83%E3%82%B7%E3%83%A7%E3%83%B3" target="_blank" rel="noopener noreferrer">TIRTIR マスク フィット レッド クッション</a></strong> · JA 1위 <a class="src-chip" href="https://www.genrank.com/ja-jp/e/tirtir-%E3%83%9E%E3%82%B9%E3%82%AF-%E3%83%95%E3%82%A3%E3%83%83%E3%83%88-%E3%83%AC%E3%83%83%E3%83%89-%E3%82%AF%E3%83%83%E3%82%B7%E3%83%A7%E3%83%B3" target="_blank" rel="noopener noreferrer">GenRank ↗</a> · <strong>¥2,657</strong> 이하이면 일본 구매 유리</div>
+          <div class="detail" id="verdictDetail">일본 실부담 ₩22,252 (리펀드 후 세전가) · <strong class="be">손익분기 ¥2,657</strong><br>선결제 ¥2,970 · 환급 ¥270 (₩2,225)</div>
+          <div class="reversal-fact" id="reversalFact"><span class="rf-k">역수입 역전 팩트</span><p class="rf-main" id="reversalMain">AI가 일본에서 1위로 민 쿠션이 사실 한국 브랜드(<a href="https://www.genrank.com/ja-jp/e/tirtir-%E3%83%9E%E3%82%B9%E3%82%AF-%E3%83%95%E3%82%A3%E3%83%83%E3%83%88-%E3%83%AC%E3%83%83%E3%83%89-%E3%82%AF%E3%83%83%E3%82%B7%E3%83%A7%E3%83%B3" target="_blank" rel="noopener noreferrer">TIRTIR</a>) · 지금 일본가 ¥2,657 이하면 역수입 이득!</p></div>
+          <div class="reversal-switch" id="reversalSwitch" data-mode="before"><div class="rs-panel" id="rsPanel"><div class="rs-head"><span class="rs-badge" id="rsBadge">BEFORE</span> <span class="rs-cand" id="rsCand">한국 AI 1위 <a href="https://www.genrank.com/ko-kr/e/%EC%A0%95%EC%83%98%EB%AC%BC-%EC%97%90%EC%84%BC%EC%85%9C-%EC%8A%A4%ED%82%A8-%EB%88%84%EB%8D%94-%EC%BF%A0%EC%85%98" target="_blank" rel="noopener noreferrer">정샘물 에센셜 스킨 누더 쿠션</a> · KO 1위 83.1</span></div><div class="rs-rank" id="rsRank">일본 AI만 미는 대체품: <a href="https://www.genrank.com/ja-jp/e/tirtir-%E3%83%9E%E3%82%B9%E3%82%AF-%E3%83%95%E3%82%A3%E3%83%83%E3%83%88-%E3%83%AC%E3%83%83%E3%83%89-%E3%82%AF%E3%83%83%E3%82%B7%E3%83%A7%E3%83%B3" target="_blank" rel="noopener noreferrer">TIRTIR マスク フィット レッド クッション</a> (JA 1위 61.6, 한국 TOP10엔 없음) <a class="src-chip" href="https://www.genrank.com/ja-jp/c/products-beauty-base-makeup" target="_blank" rel="noopener noreferrer">GenRank JA ↗</a></div><div class="rs-money" id="rsMoney">예시 가격 ¥2,700 → 리펀드 후 일본 실부담 ₩22,252 vs 한국 구매가 ₩21,900 → 한국 구매 +₩352 · 손익분기 ¥2,657</div><div class="rs-saving" id="rsSaving" hidden></div></div><button type="button" class="rs-toggle" id="reversalBtn" aria-pressed="false">일본 AI만 미는 대체품으로 바꾸기 ⇄</button></div>
           <div class="stamp-actions" id="stampActions"><a class="sa-link" id="saDonki" href="https://www.donki.com/search/?q=TIRTIR+%E3%83%9E%E3%82%B9%E3%82%AF+%E3%83%95%E3%82%A3%E3%83%83%E3%83%88+%E3%83%AC%E3%83%83%E3%83%89+%E3%82%AF%E3%83%83%E3%82%B7%E3%83%A7%E3%83%B3" target="_blank" rel="noopener noreferrer">돈키호테 ↗</a><a class="sa-link" id="saRakuten" href="https://search.rakuten.co.jp/search/mall/TIRTIR%20%E3%83%9E%E3%82%B9%E3%82%AF%20%E3%83%95%E3%82%A3%E3%83%83%E3%83%88%20%E3%83%AC%E3%83%83%E3%83%89%20%E3%82%AF%E3%83%83%E3%82%B7%E3%83%A7%E3%83%B3/" target="_blank" rel="noopener noreferrer">라쿠텐 ↗</a><a class="sa-link" id="saNaver" href="https://search.shopping.naver.com/search/all?query=%EC%A0%95%EC%83%98%EB%AC%BC+%EC%97%90%EC%84%BC%EC%85%9C+%EC%8A%A4%ED%82%A8+%EB%88%84%EB%8D%94+%EC%BF%A0%EC%85%98" target="_blank" rel="noopener noreferrer">네이버쇼핑 ↗</a><a class="sa-link" id="saCoupang" href="https://www.coupang.com/np/search?q=%EC%A0%95%EC%83%98%EB%AC%BC+%EC%97%90%EC%84%BC%EC%85%9C+%EC%8A%A4%ED%82%A8+%EB%88%84%EB%8D%94+%EC%BF%A0%EC%85%98" target="_blank" rel="noopener noreferrer">쿠팡 ↗</a><button type="button" class="sa-link sa-btn js-cart-add" id="stampCartBtn">캐리어에 담기</button></div>
           <p class="evidence-line" id="evidenceLine"><strong>실측 근거</strong> · 1위 불일치 <strong>144/157(91.7%)</strong> · TOP10 일치 <strong>0/10</strong> <a class="src-chip" href="https://www.genrank.com/ko-kr/c/products-beauty-base-makeup" target="_blank" rel="noopener noreferrer">GenRank KO ↗</a> <a class="src-chip" href="https://www.genrank.com/ja-jp/c/products-beauty-base-makeup" target="_blank" rel="noopener noreferrer">GenRank JA ↗</a> · ko 12-20 / ja 11-29 · <a href="#detailsInsights">실측 ↓</a></p>
+          <p class="stamp-note" id="stampNote">※ 예시 가격(시뮬레이션) · ko 2026-12-20 주간 v7.2 / ja 2026-11-29 월간 v6.1 측정 주·버전 차이 · 표기 매칭 기준 참고 비교 · AI 추천 순위(판매량·품질 순위 아님)</p>
         </div>
   <!-- STATIC_VERDICT:END -->
         </div>
       </div>
 
       <div class="revisit-bar" id="revisitBar" aria-label="재방문 도구">
-        <button type="button" class="revisit-btn primary" id="revisitCart">내 캐리어에 담기 <span id="revisitCartTotal">$0 / $800</span></button>
-        <a class="revisit-btn" id="revisitIcs" href="#icsBox">출국 .ics 알림</a>
-        <button type="button" class="revisit-btn" id="revisitWeek">이번 주 변동 체크</button>
-        <button type="button" class="revisit-btn" id="revisitShare">공유 카드</button>
+        <button type="button" class="revisit-btn primary" id="revisitCart"><span class="rv-full">내 캐리어에 담기</span><span class="rv-short">캐리어 담기</span> <span id="revisitCartTotal">$0 / $800</span></button>
+        <a class="revisit-btn" id="revisitIcs" href="#icsBox"><span class="rv-full">출국 .ics 알림</span><span class="rv-short">출국 .ics</span></a>
+        <button type="button" class="revisit-btn" id="revisitWeek"><span class="rv-full">이번 주 변동 체크</span><span class="rv-short">변동 체크</span></button>
+        <button type="button" class="revisit-btn" id="revisitShare"><span class="rv-full">공유 카드</span><span class="rv-short">공유 카드</span></button>
       </div>
       <p class="week-change" id="weekChangeBox" role="status" hidden></p>
       <div class="rule-wrap">
@@ -774,7 +882,7 @@
 품목: 베이스 메이크업 (ベースメイク)
 판정: 한국 구매 유리 (+₩352)
 역수입 역전 팩트: AI가 일본에서 1위로 민 쿠션이 사실 한국 브랜드(TIRTIR) · 지금 일본가 ¥2,657 이하면 역수입 이득!
-대체 후보: 일본 단독 대체 후보 TIRTIR マスク フィット レッド クッション · JA 1위 GenRank ↗ · ¥2,657 이하이면 일본 구매 유리
+비교(BEFORE · 한국 AI 1위): BEFORE | 한국 AI 1위 정샘물 에센셜 스킨 누더 쿠션 · KO 1위 83.1 · JA TOP10 밖 | 일본 AI만 미는 대체품: TIRTIR マスク フィット レッド クッション (JA 1위 61.6, 한국 TOP10엔 없음) GenRank JA ↗ | 예시 가격 ¥2,700 → 리펀드 후 일본 실부담 ₩22,252 vs 한국 구매가 ₩21,900 → 한국 구매 +₩352 · 손익분기 ¥2,657
 입력: 일본 세전가 ¥2,700 · 한국 구매가 ₩21,900 · 같은 매장 합계 ¥5,400 · 총 입국 구매액 $320
 조건: 소비세 10% · 출국 전 미개봉 유지
 환율: 100 JPY = 824.16원 (ECB 2026-12-24 기준)
@@ -1088,5 +1196,15 @@
   </footer>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="tour-spot" id="tourSpot" hidden></div>
+<div class="tour-tip" id="tourTip" role="dialog" aria-label="1분 투어" hidden>
+  <div class="tour-count" id="tourCount">1분 투어 1 / 3</div>
+  <p class="tour-text" id="tourText"></p>
+  <div class="tour-actions">
+    <button type="button" class="tour-skip" id="tourSkip">건너뛰기</button>
+    <button type="button" class="tour-next" id="tourNext">다음 →</button>
+  </div>
+  <button type="button" class="tour-close" id="tourClose" aria-label="투어 닫기">×</button>
+</div>
 </body>
 </html>
