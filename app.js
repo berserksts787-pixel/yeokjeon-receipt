@@ -144,8 +144,9 @@ var STATUS_UI = (function () {
   var lastCalc = null;
   var calcInited = false;
   // v4: 후보별 독립 가격 상태 — BEFORE(한국 AI 1위)와 AFTER(일본 AI TOP10 관측 후보)의 가격을 절대 섞지 않는다.
-  // { jp, kr, isExample } — 빈 문자열이면 미입력. 카테고리 전환 시마다 초기화한다.
-  var priceByMode = { before: { jp: '', kr: '', isExample: false }, after: { jp: '', kr: '', isExample: false } };
+  // { jp, kr, jpIsExample, krIsExample } — 빈 문자열이면 미입력. 카테고리 전환 시마다 초기화한다.
+  // v5.2: 예시 상태를 일본가·한국가 필드별로 따로 관리한다(한쪽만 직접 입력하면 그 필드만 예시 해제).
+  var priceByMode = { before: { jp: '', kr: '', jpIsExample: false, krIsExample: false }, after: { jp: '', kr: '', jpIsExample: false, krIsExample: false } };
   var priceStateInited = false;
   var CART_KEY = 'yeokjeon_cart_v2';
   var CHK_KEY = 'yeokjeon_checklist_v2';
@@ -226,7 +227,7 @@ var STATUS_UI = (function () {
   }
 
   /* ---------- v4: 후보별 가격 상태 헬퍼 ---------- */
-  function emptyPriceState() { return { jp: '', kr: '', isExample: false }; }
+  function emptyPriceState() { return { jp: '', kr: '', jpIsExample: false, krIsExample: false }; }
   function readInputVal(id) {
     var el = $(id); if (!el) return '';
     var raw = String(el.value == null ? '' : el.value).trim();
@@ -239,19 +240,41 @@ var STATUS_UI = (function () {
     var n = Number(v);
     return isFinite(n) && n > 0 ? n : 0;
   }
-  /* v5.1: 예시(시뮬레이션) 가격 숫자 바로 옆에 (예시 가격) 배지 — 실제 매장가로 오인되지 않게. */
+  /* v5.1: 예시(시뮬레이션) 가격 숫자 바로 옆에 (예시 가격) 배지 — 실제 매장가로 오인되지 않게.
+     v5.2: 필드별 예시 상태 — 둘 다 예시면 (예시 가격), 한쪽만 예시면 결과 요약 고지는 (예시 포함). */
   function exBadge(v) {
-    return (v && v.isExample) ? ' <span class="ex-badge">(예시 가격)</span>' : '';
+    if (!v) return '';
+    if (v.jpEx && v.krEx) return ' <span class="ex-badge">(예시 가격)</span>';
+    if (v.jpEx || v.krEx) return ' <span class="ex-badge">(예시 포함)</span>';
+    return '';
   }
-  function priceTag(v, sym, num) {
-    return sym + fmt(num) + exBadge(v);
+  function exBadgeField(v, field) {
+    var ex = v && (field === 'jp' ? v.jpEx : v.krEx);
+    return ex ? ' <span class="ex-badge">(예시 가격)</span>' : '';
+  }
+  function priceTag(v, sym, num, field) {
+    return sym + fmt(num) + (field ? exBadgeField(v, field) : exBadge(v));
+  }
+  function priceExampleFlags(st) {
+    var jpEx = !!(st && st.jpIsExample) && priceNumber(st.jp) > 0;
+    var krEx = !!(st && st.krIsExample) && priceNumber(st.kr) > 0;
+    return { jp: jpEx, kr: krEx, any: jpEx || krEx, both: jpEx && krEx };
+  }
+  function priceSourceText(v) {
+    if (v.jpEx && v.krEx) return '예시 가격은 시뮬레이션입니다';
+    if (v.jpEx || v.krEx) return '예시 가격이 포함된 시뮬레이션입니다';
+    return '입력 가격은 사용자 입력값입니다';
+  }
+  function priceSourceNote(v) {
+    if (v.jpEx && v.krEx) return '※ 예시 가격(시뮬레이션)';
+    if (v.jpEx || v.krEx) return '※ 예시 가격 포함(시뮬레이션)';
+    return '※ 입력 가격(사용자 직접 입력)';
   }
   function updatePriceBadges() {
     var st = priceByMode[reversalMode] || emptyPriceState();
-    var ex = !!st.isExample && (priceNumber(st.jp) > 0 || priceNumber(st.kr) > 0);
-    ['jpExBadge', 'krExBadge'].forEach(function (id) {
-      var el = $(id); if (el) el.hidden = !ex;
-    });
+    var f = priceExampleFlags(st);
+    var jp = $('jpExBadge'); if (jp) jp.hidden = !f.jp;
+    var kr = $('krExBadge'); if (kr) kr.hidden = !f.kr;
   }
   function setHandoffNote(text, kind) {
     var el = $('handoffNote');
@@ -272,7 +295,7 @@ var STATUS_UI = (function () {
     priceStateInited = true;
     var jp = readInputVal('jpPrice'), kr = readInputVal('krPrice');
     priceByMode = { before: emptyPriceState(), after: emptyPriceState() };
-    if (jp || kr) priceByMode.before = { jp: jp, kr: kr, isExample: true };
+    if (jp || kr) priceByMode.before = { jp: jp, kr: kr, jpIsExample: !!jp, krIsExample: !!kr };
   }
   function currentCandidate(a, mode) {
     var m = mode || reversalMode;
@@ -341,7 +364,7 @@ var STATUS_UI = (function () {
     return '같은 매장 합계(¥' + fmt(v.bag) + ')는 상품 세전가(¥' + fmt(v.jpPre) + ') 이상이어야 합니다';
   }
   /* v4: 단일 계산 객체 — 상단 스탬프 · 후보 카드 · 손익분기 · 유불리 · 캐리어 담기가 모두 이 객체 하나를 쓴다. */
-  function calcVerdict(jpIn, krIn, bag, tripUsd, tax, open, fx, isExample, mode) {
+  function calcVerdict(jpIn, krIn, bag, tripUsd, tax, open, fx, jpEx, krEx, mode) {
     var jpPre = priceNumber(jpIn), kr = priceNumber(krIn);
     var priced = jpPre > 0 && kr > 0;
     var bagInvalid = jpPre > 0 && bag < jpPre;
@@ -367,7 +390,7 @@ var STATUS_UI = (function () {
       }
     }
     return {
-      priced: priced, judge: judge, bagInvalid: bagInvalid, mode: mode || 'before', isExample: !!isExample,
+      priced: priced, judge: judge, bagInvalid: bagInvalid, mode: mode || 'before', isExample: !!(jpEx || krEx), jpEx: !!jpEx, krEx: !!krEx,
       jpPre: jpPre, kr: kr, bag: bag, tripUsd: tripUsd, tax: tax, open: open ? 1 : 0, fx: fx,
       jpTaxIn: jpTaxIn, refundYen: refundYen, eligible: eligible, refundEligible: eligible,
       jpEff: jpEffective, jpEffKrw: jpEffKrw, diff: judge ? diff : 0, breakeven: judge ? breakeven : 0,
@@ -377,7 +400,8 @@ var STATUS_UI = (function () {
   }
   function verdictFor(mode) {
     var st = priceByMode[mode] || emptyPriceState();
-    return calcVerdict(st.jp, st.kr, num('bagTotal'), num('tripUsd'), taxRate, willOpen, fxPerYen(), st.isExample, mode);
+    var f = priceExampleFlags(st);
+    return calcVerdict(st.jp, st.kr, num('bagTotal'), num('tripUsd'), taxRate, willOpen, fxPerYen(), f.jp, f.kr, mode);
   }
 
   function calc() {
@@ -420,7 +444,7 @@ var STATUS_UI = (function () {
     if (sn) sn.textContent = (v.bagInvalid
       ? '※ 같은 매장 합계를 상품 세전가 이상으로 맞추면 판정합니다'
       : (v.priced
-        ? (v.isExample ? '※ 예시 가격(시뮬레이션)' : '※ 입력 가격(사용자 직접 입력)')
+        ? priceSourceNote(v)
         : '※ 가격을 입력하면 판정합니다')) +
       ' · ' + e.koShort + ' / ' + e.jaShort + ' 측정 주·버전 차이 · 표기 매칭 기준 참고 비교 · AI 추천 순위(판매량·품질 순위 아님)';
 
@@ -704,7 +728,7 @@ var STATUS_UI = (function () {
     var jl = brandLink('ja', jo.slug || ja1.slug);
     var afterName = jo.name || ja1.name || '';
     var jaName = jl ? '<a href="' + esc(jl) + '" target="_blank" rel="noopener noreferrer">' + esc(afterName) + '</a>' : esc(afterName);
-    var priceWord = v.isExample ? '예시 가격' : '입력 가격';
+    var priceWord = (v.jpEx && v.krEx) ? '예시 가격' : ((v.jpEx || v.krEx) ? '예시 포함 가격' : '입력 가격');
     var koLine = '<strong>BEFORE 후보 ' + koName + ' 기준</strong>';
     var jaLine = '<strong>AFTER 후보 ' + jaName + ' 기준</strong>';
     var guardTxt = bagGuardMsg(v);
@@ -716,7 +740,7 @@ var STATUS_UI = (function () {
       if (cand) cand.innerHTML = '한국 AI 1위 ' + koName;
       if (money) {
         money.innerHTML = koLine + ' · ' + (v.judge
-          ? priceTag(v, '¥', v.jpPre) + ' → 일본 실부담 ₩' + fmt(v.jpEffKrw) + ' (' + esc(v.taxStatusLabel) + ') · 한국 구매가 ' + priceTag(v, '₩', v.kr) + ' → ' + esc(v.title)
+          ? priceTag(v, '¥', v.jpPre, 'jp') + ' → 일본 실부담 ₩' + fmt(v.jpEffKrw) + ' (' + esc(v.taxStatusLabel) + ') · 한국 구매가 ' + priceTag(v, '₩', v.kr, 'kr') + ' → ' + esc(v.title)
           : (v.bagInvalid ? esc(guardTxt) + ' — 합계를 맞추면 판정합니다' : esc(ko1.name || '한국 AI 1위 후보') + pendingTxt));
       }
       if (rank) rank.innerHTML = '이 카테고리는 일본 AI TOP10 단독 후보의 표기 매칭이 확인되지 않아 대체품 전환을 제공하지 않습니다 · JA 1위 ' + esc(ja1.name);
@@ -730,7 +754,7 @@ var STATUS_UI = (function () {
       if (cand) cand.innerHTML = '한국 AI 1위 ' + koName;
       if (money) {
         money.innerHTML = koLine + ' · ' + (v.judge
-          ? priceTag(v, '¥', v.jpPre) + ' → 일본 실부담 ₩' + fmt(v.jpEffKrw) + ' (' + esc(v.taxStatusLabel) + ') vs 한국 구매가 ' + priceTag(v, '₩', v.kr) + ' → ' + priceHeadline(v.diff) + ' · 손익분기 ¥' + fmt(v.breakeven)
+          ? priceTag(v, '¥', v.jpPre, 'jp') + ' → 일본 실부담 ₩' + fmt(v.jpEffKrw) + ' (' + esc(v.taxStatusLabel) + ') vs 한국 구매가 ' + priceTag(v, '₩', v.kr, 'kr') + ' → ' + priceHeadline(v.diff) + ' · 손익분기 ¥' + fmt(v.breakeven)
           : (v.bagInvalid ? esc(guardTxt) + ' — 합계를 맞추면 판정합니다' : esc(ko1.name || '한국 AI 1위 후보') + pendingTxt));
       }
       if (rank) rank.innerHTML = subLabel + '일본 AI TOP10 관측 후보: ' + jaName + ' (JA ' + jo.rank + '위 · KO TOP10 미관측 · 한국 AI TOP10엔 없음)' + srcChip(catUrl(cat, 'ja'), 'GenRank JA ↗');
@@ -742,7 +766,7 @@ var STATUS_UI = (function () {
       if (rank) rank.innerHTML = '순위 역전: KO 1위 ' + esc(brandShort(ko1.name)) + ' → JA ' + jo.rank + '위 ' + esc(brandShort(jo.name)) + ' · KO TOP10 미관측 · JA TOP10 관측 · 한국 AI TOP10엔 없음' + srcChip(catUrl(cat, 'ja'), 'GenRank JA ↗') + srcChip(catUrl(cat, 'ko'), 'GenRank KO ↗');
       if (v.judge) {
         var saveTxt = v.diff > 300 ? '' : (v.diff >= -300 ? ' · 절감 거의 없음 — 순위·브랜드 역전 근거 중심' : ' · 절감 없음 — 순위·브랜드 역전 근거 중심');
-        if (money) money.innerHTML = jaLine + ' · ' + priceTag(v, '¥', v.jpPre) + ' → 일본 실부담 ₩' + fmt(v.jpEffKrw) + ' (' + esc(v.taxStatusLabel) + ') · 한국 구매가 ' + priceTag(v, '₩', v.kr) + ' 대비 차액 ' + (v.diff > 0 ? '+₩' + fmt(v.diff) : (v.diff < 0 ? '−₩' + fmt(Math.abs(v.diff)) : '₩0')) + saveTxt;
+        if (money) money.innerHTML = jaLine + ' · ' + priceTag(v, '¥', v.jpPre, 'jp') + ' → 일본 실부담 ₩' + fmt(v.jpEffKrw) + ' (' + esc(v.taxStatusLabel) + ') · 한국 구매가 ' + priceTag(v, '₩', v.kr, 'kr') + ' 대비 차액 ' + (v.diff > 0 ? '+₩' + fmt(v.diff) : (v.diff < 0 ? '−₩' + fmt(Math.abs(v.diff)) : '₩0')) + saveTxt;
         if (saving) {
           if (v.diff > 300) {
             saving.hidden = false;
@@ -850,21 +874,21 @@ var STATUS_UI = (function () {
     var origBody, subBody;
     if (reversalMode === 'before') {
       origBody = vB.judge
-        ? '<p class="alt-sub">KO 전주 대비: ' + esc(ko1.move) + ' · ' + priceTag(vB, '¥', vB.jpPre) + ' / ' + priceTag(vB, '₩', vB.kr) + ' 기준</p>' +
+        ? '<p class="alt-sub">KO 전주 대비: ' + esc(ko1.move) + ' · ' + priceTag(vB, '¥', vB.jpPre, 'jp') + ' / ' + priceTag(vB, '₩', vB.kr, 'kr') + ' 기준</p>' +
           '<div class="alt-receipt">일본 실부담 ₩' + fmt(vB.jpEffKrw) + exBadge(vB) + ' (' + esc(vB.taxStatusLabel) + ') → <strong>' + esc(vB.title) + '</strong></div>'
         : '<p class="alt-sub">KO 전주 대비: ' + esc(ko1.move) + ' · ' + pendingTxt(vB, ko1.name) + '</p>' +
           '<div class="alt-receipt">' + (vB.bagInvalid ? '같은 매장 합계 확인 필요' : '가격 입력 후 판정') + '</div>';
       subBody = vA.judge
-        ? '<p class="alt-sub">' + priceTag(vA, '¥', vA.jpPre) + ' / ' + priceTag(vA, '₩', vA.kr) + ' 기준</p>' +
-          '<div class="alt-receipt">일본 실부담 ₩' + fmt(vA.jpEffKrw) + exBadge(vA) + ' (' + esc(vA.taxStatusLabel) + ') · 한국가 ' + priceTag(vA, '₩', vA.kr) + ' 대비 ' + cmpHtml(vA) + ' → <strong>' + esc(vA.title) + '</strong></div>'
+        ? '<p class="alt-sub">' + priceTag(vA, '¥', vA.jpPre, 'jp') + ' / ' + priceTag(vA, '₩', vA.kr, 'kr') + ' 기준</p>' +
+          '<div class="alt-receipt">일본 실부담 ₩' + fmt(vA.jpEffKrw) + exBadge(vA) + ' (' + esc(vA.taxStatusLabel) + ') · 한국가 ' + priceTag(vA, '₩', vA.kr, 'kr') + ' 대비 ' + cmpHtml(vA) + ' → <strong>' + esc(vA.title) + '</strong></div>'
         : '<p class="alt-sub">JA ' + (jo.rank || '') + '위 · JA TOP10 관측 · KO TOP10 미관측(한국 AI TOP10엔 없음) — ' + pendingTxt(vA, subName) + ' (AFTER로 전환해 입력)</p>' +
           '<div class="alt-receipt">' + (vA.bagInvalid ? '같은 매장 합계 확인 필요' : '가격 입력 후 판정') + '</div>';
     } else {
       origBody = '<p class="alt-sub">KO 전주 대비: ' + esc(ko1.move) + ' · 원래 후보(한국 AI 1위) — BEFORE로 돌아가면 이 후보의 가격 판정을 볼 수 있습니다</p>' +
         '<div class="alt-receipt">한국 AI TOP10 1위 · JA TOP10과 표기 일치 ' + (a.match || 0) + '/10</div>';
       subBody = vA.judge
-        ? '<p class="alt-sub">' + priceTag(vA, '¥', vA.jpPre) + ' / ' + priceTag(vA, '₩', vA.kr) + ' 기준 · 리펀드 조건(같은 매장·같은 날 세전 ¥5,000 이상 · 미개봉) 충족 시 손익분기 일본 세전가 ¥' + fmt(vA.breakeven) + ' 이하이면 일본 구매 유리</p>' +
-          '<div class="alt-receipt">현재 ' + priceTag(vA, '¥', vA.jpPre) + ' → 일본 실부담 ₩' + fmt(vA.jpEffKrw) + exBadge(vA) + ' (' + esc(vA.taxStatusLabel) + ') · 한국가 ' + priceTag(vA, '₩', vA.kr) + ' 대비 ' + cmpHtml(vA) + ' → <strong>' + esc(vA.title) + '</strong></div>'
+        ? '<p class="alt-sub">' + priceTag(vA, '¥', vA.jpPre, 'jp') + ' / ' + priceTag(vA, '₩', vA.kr, 'kr') + ' 기준 · 리펀드 조건(같은 매장·같은 날 세전 ¥5,000 이상 · 미개봉) 충족 시 손익분기 일본 세전가 ¥' + fmt(vA.breakeven) + ' 이하이면 일본 구매 유리</p>' +
+          '<div class="alt-receipt">현재 ' + priceTag(vA, '¥', vA.jpPre, 'jp') + ' → 일본 실부담 ₩' + fmt(vA.jpEffKrw) + exBadge(vA) + ' (' + esc(vA.taxStatusLabel) + ') · 한국가 ' + priceTag(vA, '₩', vA.kr, 'kr') + ' 대비 ' + cmpHtml(vA) + ' → <strong>' + esc(vA.title) + '</strong></div>'
         : '<p class="alt-sub">JA ' + (jo.rank || '') + '위 · JA TOP10 관측 · KO TOP10 미관측(한국 AI TOP10엔 없음) — ' + pendingTxt(vA, subName) + '</p>' +
           '<div class="alt-receipt">' + (vA.bagInvalid ? '같은 매장 합계 확인 필요' : '가격 입력 후 판정') + '</div>';
     }
@@ -1011,7 +1035,7 @@ var STATUS_UI = (function () {
       lines.push('환율: 100 JPY = ' + Number($('fxRate').value).toLocaleString('ko-KR', { maximumFractionDigits: 2 }) + '원 (ECB ' + fxDate + ' 기준 · 직접 조정값)');
     }
     lines.push('데이터: GenRank.com API v2 응답 스냅샷 (' + editionText().koShort + ' / ' + editionText().jaShort + ') · JP 2026-11-01 리펀드제 · KR 관세청고시 제2026-16호');
-    lines.push('※ ' + (r.judge ? (r.isExample ? '예시 가격은 시뮬레이션입니다' : '입력 가격은 사용자 입력값입니다') : '가격을 입력하면 판정합니다') + ' · AI 모델 추천 순위이며 판매량·품질 순위가 아닙니다 · 데이터 출처: GenRank.com');
+    lines.push('※ ' + (r.judge ? priceSourceText(r) : '가격을 입력하면 판정합니다') + ' · AI 모델 추천 순위이며 판매량·품질 순위가 아닙니다 · 데이터 출처: GenRank.com');
     lines.push('※ 단순 추정치, 실제 매장가·환율·환급 수수료·세관 판정에 따라 달라집니다.');
     lines.push(buildShareUrl());
     return lines.join('\n');
@@ -1025,7 +1049,7 @@ var STATUS_UI = (function () {
     presetLabel = p.name;
     var mode = p.mode === 'after' ? 'after' : 'before';
     priceByMode = { before: emptyPriceState(), after: emptyPriceState() };
-    priceByMode[mode] = { jp: p.jp, kr: p.kr, isExample: true };
+    priceByMode[mode] = { jp: p.jp, kr: p.kr, jpIsExample: true, krIsExample: true };
     reversalMode = mode;
     $('bagTotal').value = p.bag;
     $('tripUsd').value = p.usd;
@@ -1051,7 +1075,8 @@ var STATUS_UI = (function () {
         var st = priceByMode[reversalMode] || (priceByMode[reversalMode] = emptyPriceState());
         st.jp = readInputVal('jpPrice');
         st.kr = readInputVal('krPrice');
-        st.isExample = false;
+        // v5.2: 사용자가 수정한 필드의 예시 상태만 해제한다(반대쪽 예시값·배지는 그대로).
+        if (id === 'krPrice') st.krIsExample = false; else st.jpIsExample = false;
         presetLabel = '직접 입력';
         calc();
       });
@@ -1146,7 +1171,7 @@ var STATUS_UI = (function () {
       if (isFinite(v) && v > 0) $('fxRate').value = v;
     }
     if (sp.has('jp') || sp.has('kr')) {
-      priceByMode[reversalMode] = { jp: readInputVal('jpPrice'), kr: readInputVal('krPrice'), isExample: false };
+      priceByMode[reversalMode] = { jp: readInputVal('jpPrice'), kr: readInputVal('krPrice'), jpIsExample: false, krIsExample: false };
     }
     writePriceInputs(reversalMode);
     presetLabel = '공유 링크에서 복원 · 직접 입력';

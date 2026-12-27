@@ -1261,7 +1261,22 @@ def build_actions_html(cat: dict, a: dict) -> str:
     ) + '</div>'
 
 
-def build_insights_html(ins: dict) -> str:
+def _hist_top10_obs(ko_history: dict, key: str, slug: str):
+    """v5.2: KO v7 4회차 히스토리에서 해당 항목이 TOP10 안에 든 회차 수(관측 없으면 None)."""
+    cats = (ko_history or {}).get("categories") or {}
+    c = cats.get(key) or {}
+    if not slug:
+        return None
+    for e in c.get("e") or []:
+        if e.get("s") == slug:
+            r = e.get("r") or []
+            if not r:
+                return None
+            return sum(1 for x in r if isinstance(x, (int, float)) and x <= 10)
+    return None
+
+
+def build_insights_html(ins: dict, ko_history: dict = None) -> str:
     r1 = ins["r1"]
     t10 = ins["top10"]
     jo = ins["ja_only"]
@@ -1325,9 +1340,11 @@ def build_insights_html(ins: dict) -> str:
         if g.get("genrank_url"):
             glinks.append(f'<a class="src-chip" href="{esc(g["genrank_url"])}" target="_blank" rel="noopener noreferrer">GenRank 카테고리 ↗</a>')
         glinks.append(f'<a href="{esc(g["cat_url"])}">카테고리 시트 →</a>')
+        g_obs = _hist_top10_obs(ko_history, g["key"], g.get("slug"))
+        g_obs_span = f' <span class="gain-obs">· 4회 중 TOP10 {g_obs}회</span>' if g_obs is not None else ''
         out.append(
             '      <article class="wow-card"><span class="wow-k">② 한국 주간 급상승 1위</span>'
-            f'<h3>{esc(g["item"])} {g["prev"]}위 → {g["rank"]}위 <span class="gain-num">▲{g["gain"]}</span></h3>'
+            f'<h3>{esc(g["item"])} {g["prev"]}위 → {g["rank"]}위 <span class="gain-num">▲{g["gain"]}</span>{g_obs_span}</h3>'
             f'<p class="wow-sub">{esc(g["name_ko"])} · 점수 {g["score"]} · ko 주간 v{esc(m["ko"]["version"])} {" ".join(glinks)}</p></article>'
         )
     jb = ins["one_sided_brands"]["ja_only"]
@@ -1395,9 +1412,11 @@ def build_insights_html(ins: dict) -> str:
         if g["genrank_url"]:
             g_links.append(f'<a href="{esc(g["genrank_url"])}" target="_blank" rel="noopener noreferrer">GenRank 카테고리 ↗</a>')
         g_links.append(f'<a href="{esc(g["cat_url"])}">카테고리 시트 →</a>')
+        g_obs = _hist_top10_obs(ko_history, g["key"], g.get("slug"))
+        g_obs_txt = f' · 4회 중 TOP10 {g_obs}회' if g_obs is not None else ''
         out.append(
             f'<li><div class="gain-top"><strong>{esc(g["item"])}</strong> — {esc(g["name_ko"])} '
-            f'<span class="gain-num">▲{g["gain"]}</span> ({g["prev"]}위 → {g["rank"]}위 · 점수 {g["score"]})'
+            f'<span class="gain-num">▲{g["gain"]}</span> ({g["prev"]}위 → {g["rank"]}위 · 점수 {g["score"]}{g_obs_txt})'
             f' {_src_chip(g.get("brand_url") or g.get("genrank_url"), "GenRank ↗")}</div>'
             f'<div class="ins-meta">{" · ".join(g_links)}</div></li>'
         )
@@ -2131,8 +2150,11 @@ def build_spotlight_html(kr: dict, meta: dict, analyses: dict | None = None) -> 
         links.append(f'<a class="deep-link" href="c/{key}.html">카테고리 시트 →</a>')
         evidence = ""
         if r.get("evidence_url"):
+            # v5.2: 식약처 허가정보 제3자 미러(aesthetic-intelligence.ai)는 '공식'이 아니라 '제3자 미러 근거'로 표기
+            ev_url = str(r.get("evidence_url") or "")
+            ev_label = "제3자 미러 근거 ↗" if "aesthetic-intelligence.ai" in ev_url else "국적 공식 근거 ↗"
             evidence = (f' <a class="src-chip" href="{esc(r.get("evidence_url"))}" target="_blank" rel="noopener noreferrer">'
-                        '국적 공식 근거 ↗</a>')
+                        f'{ev_label}</a>')
         brand_ko = f' <small>{esc(r.get("brand_ko"))}</small>' if r.get("brand_ko") and r.get("brand_ko") != r.get("brand") else ""
         watch_id = f'brand|{r.get("category_key")}|{r.get("brand")}'
         watch_label = f'{r.get("brand")} · {r.get("category_name_ko")}'
@@ -2174,7 +2196,7 @@ def build_spotlight_html(kr: dict, meta: dict, analyses: dict | None = None) -> 
         '<h2 id="spotlightTitle">① 일본 AI가 고른 한국 브랜드</h2>'
         f'<span class="head-meta">JA TOP10 국적 검증 {c.get("rows")}행 · {c.get("categories")}개 카테고리 · {c.get("brands")}개 브랜드 · JA {esc(ja_ws)} v{esc(ja_ver)}</span>'
         '</div>'
-        '<p class="block-lead">일본어 인덱스(JA) TOP10 1,570행을 전수 스캔해 <strong>브랜드·모기업 공식 페이지로 국적을 직접 확인</strong>한 한국 브랜드입니다. '
+        '<p class="block-lead">일본어 인덱스(JA) TOP10 1,570행을 전수 스캔해 <strong>브랜드·모기업 공식 페이지로 확인</strong>(NudyCoco 1건은 식약처 허가정보 제3자 미러 근거)한 한국 브랜드입니다. '
         f'최신 한국어 인덱스(KO <strong>{esc(ko_ws)} v{esc(ko_ver)}</strong>) TOP10에 관측되는지는 동기화 때마다 다시 대조했습니다. '
         f'현재 <strong>{u.get("rows")}행({u.get("categories")}개 카테고리 · {u.get("brands")}개 브랜드)</strong>이 KO TOP10에 관측되지 않습니다.</p>'
         '<div class="spot-filter" role="group" aria-label="한국 브랜드 필터">'
@@ -2186,7 +2208,7 @@ def build_spotlight_html(kr: dict, meta: dict, analyses: dict | None = None) -> 
         f'<div class="spot-grid" id="spotGrid">{"".join(cards)}</div>'
         '<p class="spot-empty" id="spotEmpty" hidden>조건에 맞는 한국 브랜드가 없습니다. <button type="button" class="link-btn" id="spotReset">필터 초기화</button></p>'
         f'<details class="spot-excl"><summary>한국처럼 보이지만 한국이 아닌 후보 {len(excluded)}건 — 제외 근거</summary><ul>{excl_items}</ul></details>'
-        '<p class="block-note">※ JA TOP10은 2026-11-29 월간 v6.1 보관 회차 1개뿐입니다. 국적 검증은 2026-12-28 게이트 리포트의 공식 페이지 근거를 그대로 유지했고, '
+        '<p class="block-note">※ JA TOP10은 2026-11-29 월간 v6.1 보관 회차 1개뿐입니다. 국적 검증은 2026-12-28 게이트 리포트의 근거(브랜드·모기업 공식 페이지로 확인, NudyCoco 1건은 허가정보 제3자 미러)를 그대로 유지했고, '
         'KO 관측 여부만 최신 KO 회차와 자동 대조합니다. 코스메틱·패션 등 한국 브랜드 표기가 언어별로 달라 별칭(TIRTIR/티르티르/ティルティル 등)까지 확인했습니다.</p>'
         '</section>'
     )
@@ -2455,7 +2477,7 @@ def main() -> int:
         default_a = analyses[default_cat["key"]]
         blocks = [
             ("STATIC_DIRECTORY", build_directory_html(catalog)),
-            ("STATIC_INSIGHTS", build_insights_html(insights)),
+            ("STATIC_INSIGHTS", build_insights_html(insights, ko_history)),
             ("STATIC_VERDICT", build_static_verdict_html(default_cat, default_a, insights, fx)),
             ("STATIC_RULE", build_static_rule_html(default_cat, fx)),
             ("STATIC_CROSS", build_static_cross_html(default_cat, default_a, catalog, insights, fx)),
