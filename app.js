@@ -144,9 +144,8 @@ var STATUS_UI = (function () {
   var lastCalc = null;
   var calcInited = false;
   // v4: 후보별 독립 가격 상태 — BEFORE(한국 AI 1위)와 AFTER(일본 AI TOP10 관측 후보)의 가격을 절대 섞지 않는다.
-  // { jp, kr, jpIsExample, krIsExample } — 빈 문자열이면 미입력. 카테고리 전환 시마다 초기화한다.
-  // v5.2: 예시 상태를 일본가·한국가 필드별로 따로 관리한다(한쪽만 직접 입력하면 그 필드만 예시 해제).
-  var priceByMode = { before: { jp: '', kr: '', jpIsExample: false, krIsExample: false }, after: { jp: '', kr: '', jpIsExample: false, krIsExample: false } };
+  // { jp, kr, isExample } — 빈 문자열이면 미입력. 카테고리 전환 시마다 초기화한다.
+  var priceByMode = { before: { jp: '', kr: '', isExample: false }, after: { jp: '', kr: '', isExample: false } };
   var priceStateInited = false;
   var CART_KEY = 'yeokjeon_cart_v2';
   var CHK_KEY = 'yeokjeon_checklist_v2';
@@ -227,7 +226,7 @@ var STATUS_UI = (function () {
   }
 
   /* ---------- v4: 후보별 가격 상태 헬퍼 ---------- */
-  function emptyPriceState() { return { jp: '', kr: '', jpIsExample: false, krIsExample: false }; }
+  function emptyPriceState() { return { jp: '', kr: '', isExample: false }; }
   function readInputVal(id) {
     var el = $(id); if (!el) return '';
     var raw = String(el.value == null ? '' : el.value).trim();
@@ -240,50 +239,6 @@ var STATUS_UI = (function () {
     var n = Number(v);
     return isFinite(n) && n > 0 ? n : 0;
   }
-  /* v5.1: 예시(시뮬레이션) 가격 숫자 바로 옆에 (예시 가격) 배지 — 실제 매장가로 오인되지 않게.
-     v5.2: 필드별 예시 상태 — 둘 다 예시면 (예시 가격), 한쪽만 예시면 결과 요약 고지는 (예시 포함). */
-  function exBadge(v) {
-    if (!v) return '';
-    if (v.jpEx && v.krEx) return ' <span class="ex-badge">(예시 가격)</span>';
-    if (v.jpEx || v.krEx) return ' <span class="ex-badge">(예시 포함)</span>';
-    return '';
-  }
-  function exBadgeField(v, field) {
-    var ex = v && (field === 'jp' ? v.jpEx : v.krEx);
-    return ex ? ' <span class="ex-badge">(예시 가격)</span>' : '';
-  }
-  function priceTag(v, sym, num, field) {
-    return sym + fmt(num) + (field ? exBadgeField(v, field) : exBadge(v));
-  }
-  function priceExampleFlags(st) {
-    var jpEx = !!(st && st.jpIsExample) && priceNumber(st.jp) > 0;
-    var krEx = !!(st && st.krIsExample) && priceNumber(st.kr) > 0;
-    return { jp: jpEx, kr: krEx, any: jpEx || krEx, both: jpEx && krEx };
-  }
-  function priceSourceText(v) {
-    if (v.jpEx && v.krEx) return '예시 가격은 시뮬레이션입니다';
-    if (v.jpEx || v.krEx) return '예시 가격이 포함된 시뮬레이션입니다';
-    return '입력 가격은 사용자 입력값입니다';
-  }
-  function priceSourceNote(v) {
-    if (v.jpEx && v.krEx) return '※ 예시 가격(시뮬레이션)';
-    if (v.jpEx || v.krEx) return '※ 예시 가격 포함(시뮬레이션)';
-    return '※ 입력 가격(사용자 직접 입력)';
-  }
-  function updatePriceBadges() {
-    var st = priceByMode[reversalMode] || emptyPriceState();
-    var f = priceExampleFlags(st);
-    var jp = $('jpExBadge'); if (jp) jp.hidden = !f.jp;
-    var kr = $('krExBadge'); if (kr) kr.hidden = !f.kr;
-  }
-  function setHandoffNote(text, kind) {
-    var el = $('handoffNote');
-    if (!el) return;
-    if (!text) { el.hidden = true; el.textContent = ''; el.removeAttribute('data-kind'); return; }
-    el.hidden = false;
-    el.setAttribute('data-kind', kind || 'info');
-    el.innerHTML = esc(text);
-  }
   function writePriceInputs(mode) {
     var st = priceByMode[mode] || emptyPriceState();
     var jp = $('jpPrice'), kr = $('krPrice');
@@ -295,7 +250,7 @@ var STATUS_UI = (function () {
     priceStateInited = true;
     var jp = readInputVal('jpPrice'), kr = readInputVal('krPrice');
     priceByMode = { before: emptyPriceState(), after: emptyPriceState() };
-    if (jp || kr) priceByMode.before = { jp: jp, kr: kr, jpIsExample: !!jp, krIsExample: !!kr };
+    if (jp || kr) priceByMode.before = { jp: jp, kr: kr, isExample: true };
   }
   function currentCandidate(a, mode) {
     var m = mode || reversalMode;
@@ -326,14 +281,8 @@ var STATUS_UI = (function () {
     p.set('fx', String(Math.round(s.fx * 100) / 100));
     p.set('cat', selectedCatKey);
     p.set('rev', reversalMode);
-    var q = p.toString();
-    try {
-      var cur = new URLSearchParams(location.search);
-      if (cur.has('spot')) q += '&spot=' + encodeURIComponent(cur.get('spot'));
-    } catch (e) {}
-    var h = '';
-    try { h = location.hash && /^#[a-z0-9_-]+$/i.test(location.hash) ? location.hash : ''; } catch (e2) {}
-    return location.origin + location.pathname + '?' + q + h;
+    if (priceByMode[reversalMode].isExample) p.set('example','1');
+    return location.origin + location.pathname + '?' + p.toString();
   }
 
   function setTax(v) {
@@ -355,7 +304,7 @@ var STATUS_UI = (function () {
   function updateCondSummary(res) {
     var el = $('condSummary');
     if (!el || !res) return;
-    el.textContent = '합계 ¥' + fmt(res.bag) + ' · $' + fmt(res.tripUsd) + ' · ' +
+    el.textContent = (res.bag === 5400 && res.tripUsd === 320 ? '예시 · ' : '') + '합계 ¥' + fmt(res.bag) + ' · $' + fmt(res.tripUsd) + ' · ' +
       Math.round(res.tax * 100) + '% · ' + (res.open ? '개봉' : '미개봉');
   }
 
@@ -364,7 +313,7 @@ var STATUS_UI = (function () {
     return '같은 매장 합계(¥' + fmt(v.bag) + ')는 상품 세전가(¥' + fmt(v.jpPre) + ') 이상이어야 합니다';
   }
   /* v4: 단일 계산 객체 — 상단 스탬프 · 후보 카드 · 손익분기 · 유불리 · 캐리어 담기가 모두 이 객체 하나를 쓴다. */
-  function calcVerdict(jpIn, krIn, bag, tripUsd, tax, open, fx, jpEx, krEx, mode) {
+  function calcVerdict(jpIn, krIn, bag, tripUsd, tax, open, fx, isExample, mode) {
     var jpPre = priceNumber(jpIn), kr = priceNumber(krIn);
     var priced = jpPre > 0 && kr > 0;
     var bagInvalid = jpPre > 0 && bag < jpPre;
@@ -390,7 +339,7 @@ var STATUS_UI = (function () {
       }
     }
     return {
-      priced: priced, judge: judge, bagInvalid: bagInvalid, mode: mode || 'before', isExample: !!(jpEx || krEx), jpEx: !!jpEx, krEx: !!krEx,
+      priced: priced, judge: judge, bagInvalid: bagInvalid, mode: mode || 'before', isExample: !!isExample,
       jpPre: jpPre, kr: kr, bag: bag, tripUsd: tripUsd, tax: tax, open: open ? 1 : 0, fx: fx,
       jpTaxIn: jpTaxIn, refundYen: refundYen, eligible: eligible, refundEligible: eligible,
       jpEff: jpEffective, jpEffKrw: jpEffKrw, diff: judge ? diff : 0, breakeven: judge ? breakeven : 0,
@@ -400,13 +349,12 @@ var STATUS_UI = (function () {
   }
   function verdictFor(mode) {
     var st = priceByMode[mode] || emptyPriceState();
-    var f = priceExampleFlags(st);
-    return calcVerdict(st.jp, st.kr, num('bagTotal'), num('tripUsd'), taxRate, willOpen, fxPerYen(), f.jp, f.kr, mode);
+    return calcVerdict(st.jp, st.kr, num('bagTotal'), num('tripUsd'), taxRate, willOpen, fxPerYen(), st.isExample, mode);
   }
 
   function calc() {
     // 표기 매칭 미확인 카테고리에서는 AFTER 모드를 유지하지 않는다 (버튼 비활성과 동일 규칙)
-    if (reversalMode === 'after' && !jaOnlyUsable(getAnalysis(selectedCatKey))) {
+    if (reversalMode === 'after' && getAnalysis(selectedCatKey) && !jaOnlyUsable(getAnalysis(selectedCatKey))) {
       reversalMode = 'before';
       writePriceInputs('before');
     }
@@ -417,7 +365,6 @@ var STATUS_UI = (function () {
     var vd = $('verdictDetail');
     var e = editionText();
     var cand = candidateName(reversalMode);
-    updatePriceBadges();
 
     if (v.bagInvalid) {
       // v4.1: 모순 가드 — 합계가 상품 세전가보다 작으면 환급·유불리·GREEN을 보류하고 원클릭 보조 버튼만 표시
@@ -429,8 +376,7 @@ var STATUS_UI = (function () {
       stamp.className = v.stampClass;
       vt.textContent = v.title;
       vd.innerHTML =
-        '일본 실부담 ₩' + fmt(v.jpEffKrw) + exBadge(v) + ' (' + v.taxStatusLabel + ')' +
-        ' · <strong class="be">손익분기 ¥' + fmt(v.breakeven) + '</strong>' +
+        '일본 실부담 ₩' + fmt(v.jpEffKrw) + ' (' + v.taxStatusLabel + ')' +
         '<br>선결제 ¥' + fmt(v.jpTaxIn) + ' · 환급 ¥' + fmt(v.refundYen) +
         (v.refundYen > 0 ? ' (₩' + fmt(v.refundYen * v.fx) + ')' : '');
     } else {
@@ -444,7 +390,7 @@ var STATUS_UI = (function () {
     if (sn) sn.textContent = (v.bagInvalid
       ? '※ 같은 매장 합계를 상품 세전가 이상으로 맞추면 판정합니다'
       : (v.priced
-        ? priceSourceNote(v)
+        ? (v.isExample ? '※ 예시 가격(시뮬레이션)' : '※ 입력 가격(사용자 직접 입력)')
         : '※ 가격을 입력하면 판정합니다')) +
       ' · ' + e.koShort + ' / ' + e.jaShort + ' 측정 주·버전 차이 · 표기 매칭 기준 참고 비교 · AI 추천 순위(판매량·품질 순위 아님)';
 
@@ -486,8 +432,167 @@ var STATUS_UI = (function () {
     if (!v.judge) v.title = vt.textContent;
     lastCalc = v;
     updateCondSummary(v);
+    updateCartButtons(v);
     try { updateCrossOutputs(v); } catch (e) { /* keep static build output */ }
+    showNext(v);
+    var product = candidateName(reversalMode) || '상품 정보 확인 전';
+    $('priceTarget').textContent = '가격 입력 · ' + product;
+    if (!$('mallTarget')) {
+      var targetLabel = document.createElement('div'); targetLabel.id='mallTarget';
+      $('stampActions').before(targetLabel);
+    }
+    $('mallTarget').hidden = !getAnalysis(selectedCatKey);
+    $('mallTarget').textContent = '아래 구매처에서 검색 · ' + product;
+    var kicker = $('stampBox').querySelector('.stamp-kicker');
+    kicker.textContent = v.isExample ? '예시 가격 · 실제 판매가 아님' : '입력 가격 기준';
+    if (!$('basis')) {
+      var basis = document.createElement('details'); basis.id = 'basis';
+      basis.innerHTML = '<summary>계산 근거와 데이터 기준일 보기</summary>';
+      $('evidenceLine').before(basis); basis.append($('evidenceLine'),$('stampNote'));
+    }
+    showThreshold(v);
+    showComparison();
     return v;
+  }
+
+  // Preview only. Hold tax and refund conditions fixed without changing the receipt.
+  function showComparison() {
+    var a = getAnalysis(selectedCatKey);
+    if (!a || !getCat(selectedCatKey)) return;
+    var btn = $('reversalBtn'), valid = jaOnlyUsable(a);
+    var first = verdictFor('before'), second = verdictFor('after');
+    var line = $('offerCompare');
+    if (!line) {
+      line = document.createElement('div'); line.id = 'offerCompare';
+      btn.before(line);
+    }
+    line.hidden = !valid;
+    if (!valid) return;
+    var other = reversalMode === 'before' ? 'after' : 'before';
+    var active = reversalMode === 'before' ? first : second;
+    $('rsBadge').textContent = '선택';
+    $('rsCand').textContent = (reversalMode === 'before' ? '한국 AI 추천 1위 · ' : '일본 AI 추천 후보 · ') + candidateName(reversalMode);
+    btn.textContent = other === 'after' ? '대체품 가격 직접 입력 ⇄' : '한국 후보로 돌아가기 ⇄';
+    var name = candidateName(other);
+    line.innerHTML = '<strong>' + (other === 'after' ? '일본 AI 추천 ' + Number(a.jaOnly.rank) + '위 · 한국 TOP10 밖' : '한국 AI 추천 1위') +
+      '</strong> ' + esc(name) + ' ' + srcChip(catUrl(getCat(selectedCatKey), other === 'after' ? 'ja' : 'ko'), '근거 ↗');
+    var detail = document.createElement('div');
+    if (first.judge && second.judge && !first.isExample && !second.isExample) {
+      var koCost = Math.min(first.kr, first.jpEffKrw), jaCost = Math.min(second.kr, second.jpEffKrw);
+      var gap = Math.round(Math.abs(koCost - jaCost));
+      detail.textContent = '두 상품 각각의 낮은 가격 기준 · ' + (gap ?
+        (koCost < jaCost ? '한국 후보' : '일본 후보') + '가 ' + fmt(gap) + '원 저렴' : '두 후보 가격 동일') +
+        ' (같은 매장 합계 가정, 품질·용량 별도 확인)';
+    } else if (active.judge) {
+      detail.textContent = '현재 후보의 더 낮은 구매가 기준 · 환급 조건 고정';
+    } else detail.textContent = '두 상품의 가격은 따로 입력합니다. 전환해도 입력값은 유지됩니다.';
+    if (active.judge) {
+      var limit = Math.floor((Math.min(active.kr,active.jpEffKrw)-300)/(active.fx*(active.eligible?1:1+active.tax)));
+      var label = document.createElement('b');
+      label.textContent = '대체품(' + brandShort(name).replace(/…$/, '') + ') ₩300+ 역전가 ' + (limit > 0 ? '¥' + fmt(limit) + ' 이하' : '없음');
+      line.appendChild(label);
+    }
+    line.appendChild(detail);
+    var caveat = document.createElement('div');
+    caveat.className = 'compare-caveat';
+    caveat.textContent = '다른 상품이므로 용량·색상·품질은 따로 확인하세요.';
+    line.appendChild(caveat);
+    var short = brandShort(name).replace(/…$/, '');
+    if (active.judge && limit > 0) {
+      var same = limit === Math.floor((active.kr - 300)/(active.fx*(active.eligible?1:1+active.tax)));
+      label.textContent = (same ? '현재 상품과 ' + short + ' 모두 ' : short + ' 세전가가 ') +
+        '¥' + fmt(limit) + ' 이하면 300원 이상 ' + (same ? '절약' : '더 저렴해요');
+      line.prepend(label);
+      if (same) {
+        $('threshold').querySelector('summary').textContent = '현재 상품의 손익분기와 계산 조건 보기';
+        if (!(first.judge && second.judge && !first.isExample && !second.isExample))
+          detail.textContent = '두 상품 모두 현재 상품의 한국 구매가 기준 · 환급 조건 고정';
+      }
+    }
+    if (other === 'after') {
+      var shops = storeLinks(getCat(selectedCatKey),a,'after');
+      if (shops.jpOk) {
+        var lookup = document.createElement('a');
+        lookup.className = 'lookup'; lookup.id = 'altSearch';
+        lookup.href = shops.jp[1][1]; lookup.target = '_blank'; lookup.rel = 'noopener noreferrer';
+        lookup.textContent = short + ' 라쿠텐 검색 ↗';
+        line.appendChild(lookup);
+      }
+    } else if (first.judge && !second.bagInvalid) {
+      var baseline = Math.min(first.kr,first.jpEffKrw);
+      var gapYen = Math.floor((baseline-300)/(second.fx*(second.eligible?1:1+second.tax)));
+      if (second.jpPre > 0 && !second.kr) {
+        var delta = baseline - second.jpEffKrw;
+        var alt = brandShort(candidateName('after')).replace(/…$/, '');
+        var original = brandShort(candidateName('before')).replace(/…$/, '');
+        detail.textContent = alt + ' 일본 실부담 ₩' + fmt(second.jpEffKrw) + ' · ' +
+          original + (first.jpEffKrw <= first.kr ? ' 일본 실부담' : ' 한국 구매가') +
+          ' ₩' + fmt(baseline) + ' 대비 ' + (Math.abs(delta)<0.5 ? '동일 가격' :
+          '₩' + fmt(Math.abs(delta)) + (delta>0?' 저렴':' 비쌈')) + (first.isExample ? ' (원래 상품은 예시)' : '');
+        $('verdictTitle').textContent = '대체품 일본 가격 비교';
+        $('verdictDetail').textContent = '한국 가격을 추가하면 같은 대체품의 한·일 가격도 비교합니다.';
+        $('nextHint').textContent = '동일한 용량과 모델인지 확인하세요.';
+      } else if (!second.jpPre && gapYen>0) {
+        detail.textContent = '세전 ¥' + fmt(gapYen) + ' 이하인지 확인하세요. 일본 가격만 입력해도 원래 상품과 비교할 수 있습니다.';
+      }
+    }
+  }
+
+  function showThreshold(v) {
+    var box = $('threshold');
+    if (!box) {
+      box = document.createElement('details'); box.id = 'threshold';
+      box.innerHTML = '<summary></summary><div id="parity"></div><div class="limits"></div>';
+      $('verdictDetail').after(box);
+    }
+    box.hidden = !v.judge;
+    if ($('parity')) $('parity').hidden = !v.judge;
+    if (!v.judge) return;
+    var rate = v.fx * (v.eligible ? 1 : 1 + v.tax);
+    var ceiling = Math.floor((v.kr - 300) / rate);
+    var floor = Math.ceil((v.kr + 300) / rate);
+    var parity = $('parity');
+
+    parity.textContent = '손익분기 약 ¥' + fmt(v.breakeven) + ' (현재 후보 0원 차이 기준)';
+    parity.style.cssText='font-size:12px;color:var(--ink);font-weight:700;margin-top:6px';
+    box.querySelector('summary').textContent = ceiling > 0 ?
+      '현재 상품 · 일본 세전 ¥' + fmt(ceiling) + ' 이하 (₩300+ 절약)' : '일본 유리 전환 가격 없음';
+    box.querySelector('.limits').textContent =
+      (ceiling > 0 ? '일본 유리 ≤ ¥' + fmt(ceiling) + ' · ' : '') +
+      '한국 유리 ≥ ¥' + fmt(floor) + ' · 그 사이는 300원 미만 차이입니다. 현재 환율과 환급 조건을 고정한 가정입니다. 매장 합계가 바뀌면 다시 계산하세요.';
+  }
+
+  function showNext(v) {
+    var row = $('stampActions'), note = $('nextHint');
+    if (!note) {
+      note = document.createElement('p'); note.id = 'nextHint'; row.before(note);
+    }
+    var jp = v.diff >= 300, kr = v.diff <= -300;
+    var available = !!getAnalysis(selectedCatKey);
+    note.textContent = v.bagInvalid ? '같은 매장 합계를 상품 세전가 이상으로 수정하세요.' :
+      !v.judge ? '일본 세전가와 한국 구매가를 모두 입력하세요.' :
+      !available ? '가격 계산은 가능합니다. 구매처 검색은 데이터 복구 후 이용하세요.' :
+      v.isExample ? '검색 후 돌아오면 가격 입력칸이 강조됩니다.' :
+      jp ? '일본 판매가를 확인하세요. 검색 결과에서 같은 제품과 용량을 찾으세요.' :
+      kr ? '한국 구매처에서 배송비를 포함한 최종 가격을 확인하세요.' :
+      '가격 차이가 300원 미만입니다. 배송비와 수령 방법을 비교하세요.';
+    row.querySelectorAll('a').forEach(function (link) {
+      link.hidden = !available;
+      link.classList.toggle('suggested', available && v.judge && !v.isExample &&
+        (jp ? /Donki|Rakuten/.test(link.id) : kr && /Naver|Coupang/.test(link.id)));
+    });
+    $('nextActions').hidden = !available;
+    ['reversalSwitch','reversalFact','crossBox','altCompare','evidenceLine','heroEvidenceCard','heroEvidenceLink','jpEditor'].forEach(function (id) {
+      if ($(id)) $(id).hidden = !available;
+    });
+    if (!available) $('reversalBtn').disabled = true;
+    if (!CATALOG) {
+      $('quickPick').placeholder = '상품 정보 대기 중';
+      $('quickPick').value = '';
+    }
+    if (!CATALOG) document.querySelectorAll('.js-cart-add,#revisitCart').forEach(function (btn) {
+      btn.disabled = true; btn.setAttribute('aria-disabled','true');
+    });
   }
 
   function editionText() {
@@ -542,7 +647,116 @@ var STATUS_UI = (function () {
       return { q: '', src: '', kind: 'none' };
     }
     var koName = ko1.name || '';
-    if (koName && !HANGUL_RE.test(koName)) return { q: koName, src: '한국 후보 영문 상품명', kind: 'ko-product-latin' };
+    var known = {"루이 비통": "Louis Vuitton", "맥포머스": "MAGFORMERS", "닥터지 레드 블레미쉬 올인원 플루이드": "Dr.G Red Blemish All In One Fluid", "클리오": "CLIO", "올리브영": "OLIVE YOUNG", "안다르": "andar", "오디오테크니카 AT-LP60X": "audio-technica AT-LP60X", "삼성 T9": "Samsung T9", "삼성 EB-P3400": "Samsung EB-P3400", "슈피겐": "Spigen", "아사히 슈퍼 드라이": "アサヒ スーパードライ", "조니워커 블랙 라벨": "Johnnie Walker Black Label", "나이키 페가수스 41": "Nike Pegasus 41", "액츠 퍼펙트 실내건조": "ACT'Z Perfect 部屋干し", "쿠쿠": "CUCKOO", "멜킨스포츠": "Melkin Sports", "인트라젠 플러스 종합 영양제": "INTRAGEN Plus", "포그내": "POGNAE", "기아 레이": "Kia Ray",
+      "데싱디바":"DASHING DIVA",
+      "토니모리 - 퍼펙트립스 쇼킹립":"TONYMOLY Perfect Lips Shocking Lip",
+      "셀린느":"CELINE",
+      "빈츠":"LOTTE Binch",
+      "스타벅스":"Starbucks",
+      "정관장 (KGC인삼공사 브랜드)":"正官庄",
+      "마그네타일 (Magna-Tiles)":"Magna-Tiles",
+      "하기스":"Huggies",
+      "우르오스":"ウルオス",
+      "라로슈포제 시카플라스트 밤 B5+":"La Roche Posay Cicaplast Baume B5+",
+      "라보에이치 두피강화 샴푸":"LABO-H シャンプー",
+      "비플레인 녹두 모공 클레이 팩":"beplain 緑豆 クレイパック",
+      "일리윤 세라마이드 아토 로션":"ILLIYOON Ceramide Ato Lotion",
+      "Medicube AGE-R 부스터 프로":"Medicube AGE-R Booster Pro",
+      "시크릿데이 (생리대 브랜드)":"Secret Day ナプキン",
+      "에뛰드 컬픽스 마스카라":"ETUDE Curl Fix Mascara",
+      "바이탈뷰티":"VITALBEAUTIE",
+      "바이오더마 센시비오 H2O":"BIODERMA Sensibio H2O",
+      "말본골프":"Malbon Golf",
+      "세이코":"セイコー",
+      "락포트 (Rockport)":"Rockport",
+      "노스페이스":"THE NORTH FACE",
+      "젝시믹스":"XEXYMIX",
+      "유니클로":"ユニクロ",
+      "지오지아":"ZIOZIA",
+      "리바이스":"Levi's",
+      "아메리칸투어리스트":"American Tourister",
+      "닥스":"DAKS",
+      "삼성 갤럭시 S26 울트라":"Samsung Galaxy S26 Ultra",
+      "JBL 플립 7":"JBL Flip 7",
+      "삼성전자 20,000mAh 45W PD 배터리 (EB-P4520)":"Samsung EB-P4520",
+      "LG 그램":"LG gram",
+      "캐논 SELPHY CP1500":"Canon SELPHY CP1500",
+      "케이스티파이":"CASETiFY",
+      "농심 신라면":"農心 辛ラーメン",
+      "삼다수":"済州 三多水",
+      "청정원":"チョンジョンウォン",
+      "켈로그 프로틴 그래놀라 제로슈거":"Kellogg プロテイン グラノーラ ゼロシュガー",
+      "노브랜드":"No Brand 韓国",
+      "몬스터 에너지 울트라":"モンスターエナジー ウルトラ",
+      "몬테스 알파 카베르네 소비뇽":"Montes Alpha Cabernet Sauvignon",
+      "제임슨 스탠다드":"Jameson Standard",
+      "서울우유 브랜드":"ソウル牛乳",
+      "나랑드 사이다 제로":"Narangd Cider Zero",
+      "한샘":"HANSSEM",
+      "상쾌환":"韓国 サンケファン",
+      "LG전자":"LG",
+      "아디다스":"adidas",
+      "웨버 (Weber)":"Weber",
+      "시마노":"シマノ",
+      "고려은단 '루테인 지아잔틴 아스타잔틴'":"高麗銀丹 ルテイン ゼアキサンチン アスタキサンチン",
+      "아식스 노바블라스트5":"ASICS NOVABLAST 5",
+      "바디프랜드":"BODYFRIEND",
+      "템퍼":"TEMPUR",
+      "블루밍 안심세척 방수비데":"Blooming 防水 温水洗浄便座",
+      "미닉스 더 플렌더 PRO":"MINIX PRO 生ごみ処理機",
+      "이케아":"IKEA",
+      "코베아":"KOVEA",
+      "옵티멈 뉴트리션":"Optimum Nutrition",
+      "오덴세":"odense 韓国",
+      "대림바스":"DAELIM BATH",
+      "타이레놀":"タイレノール",
+      "코웨이":"Coway",
+      "LG 틔운 미니":"LG tiiun mini",
+      "노르딕웨어":"Nordic Ware",
+      "필립스 휴":"Philips Hue",
+      "로보락 S10 MaxV Ultra":"Roborock S10 MaxV Ultra",
+      "알레르망":"ALLERMAN",
+      "헤이":"HAY",
+      "이고진":"EGOJIN",
+      "크리넥스 코편한 티슈":"クリネックス ティッシュ",
+      "로얄캐닌":"ロイヤルカナン",
+      "포티플로라":"FortiFlora",
+      "크리스 크리스텐슨 (Chris Christensen)":"Chris Christensen",
+      "쿠팡 탐사 실속형 배변패드":"Coupang ペットシーツ",
+      "아가드":"AGUARD",
+      "탑텐키즈":"TOPTEN KIDS",
+      "아토팜 MLE 로션":"ATOPALM MLE Lotion",
+      "할리갈리":"ハリガリ",
+      "압타밀":"Aptamil",
+      "바잇미":"BITE ME 韓国",
+      "스펙트라 Wearable":"Spectra Wearable",
+      "조이 아이스핀 360":"Joie i-Spin 360",
+      "도노도노":"DONO&DONO",
+      "베베쿡":"BEBECOOK",
+      "레고":"LEGO",
+      "모비딕 (수족관 브랜드)":"MOBY DICK 水槽",
+      "디클펫 AT-310":"AT-310 ペット",
+      "기아 셀토스":"Kia Seltos",
+      "미도리 MD 노트":"ミドリ MDノート",
+      "카멜마운트 CA1":"CA1 モニターアーム",
+      "다이소":"ダイソー",
+      "현대 아반떼":"Hyundai Avante",
+      "Yamaha (악기)":"Yamaha 楽器",
+      "혼다 PCX 125":"Honda PCX 125",
+      "AU테크 스카닉 M20":"AU Tech M20",
+      "현대 캐스퍼 일렉트릭":"Hyundai Casper Electric",
+      "기아 EV3":"Kia EV3",
+      "아이나비":"iNavi",
+      "금호 마제스티 X 솔루스 TA92":"KUMHO Majesty X Solus TA92",
+      "라미 사파리":"LAMY safari",
+      '정샘물 에센셜 스킨 누더 쿠션':'JUNG SAEM MOOL Essential Skin Nuder Cushion',
+      '토니모리 원더 세라마이드 모찌 토너':'TONYMOLY Wonder Ceramide Mochi Toner',
+      '모로칸오일 트리트먼트 오리지널':'Moroccanoil Treatment Original',
+      '아이오페 레티놀 슈퍼 바운스 세럼':'IOPE Retinol Super Bounce Serum',
+      '라운드랩 자작나무 수분 선크림':'ROUND LAB Birch Juice Sunscreen'
+    };
+    if (Object.prototype.hasOwnProperty.call(known,koName)) return { q: known[koName], src:'번역·브랜드 후보, 규격 확인', kind:'alias' };
+    if (koName && !HANGUL_RE.test(koName)) return { q: koName, src: '원문 검색어', kind: 'ko-product-latin' };
     var tok = latinBrandToken(koName);
     if (tok) return { q: tok, src: '한국 후보 영문 브랜드', kind: 'ko-product-latin-token' };
     if (cat && cat.name_ja) return { q: cat.name_ja, src: '카테고리 日本語名 · 상품 일본어명 없음', kind: 'category-ja' };
@@ -563,9 +777,12 @@ var STATUS_UI = (function () {
     return { q: '', src: '', kind: 'none' };
   }
   function encQuery(s) { return encodeURIComponent(s).replace(/%20/g, '+'); }
+  var searchTerms = new Map();
   function storeLinks(cat, a, mode) {
     var m = mode || reversalMode;
     var jq = jpStoreQuery(cat, a, m), kq = krStoreQuery(cat, a, m);
+    var custom = searchTerms.get(selectedCatKey + '/' + m);
+    if (custom) jq = {q:custom,src:'직접 입력한 검색어',kind:'custom'};
     var qJa = jq.q, qKo = kq.q;
     var jpOk = !!qJa, krOk = !!qKo;
     return {
@@ -607,9 +824,9 @@ var STATUS_UI = (function () {
   }
   function renderEvidence(cat, a) {
     var m = INSIGHTS.meta;
+    $('discovery').textContent = INSIGHTS.r1.total + '개 중 ' + INSIGHTS.r1.mismatch + '개는 한·일 AI 1위가 다릅니다';
     $('evidenceLine').innerHTML = '<strong>실측 근거</strong> · 1위 불일치 <strong>' + INSIGHTS.r1.mismatch + '/' + INSIGHTS.r1.total + '(' + INSIGHTS.r1.mismatch_pct + '%)</strong>' +
       ' · TOP10 일치 <strong>' + a.match + '/10</strong>' +
-      srcChip(catUrl(cat, 'ko'), 'GenRank KO ↗') + srcChip(catUrl(cat, 'ja'), 'GenRank JA ↗') +
       ' · ko ' + esc(m.ko.edition.slice(5)) + ' / ja ' + esc(m.ja.edition.slice(5)) +
       ' · <a href="#detailsInsights">실측 ↓</a>';
   }
@@ -667,12 +884,12 @@ var STATUS_UI = (function () {
       info = jaRankInfo(cat, h.leader || '');
       link = brandLink('ja', info.slug);
       brandHtml = link ? '<a href="' + esc(link) + '" target="_blank" rel="noopener noreferrer">' + esc(brand) + '</a>' : esc(brand);
-      main = '일본 AI TOP' + (info.rank || 3) + '에 한국 브랜드(' + brandHtml + ') · 일본 1위 ' + esc(ja1name) + ' — ' + compareTxt;
+      main = '일본 AI TOP' + (info.rank || 3) + '에 한국 브랜드(' + brandHtml + ') · 일본 AI 추천 1위 ' + esc(ja1name) + ' — ' + compareTxt;
     }
     if (!main && jpBrands.length) {
       names = [];
       for (i = 0; i < jpBrands.length; i++) { if (jpBrands[i].brand && names.indexOf(jpBrands[i].brand) === -1) names.push(jpBrands[i].brand); }
-      main = '한국 AI TOP3도 일본 브랜드(' + esc(names.join('·')) + ')를 민다 · 일본 1위 ' + esc(ja1name) + ' — ' + compareTxt;
+      main = '한국 AI TOP3도 일본 브랜드(' + esc(names.join('·')) + ')를 민다 · 일본 AI 추천 1위 ' + esc(ja1name) + ' — ' + compareTxt;
     }
     if (!main && jo.name) {
       link = brandLink('ja', jo.slug);
@@ -683,7 +900,7 @@ var STATUS_UI = (function () {
       main = '한·일 AI 1위는 모두 ' + esc(ko1.name) + ' — 1위는 같아도 ' + compareTxt;
     }
     if (!main) {
-      main = '한국 1위 ' + esc(ko1.name) + ' vs 일본 1위 ' + esc(ja1name) + ' · TOP10 브랜드 일치 ' + (a.match || 0) + '/10 — ' + compareTxt;
+      main = '한국 1위 ' + esc(ko1.name) + ' vs 일본 AI 추천 1위 ' + esc(ja1name) + ' · TOP10 브랜드 일치 ' + (a.match || 0) + '/10 — ' + compareTxt;
     }
     mainEl.innerHTML = main;
   }
@@ -728,7 +945,7 @@ var STATUS_UI = (function () {
     var jl = brandLink('ja', jo.slug || ja1.slug);
     var afterName = jo.name || ja1.name || '';
     var jaName = jl ? '<a href="' + esc(jl) + '" target="_blank" rel="noopener noreferrer">' + esc(afterName) + '</a>' : esc(afterName);
-    var priceWord = (v.jpEx && v.krEx) ? '예시 가격' : ((v.jpEx || v.krEx) ? '예시 포함 가격' : '입력 가격');
+    var priceWord = v.isExample ? '예시 가격' : '입력 가격';
     var koLine = '<strong>BEFORE 후보 ' + koName + ' 기준</strong>';
     var jaLine = '<strong>AFTER 후보 ' + jaName + ' 기준</strong>';
     var guardTxt = bagGuardMsg(v);
@@ -740,7 +957,7 @@ var STATUS_UI = (function () {
       if (cand) cand.innerHTML = '한국 AI 1위 ' + koName;
       if (money) {
         money.innerHTML = koLine + ' · ' + (v.judge
-          ? priceTag(v, '¥', v.jpPre, 'jp') + ' → 일본 실부담 ₩' + fmt(v.jpEffKrw) + ' (' + esc(v.taxStatusLabel) + ') · 한국 구매가 ' + priceTag(v, '₩', v.kr, 'kr') + ' → ' + esc(v.title)
+          ? priceWord + ' ¥' + fmt(v.jpPre) + ' → 일본 실부담 ₩' + fmt(v.jpEffKrw) + ' (' + esc(v.taxStatusLabel) + ') · 한국 구매가 ₩' + fmt(v.kr) + ' → ' + esc(v.title)
           : (v.bagInvalid ? esc(guardTxt) + ' — 합계를 맞추면 판정합니다' : esc(ko1.name || '한국 AI 1위 후보') + pendingTxt));
       }
       if (rank) rank.innerHTML = '이 카테고리는 일본 AI TOP10 단독 후보의 표기 매칭이 확인되지 않아 대체품 전환을 제공하지 않습니다 · JA 1위 ' + esc(ja1.name);
@@ -754,7 +971,7 @@ var STATUS_UI = (function () {
       if (cand) cand.innerHTML = '한국 AI 1위 ' + koName;
       if (money) {
         money.innerHTML = koLine + ' · ' + (v.judge
-          ? priceTag(v, '¥', v.jpPre, 'jp') + ' → 일본 실부담 ₩' + fmt(v.jpEffKrw) + ' (' + esc(v.taxStatusLabel) + ') vs 한국 구매가 ' + priceTag(v, '₩', v.kr, 'kr') + ' → ' + priceHeadline(v.diff) + ' · 손익분기 ¥' + fmt(v.breakeven)
+          ? priceWord + ' ¥' + fmt(v.jpPre) + ' → 일본 실부담 ₩' + fmt(v.jpEffKrw) + ' (' + esc(v.taxStatusLabel) + ') vs 한국 구매가 ₩' + fmt(v.kr) + ' → ' + priceHeadline(v.diff) + ' · 손익분기 ¥' + fmt(v.breakeven)
           : (v.bagInvalid ? esc(guardTxt) + ' — 합계를 맞추면 판정합니다' : esc(ko1.name || '한국 AI 1위 후보') + pendingTxt));
       }
       if (rank) rank.innerHTML = subLabel + '일본 AI TOP10 관측 후보: ' + jaName + ' (JA ' + jo.rank + '위 · KO TOP10 미관측 · 한국 AI TOP10엔 없음)' + srcChip(catUrl(cat, 'ja'), 'GenRank JA ↗');
@@ -766,7 +983,7 @@ var STATUS_UI = (function () {
       if (rank) rank.innerHTML = '순위 역전: KO 1위 ' + esc(brandShort(ko1.name)) + ' → JA ' + jo.rank + '위 ' + esc(brandShort(jo.name)) + ' · KO TOP10 미관측 · JA TOP10 관측 · 한국 AI TOP10엔 없음' + srcChip(catUrl(cat, 'ja'), 'GenRank JA ↗') + srcChip(catUrl(cat, 'ko'), 'GenRank KO ↗');
       if (v.judge) {
         var saveTxt = v.diff > 300 ? '' : (v.diff >= -300 ? ' · 절감 거의 없음 — 순위·브랜드 역전 근거 중심' : ' · 절감 없음 — 순위·브랜드 역전 근거 중심');
-        if (money) money.innerHTML = jaLine + ' · ' + priceTag(v, '¥', v.jpPre, 'jp') + ' → 일본 실부담 ₩' + fmt(v.jpEffKrw) + ' (' + esc(v.taxStatusLabel) + ') · 한국 구매가 ' + priceTag(v, '₩', v.kr, 'kr') + ' 대비 차액 ' + (v.diff > 0 ? '+₩' + fmt(v.diff) : (v.diff < 0 ? '−₩' + fmt(Math.abs(v.diff)) : '₩0')) + saveTxt;
+        if (money) money.innerHTML = jaLine + ' · ' + priceWord + ' ¥' + fmt(v.jpPre) + ' → 일본 실부담 ₩' + fmt(v.jpEffKrw) + ' (' + esc(v.taxStatusLabel) + ') · 한국 구매가 ₩' + fmt(v.kr) + ' 대비 차액 ' + (v.diff > 0 ? '+₩' + fmt(v.diff) : (v.diff < 0 ? '−₩' + fmt(Math.abs(v.diff)) : '₩0')) + saveTxt;
         if (saving) {
           if (v.diff > 300) {
             saving.hidden = false;
@@ -805,7 +1022,7 @@ var STATUS_UI = (function () {
     var ja1Html = jl ? '<a title="' + esc(ja1.name) + '" href="' + esc(jl) + '" target="_blank" rel="noopener noreferrer">' + esc(brandShort(ja1.name)) + '</a>' : esc(brandShort(ja1.name));
     var kl = brandLink('ko', ko1.slug);
     var ko1Html = kl ? '<a title="' + esc(ko1.name) + '" href="' + esc(kl) + '" target="_blank" rel="noopener noreferrer">' + esc(brandShort(ko1.name)) + '</a>' : esc(brandShort(ko1.name));
-    var txt = '<strong>' + esc(cat.name_ko) + '</strong> · KO 1위 ' + ko1Html + ' vs JA 1위 ' + ja1Html;
+    var txt = '<strong>' + esc(cat.name_ko) + '</strong> · KO 1위 ' + ko1Html + ' · JA 1위 ' + ja1Html;
     if (jo.name && jo.verified && jo.name !== ja1.name) {
       txt += ' · JA ' + jo.rank + '위 ' + esc(brandShort(jo.name)) + ' · KO TOP10 미관측 · JA TOP10 관측';
     } else if (jo.name && jo.verified) {
@@ -819,6 +1036,24 @@ var STATUS_UI = (function () {
 
   function renderStampActions(cat, a) {
     var lk = storeLinks(cat, a, reversalMode);
+    var editor = $('jpEditor');
+    if (!editor) {
+      editor = document.createElement('details'); editor.id = 'jpEditor';
+      editor.innerHTML = '<summary></summary><form><input aria-label="일본 쇼핑몰 검색어" maxlength="100" placeholder="모델명이나 바코드 번호"><button>적용</button><button type="reset">초기화</button></form>';
+      $('stampActions').before(editor);
+      editor.querySelector('form').onsubmit = function (ev) {
+        ev.preventDefault();
+        var q = editor.querySelector('input').value.trim();
+        if (!q) return;
+        searchTerms.set(selectedCatKey + '/' + reversalMode,q);
+        editor.open = false; calc();
+      };
+      editor.querySelector('form').onreset = function (ev) {
+        ev.preventDefault(); searchTerms.delete(selectedCatKey + '/' + reversalMode); calc();
+      };
+    }
+    editor.querySelector('summary').textContent = '일본 검색어 변경 · ' + lk.qJa + ' (' + lk.qJaSrc + ')';
+    editor.querySelector('input').value = lk.qJa;
     [['saDonki', 0], ['saRakuten', 1]].forEach(function (x) {
       var el = $(x[0]); if (!el) return;
       if (lk.jpOk) { el.href = lk.jp[x[1]][1]; el.removeAttribute('aria-disabled'); el.textContent = lk.jp[x[1]][0] + ' ↗'; }
@@ -845,10 +1080,9 @@ var STATUS_UI = (function () {
     $('crossEvidence').innerHTML =
       '<div class="frame-line" id="crossFrame" data-label=""></div>' +
       '<div class="cross-line"><strong>' + esc(cat.name_ko) + '</strong> · TOP10 브랜드 표기 일치 <strong>' + a.match + '/10</strong> · ' + (a.r1Match ? '1위 일치' : '1위 불일치') +
-      srcChip(catUrl(cat, 'ko'), 'GenRank KO ↗') + srcChip(catUrl(cat, 'ja'), 'GenRank JA ↗') +
       ' · ko ' + esc(m.ko.edition) + ' 주간 v' + esc(m.ko.version) + ' / ja ' + esc(m.ja.edition) + ' 월간 v' + esc(m.ja.version) + '</div>' +
       '<div>한국 1위 ' + koName + ' (전주 대비 ' + esc(a.ko1.move) + ')' + srcChip(kl || catUrl(cat, 'ko'), 'GenRank KO ↗') + '</div>' +
-      '<div>일본 1위 ' + jaName + srcChip(jl || catUrl(cat, 'ja'), 'GenRank JA ↗') + '</div>' +
+      '<div>일본 AI 추천 1위 ' + jaName + srcChip(jl || catUrl(cat, 'ja'), 'GenRank JA ↗') + '</div>' +
       '<div class="cross-note">' + joTxt + '</div>' +
       '<div class="cross-links">' + links.join(' · ') + '</div>';
     renderFrame(a, v);
@@ -869,26 +1103,27 @@ var STATUS_UI = (function () {
     var cur = reversalMode === 'after' ? vA : vB;
     var curName = reversalMode === 'after' ? subName : ko1.name;
     var curLabel = reversalMode === 'after' ? 'AFTER 후보' : 'BEFORE 후보';
+    function pw(v) { return v.isExample ? '예시 가격' : '입력 가격'; }
     function cmpHtml(v) { return v.diff > 0 ? '일본 +₩' + fmt(v.diff) : (v.diff < 0 ? '한국 +₩' + fmt(Math.abs(v.diff)) : '±₩0'); }
     function pendingTxt(v, name) { return v.bagInvalid ? esc(bagGuardMsg(v)) + ' — 합계를 맞추면 판정합니다' : esc(name) + '의 일본·한국 가격을 입력해야 판정할 수 있어요'; }
     var origBody, subBody;
     if (reversalMode === 'before') {
       origBody = vB.judge
-        ? '<p class="alt-sub">KO 전주 대비: ' + esc(ko1.move) + ' · ' + priceTag(vB, '¥', vB.jpPre, 'jp') + ' / ' + priceTag(vB, '₩', vB.kr, 'kr') + ' 기준</p>' +
-          '<div class="alt-receipt">일본 실부담 ₩' + fmt(vB.jpEffKrw) + exBadge(vB) + ' (' + esc(vB.taxStatusLabel) + ') → <strong>' + esc(vB.title) + '</strong></div>'
+        ? '<p class="alt-sub">KO 전주 대비: ' + esc(ko1.move) + ' · ' + pw(vB) + ' ¥' + fmt(vB.jpPre) + ' / ₩' + fmt(vB.kr) + ' 기준</p>' +
+          '<div class="alt-receipt">일본 실부담 ₩' + fmt(vB.jpEffKrw) + ' (' + esc(vB.taxStatusLabel) + ') → <strong>' + esc(vB.title) + '</strong></div>'
         : '<p class="alt-sub">KO 전주 대비: ' + esc(ko1.move) + ' · ' + pendingTxt(vB, ko1.name) + '</p>' +
           '<div class="alt-receipt">' + (vB.bagInvalid ? '같은 매장 합계 확인 필요' : '가격 입력 후 판정') + '</div>';
       subBody = vA.judge
-        ? '<p class="alt-sub">' + priceTag(vA, '¥', vA.jpPre, 'jp') + ' / ' + priceTag(vA, '₩', vA.kr, 'kr') + ' 기준</p>' +
-          '<div class="alt-receipt">일본 실부담 ₩' + fmt(vA.jpEffKrw) + exBadge(vA) + ' (' + esc(vA.taxStatusLabel) + ') · 한국가 ' + priceTag(vA, '₩', vA.kr, 'kr') + ' 대비 ' + cmpHtml(vA) + ' → <strong>' + esc(vA.title) + '</strong></div>'
+        ? '<p class="alt-sub">' + pw(vA) + ' ¥' + fmt(vA.jpPre) + ' / ₩' + fmt(vA.kr) + ' 기준</p>' +
+          '<div class="alt-receipt">일본 실부담 ₩' + fmt(vA.jpEffKrw) + ' (' + esc(vA.taxStatusLabel) + ') · 한국가 ₩' + fmt(vA.kr) + ' 대비 ' + cmpHtml(vA) + ' → <strong>' + esc(vA.title) + '</strong></div>'
         : '<p class="alt-sub">JA ' + (jo.rank || '') + '위 · JA TOP10 관측 · KO TOP10 미관측(한국 AI TOP10엔 없음) — ' + pendingTxt(vA, subName) + ' (AFTER로 전환해 입력)</p>' +
           '<div class="alt-receipt">' + (vA.bagInvalid ? '같은 매장 합계 확인 필요' : '가격 입력 후 판정') + '</div>';
     } else {
       origBody = '<p class="alt-sub">KO 전주 대비: ' + esc(ko1.move) + ' · 원래 후보(한국 AI 1위) — BEFORE로 돌아가면 이 후보의 가격 판정을 볼 수 있습니다</p>' +
         '<div class="alt-receipt">한국 AI TOP10 1위 · JA TOP10과 표기 일치 ' + (a.match || 0) + '/10</div>';
       subBody = vA.judge
-        ? '<p class="alt-sub">' + priceTag(vA, '¥', vA.jpPre, 'jp') + ' / ' + priceTag(vA, '₩', vA.kr, 'kr') + ' 기준 · 리펀드 조건(같은 매장·같은 날 세전 ¥5,000 이상 · 미개봉) 충족 시 손익분기 일본 세전가 ¥' + fmt(vA.breakeven) + ' 이하이면 일본 구매 유리</p>' +
-          '<div class="alt-receipt">현재 ' + priceTag(vA, '¥', vA.jpPre, 'jp') + ' → 일본 실부담 ₩' + fmt(vA.jpEffKrw) + exBadge(vA) + ' (' + esc(vA.taxStatusLabel) + ') · 한국가 ' + priceTag(vA, '₩', vA.kr, 'kr') + ' 대비 ' + cmpHtml(vA) + ' → <strong>' + esc(vA.title) + '</strong></div>'
+        ? '<p class="alt-sub">' + pw(vA) + ' ¥' + fmt(vA.jpPre) + ' / ₩' + fmt(vA.kr) + ' 기준 · 리펀드 조건(같은 매장·같은 날 세전 ¥5,000 이상 · 미개봉) 충족 시 손익분기 일본 세전가 ¥' + fmt(vA.breakeven) + ' 이하이면 일본 구매 유리</p>' +
+          '<div class="alt-receipt">현재 ¥' + fmt(vA.jpPre) + ' → 일본 실부담 ₩' + fmt(vA.jpEffKrw) + ' (' + esc(vA.taxStatusLabel) + ') · 한국가 ₩' + fmt(vA.kr) + ' 대비 ' + cmpHtml(vA) + ' → <strong>' + esc(vA.title) + '</strong></div>'
         : '<p class="alt-sub">JA ' + (jo.rank || '') + '위 · JA TOP10 관측 · KO TOP10 미관측(한국 AI TOP10엔 없음) — ' + pendingTxt(vA, subName) + '</p>' +
           '<div class="alt-receipt">' + (vA.bagInvalid ? '같은 매장 합계 확인 필요' : '가격 입력 후 판정') + '</div>';
     }
@@ -961,9 +1196,9 @@ var STATUS_UI = (function () {
   // v4: 미입력 상태면 캐리어 담기 버튼을 비활성화하고 '가격 입력 후 담기'로 안내
   // v4.1: 합계 모순(bagInvalid)도 담기를 보류하고, 모바일 좌측 버튼은 '담기 대기' 2줄로 정리한다.
   function updateCartButtons(v) {
-    var ok = !!(v && v.judge);
+    var ok = !!(CATALOG && v && v.judge);
     var bad = !!(v && v.bagInvalid);
-    var offFull = bad ? '합계 확인 후 담기' : '가격 입력 후 담기';
+    var offFull = bad ? '합계 확인 후 담기' : v && v.jpPre && !v.kr ? '한국가 입력 후 담기' : '가격 입력 후 담기';
     var sb = $('stampCartBtn');
     if (sb) { sb.disabled = !ok; sb.setAttribute('aria-disabled', ok ? 'false' : 'true'); sb.textContent = ok ? '캐리어에 담기' : offFull; }
     var cb = $('cartAddBtn');
@@ -1035,7 +1270,7 @@ var STATUS_UI = (function () {
       lines.push('환율: 100 JPY = ' + Number($('fxRate').value).toLocaleString('ko-KR', { maximumFractionDigits: 2 }) + '원 (ECB ' + fxDate + ' 기준 · 직접 조정값)');
     }
     lines.push('데이터: GenRank.com API v2 응답 스냅샷 (' + editionText().koShort + ' / ' + editionText().jaShort + ') · JP 2026-11-01 리펀드제 · KR 관세청고시 제2026-16호');
-    lines.push('※ ' + (r.judge ? priceSourceText(r) : '가격을 입력하면 판정합니다') + ' · AI 모델 추천 순위이며 판매량·품질 순위가 아닙니다 · 데이터 출처: GenRank.com');
+    lines.push('※ ' + (r.judge ? (r.isExample ? '예시 가격은 시뮬레이션입니다' : '입력 가격은 사용자 입력값입니다') : '가격을 입력하면 판정합니다') + ' · AI 모델 추천 순위이며 판매량·품질 순위가 아닙니다 · 데이터 출처: GenRank.com');
     lines.push('※ 단순 추정치, 실제 매장가·환율·환급 수수료·세관 판정에 따라 달라집니다.');
     lines.push(buildShareUrl());
     return lines.join('\n');
@@ -1045,11 +1280,10 @@ var STATUS_UI = (function () {
   function applyPreset(i) {
     var p = PRESETS[i];
     if (!p) return;
-    setHandoffNote(null);
     presetLabel = p.name;
     var mode = p.mode === 'after' ? 'after' : 'before';
     priceByMode = { before: emptyPriceState(), after: emptyPriceState() };
-    priceByMode[mode] = { jp: p.jp, kr: p.kr, jpIsExample: true, krIsExample: true };
+    priceByMode[mode] = { jp: p.jp, kr: p.kr, isExample: true };
     reversalMode = mode;
     $('bagTotal').value = p.bag;
     $('tripUsd').value = p.usd;
@@ -1064,7 +1298,37 @@ var STATUS_UI = (function () {
     calc();
   }
 
+  // Remember which item and market opened a store, but never import prices.
+  function initStoreReturn() {
+    var pendingLookup = null;
+    function resume() {
+      if (!pendingLookup || document.hidden) return;
+      var task = pendingLookup; pendingLookup = null;
+      if (task.category !== selectedCatKey || task.mode !== reversalMode) return;
+      if (task.alt) $('reversalBtn').click();
+      focusPrice(task.field);
+    }
+    document.addEventListener('click', function (ev) {
+      var a = ev.target.closest('a[href]');
+      if (!a || ev.defaultPrevented) return;
+      var alt = a.id === 'altSearch';
+      if (!alt && !a.closest('#stampActions, #naBody .na-group:nth-child(-n+2)')) return;
+      var korea = /saNaver|saCoupang/.test(a.id) || a.closest('#naBody .na-group:nth-child(2)');
+      pendingLookup = { category:selectedCatKey, mode:reversalMode, alt:alt, field:korea?'krPrice':'jpPrice' };
+    });
+    window.addEventListener('focus', resume);
+    document.addEventListener('visibilitychange', resume);
+    window.addEventListener('pageshow', resume);
+  }
+  function focusPrice(id) {
+    var field = $(id);
+    field.focus({preventScroll:true});
+    field.scrollIntoView({block:'center'});
+    field.classList.add('resume-price');
+    setTimeout(function () { field.classList.remove('resume-price'); }, 2800);
+  }
   function initCalculator() {
+    initStoreReturn();
     $('tax10').addEventListener('click', function () { setTax(0.10); calc(); });
     $('tax8').addEventListener('click', function () { setTax(0.08); calc(); });
     $('open0').addEventListener('click', function () { setOpen(false); calc(); });
@@ -1075,8 +1339,7 @@ var STATUS_UI = (function () {
         var st = priceByMode[reversalMode] || (priceByMode[reversalMode] = emptyPriceState());
         st.jp = readInputVal('jpPrice');
         st.kr = readInputVal('krPrice');
-        // v5.2: 사용자가 수정한 필드의 예시 상태만 해제한다(반대쪽 예시값·배지는 그대로).
-        if (id === 'krPrice') st.krIsExample = false; else st.jpIsExample = false;
+        st.isExample = false;
         presetLabel = '직접 입력';
         calc();
       });
@@ -1103,10 +1366,11 @@ var STATUS_UI = (function () {
         reversalMode = reversalMode === 'after' ? 'before' : 'after';
         writePriceInputs(reversalMode);
         var v = calc();
+        focusPrice('jpPrice');
         if ($('shareFold') && $('shareFold').open && $('receiptPreview')) $('receiptPreview').textContent = receiptText();
-        toast(reversalMode === 'after'
-          ? (v.priced ? '일본 AI TOP10 관측 대체 후보로 바꿨습니다 — 가격을 바꾸거나 다시 눌러 원래 후보로 복귀' : '일본 AI TOP10 관측 대체 후보로 바꿨습니다 — 일본·한국 가격을 입력하면 판정합니다')
-          : '원래 후보(한국 AI 1위)로 되돌렸습니다');
+        // The focused price field and named product already confirm the switch.
+        // Avoid a transient message covering the comparison on small screens.
+        if ($('toast')) $('toast').classList.remove('show');
       });
     }
     if ($('shareFold')) {
@@ -1148,9 +1412,10 @@ var STATUS_UI = (function () {
   function restoreFromUrl() {
     var sp = null;
     try { sp = new URLSearchParams(location.search); } catch (e) { sp = null; }
-    initPriceState(); // 기본 예시(베이스 메이크업 ¥2,700 / ₩21,900)는 BEFORE 예시 가격으로만 초기화
+    initPriceState(); // 기본 예시(베이스 메이크업 ¥2,700 / ₩24,000)는 BEFORE 예시 가격으로만 초기화
     if (!sp) { writePriceInputs(reversalMode); return; }
-    if (sp.has('cat')) { var ck = sp.get('cat'); if (getCat(ck)) { selectedCatKey = ck; if ($('catSelect')) $('catSelect').value = ck; } }
+    if (sp.has('cat')) { var ck = sp.get('cat'); if (getCat(ck) || (!CATALOG && /^products-[a-z0-9-]+$/.test(ck))) { selectedCatKey = ck; if ($('catSelect')) $('catSelect').value = ck; } }
+    if (CATALOG && !getCat(selectedCatKey)) { selectedCatKey = DEFAULT_CAT_KEY; priceByMode = {before:emptyPriceState(),after:emptyPriceState()}; writePriceInputs('before'); warnData('공유한 품목을 찾을 수 없습니다. 품목과 가격을 확인하세요.'); return; }
     if (sp.has('rev')) reversalMode = sp.get('rev') === 'after' ? 'after' : 'before';
     // v4: 기본 카테고리가 아닌 공유 URL 이면 기본 예시 가격은 그 카테고리 상품의 가격이 아니므로 비운다.
     if (selectedCatKey !== DEFAULT_CAT_KEY) {
@@ -1160,8 +1425,10 @@ var STATUS_UI = (function () {
       writePriceInputs(reversalMode);
       return;
     }
-    if (sp.has('jp')) $('jpPrice').value = Number(sp.get('jp')) || '';
-    if (sp.has('kr')) $('krPrice').value = Number(sp.get('kr')) || '';
+    if (sp.has('jp') || sp.has('kr')) {
+      $('jpPrice').value = priceNumber(sp.get('jp')) || '';
+      $('krPrice').value = priceNumber(sp.get('kr')) || '';
+    }
     if (sp.has('bag')) $('bagTotal').value = Number(sp.get('bag')) || 0;
     if (sp.has('usd')) $('tripUsd').value = Number(sp.get('usd')) || 0;
     if (sp.has('tax')) setTax(sp.get('tax') === '8' ? 0.08 : 0.10);
@@ -1171,7 +1438,7 @@ var STATUS_UI = (function () {
       if (isFinite(v) && v > 0) $('fxRate').value = v;
     }
     if (sp.has('jp') || sp.has('kr')) {
-      priceByMode[reversalMode] = { jp: readInputVal('jpPrice'), kr: readInputVal('krPrice'), jpIsExample: false, krIsExample: false };
+      priceByMode[reversalMode] = { jp: readInputVal('jpPrice'), kr: readInputVal('krPrice'), isExample: sp.get('example') === '1' };
     }
     writePriceInputs(reversalMode);
     presetLabel = '공유 링크에서 복원 · 직접 입력';
@@ -1200,7 +1467,15 @@ var STATUS_UI = (function () {
     var listEl = $('quickPickList');
     if (!listEl) return;
     var ms = quickMatches(q || '');
-    if (!q || !q.trim() || !ms.length) { listEl.hidden = true; listEl.innerHTML = ''; return; }
+    if (q && q.trim() && !ms.length) {
+      listEl.innerHTML = '<div role="status" style="padding:10px">일치하는 품목이 없습니다. <button type="button" class="quick-reset">검색어 지우기</button></div>';
+      listEl.hidden = false;
+      listEl.querySelector('button').onclick = function () {
+        $('quickPick').value = ''; listEl.hidden = true; $('quickPick').focus();
+      };
+      return;
+    }
+    if (!q || !q.trim()) { listEl.hidden = true; listEl.innerHTML = ''; return; }
     listEl.innerHTML = ms.map(function (it) {
       var a = getAnalysis(it.key);
       var sub = a ? ('JA 1위 ' + a.ja1.name + ' · KO 1위 ' + a.ko1.name) : '';
@@ -1222,9 +1497,6 @@ var STATUS_UI = (function () {
     }
     // v4: 카테고리 전환 시마다 후보별 가격을 초기화한다 — 다른 상품의 가격을 끌고 오지 않는다.
     priceByMode = { before: emptyPriceState(), after: emptyPriceState() };
-    // v5.1: 같은 매장 합계(bag)도 섞이지 않게 빈 값으로 초기화 — 이전 상품의 합계(예: ¥10,000)가 이월되지 않는다.
-    if ($('bagTotal')) $('bagTotal').value = '';
-    setHandoffNote(null);
     reversalMode = matchJaOnlyBrand(typed, getAnalysis(key)) ? 'after' : 'before';
     presetLabel = '선택: ' + cat.name_ko;
     if ($('quickPick')) $('quickPick').value = cat.name_ko;
@@ -1325,7 +1597,7 @@ var STATUS_UI = (function () {
       else if (x.previous_rank > x.rank) chg = '<span class="chg up">▲' + (x.previous_rank - x.rank) + '</span>';
       else if (x.previous_rank < x.rank) chg = '<span class="chg down">▼' + (x.rank - x.previous_rank) + '</span>';
     }
-    return '<li><span class="rk">' + (x.rank || '') + '</span><span class="nm">' + nmHtml + chg + '</span><span class="sc">' + (x.score != null ? Number(x.score).toFixed(1) : '') + '</span></li>';
+    return '<li><span class="rk">' + (x.rank || '') + '</span><span class="nm">' + nmHtml + chg + '</span></li>';
   }
 
   function badgeHtml(it) {
@@ -1447,7 +1719,7 @@ var STATUS_UI = (function () {
   }
 
   function resetAllFilters() {
-    state.q = ''; state.group = '전체'; state.onlySignal = false; state.onlyTax8 = false; state.onlyTop10 = false; state.shown = 24;
+    DEBUG_EMPTY = false; state.q = ''; state.group = '전체'; state.onlySignal = false; state.onlyTax8 = false; state.onlyTop10 = false; state.shown = 24;
     if ($('searchInput')) $('searchInput').value = '';
     if (CATALOG) rerender();
   }
@@ -1500,11 +1772,62 @@ var STATUS_UI = (function () {
   }
 
   /* ================= cart / checklist / ics ================= */
+  // Keep unsaved edits in this tab. Never overwrite an unreadable snapshot.
+  var pending = new Map(), unread = new Set();
+  function storageNotice() {
+    var box = $('saveWarning'), failed = pending.size || unread.size;
+    box.hidden = !failed;
+    box.querySelector('span').textContent = unread.size ?
+      '기존 저장 내용을 읽을 수 없습니다. 원본은 유지되며 변경은 현재 탭에서만 보입니다.' :
+      '저장하지 못했습니다. 현재 탭을 닫거나 새로고침하면 변경이 사라질 수 있습니다.';
+    var boxes = document.querySelectorAll('#refundChecklist input[type="checkbox"]');
+    if ($('checkProgress')) $('checkProgress').textContent = '체크리스트 ' +
+      document.querySelectorAll('#refundChecklist input:checked').length + ' / ' + boxes.length + ' 확인';
+    $('saveLabel').textContent = failed ? '저장 상태 확인 필요' : '이 브라우저에 저장';
+    if ($('checkProgress')) $('checkProgress').textContent = $('checkProgress').textContent.split(' · ')[0] +
+      (failed ? ' · 저장 상태 확인 필요' : ' · 이 브라우저에 저장');
+  }
+  function readValue(key) {
+    var raw = localStorage.getItem(key);
+    if (raw === null) return null;
+    var val = JSON.parse(raw);
+    if (key === CART_KEY ? !Array.isArray(val) || !val.every(function (x) {
+      return x && typeof x.id === 'string' && typeof x.key === 'string' && Number(x.jp)>0 && Number(x.kr)>0;
+    }) : !val || typeof val !== 'object' || Array.isArray(val)) throw Error('invalid snapshot');
+    return val;
+  }
   function loadStore(key, fb) {
-    try { var raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fb; } catch (e) { return fb; }
+    try { return readValue(key) || fb; }
+    catch (e) { unread.add(key); storageNotice(); return fb; }
   }
   function saveStore(key, val) {
-    try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) { /* storage unavailable */ }
+    pending.set(key, val);
+    if (!unread.has(key)) {
+      try { localStorage.setItem(key, JSON.stringify(val)); pending.delete(key); }
+      catch (e) { /* retry keeps the latest value per key */ }
+    }
+    storageNotice();
+    return !pending.has(key);
+  }
+  function retryStorage() {
+    unread.forEach(function (key) {
+      try {
+        var old = readValue(key);
+        if (old && pending.has(key) && key !== SEEN_KEY) {
+          if (!window.confirm('기존 저장 내용이 있습니다. 해당 목록을 현재 탭의 변경 내용으로 교체할까요?')) return;
+        }
+        unread.delete(key);
+        if (old && !pending.has(key)) {
+          if (key === CART_KEY) { cart = old.map(cartRecalc); renderCart(); }
+          if (key === CHK_KEY) document.querySelectorAll('#refundChecklist input').forEach(function (b) {
+            b.checked = !!old[b.dataset.chk];
+          });
+        }
+      } catch (e) { /* keep snapshot untouched */ }
+    });
+    pending.forEach(function (val, key) { saveStore(key, val); });
+    storageNotice();
+    if (!unread.size && !pending.size) toast('브라우저 저장을 다시 사용할 수 있습니다');
   }
   function cartTotalUsd() {
     var s = 0;
@@ -1517,7 +1840,7 @@ var STATUS_UI = (function () {
     it.jpEffKrw = jpEffYen * (Number(it.fx) || 8.2416);
     it.diff = (Number(it.kr) || 0) - it.jpEffKrw;
     it.usdValue = Math.round(it.jpEffKrw / USD_KRW * 100) / 100;
-    it.verdict = it.diff > 300 ? ('일본 구매 유리 (+₩' + fmt(it.diff) + ')') : (Math.abs(it.diff) < 300 ? ('가격 거의 동일 (±₩' + fmt(Math.abs(it.diff)) + ')') : ('한국 구매 유리 (+₩' + fmt(Math.abs(it.diff)) + ')'));
+    it.verdict = it.diff >= 300 ? ('일본 구매 유리 (+₩' + fmt(it.diff) + ')') : (Math.abs(it.diff) < 300 ? ('가격 거의 동일 (±₩' + fmt(Math.abs(it.diff)) + ')') : ('한국 구매 유리 (+₩' + fmt(Math.abs(it.diff)) + ')'));
     return it;
   }
   function cartBadgeHtml(it) {
@@ -1592,9 +1915,9 @@ var STATUS_UI = (function () {
       base: { ko: k ? k.ko.edition : '', ja: k ? k.ja.edition : '', ko1Name: a ? a.ko1.name : '', ja1Name: a ? a.ja1.name : '', jaOnlyName: a && a.jaOnly ? a.jaOnly.name : null }
     };
     cart.push(item);
-    saveStore(CART_KEY, cart);
+    var persisted = saveStore(CART_KEY, cart);
     renderCart();
-    toast('캐리어에 저장 — 누적 $' + fmt(cartTotalUsd()) + ' / $800');
+    toast((persisted ? '캐리어에 저장 — 누적 $' : '현재 탭에만 담김 — 누적 $') + fmt(cartTotalUsd()) + ' / $800');
   }
   function initCartUI() {
     cart = loadStore(CART_KEY, []);
@@ -1657,13 +1980,14 @@ var STATUS_UI = (function () {
     var saved = loadStore(CHK_KEY, {});
     var boxes = document.querySelectorAll('#refundChecklist input[type="checkbox"]');
     if (!boxes.length) return;
-    function paint() {
+    function paint(event) {
       var s = {};
       for (var i = 0; i < boxes.length; i++) s[boxes[i].getAttribute('data-chk')] = !!boxes[i].checked;
-      saveStore(CHK_KEY, s);
+      if (event) saveStore(CHK_KEY, s);
       var n = 0;
       for (var j = 0; j < boxes.length; j++) if (boxes[j].checked) n++;
-      if ($('checkProgress')) $('checkProgress').textContent = '체크리스트 ' + n + ' / ' + boxes.length + ' 확인 · localStorage 저장';
+      if ($('checkProgress')) $('checkProgress').textContent = '체크리스트 ' + n + ' / ' + boxes.length + ' 확인';
+      storageNotice();
     }
     for (var i = 0; i < boxes.length; i++) {
       boxes[i].checked = !!saved[boxes[i].getAttribute('data-chk')];
@@ -1792,93 +2116,43 @@ var STATUS_UI = (function () {
     window.addEventListener('scroll', function () { if (tourOpen) tourLayout(); }, true);
   }
 
-  var pendingCalc = null;
-  function normCard(s) { return String(s == null ? '' : s).toLowerCase().replace(/\s+/g, ' ').trim(); }
-  /* v5.1: 카드 → 계산기 인계. 선택한 카드의 브랜드·상품이 이 카테고리 계산기의
-     BEFORE(한국 AI 1위) 또는 AFTER(일본 AI TOP10 단독 후보) 후보와 같은지 판정한다. */
-  function matchCardToCandidate(detail, a) {
-    if (!a) return { mode: null, exact: false };
-    var ko1 = a.ko1 || {}, jo = a.jaOnly || {}, ja1 = a.ja1 || {};
-    var name = normCard(detail && detail.name), brand = normCard(detail && detail.brand), bko = normCard(detail && detail.brandKo);
-    var koName = normCard(ko1.name), joName = normCard(jo.name), jaName = normCard(ja1.name);
-    if (name && koName && name === koName) return { mode: 'before', exact: true };
-    if (name && joName && name === joName) return { mode: 'after', exact: true };
-    if (name && jaName && name === jaName) return { mode: 'after', exact: true };
-    if (joName && jaOnlyUsable(a)) {
-      var keys = (jo.keys || []).map(function (k) { return String(k || '').toLowerCase(); });
-      var qs = [brand, bko, name];
-      for (var i = 0; i < qs.length; i++) {
-        var q = qs[i]; if (!q) continue;
-        for (var j = 0; j < keys.length; j++) if (keys[j] && q.indexOf(keys[j]) !== -1) return { mode: 'after', exact: false };
-        if (q.length >= 2 && joName.indexOf(q) !== -1) return { mode: 'after', exact: false };
-      }
-    }
-    if (koName) {
-      var bs = [brand, bko];
-      for (var b = 0; b < bs.length; b++) {
-        var qq = bs[b];
-        if (qq && qq.length >= 2 && (koName.indexOf(qq) !== -1 || qq.indexOf(koName) !== -1)) return { mode: 'before', exact: false };
-      }
-    }
-    if (detail && detail.mode === 'after' && jaOnlyUsable(a)) return { mode: 'after', exact: !!detail.exact };
-    if (detail && detail.mode === 'before') return { mode: 'before', exact: !!detail.exact };
-    return { mode: null, exact: false };
-  }
-  function applyOpenCalc(detail) {
-    if (typeof detail === 'string') detail = { key: detail };
-    detail = detail || {};
-    var key = detail.key;
-    if (key && CATALOG && getCat(key)) {
-      if ($('quickPick')) $('quickPick').value = '';
-      selectCategory(key); // 후보 가격·같은 매장 합계 초기화
-      pendingCalc = null;
-      var cat = getCat(key), a = getAnalysis(key);
-      if ((detail.name || detail.brand) && cat) {
-        var m = matchCardToCandidate(detail, a);
-        var selLabel = detail.name || detail.brand || detail.label || cat.name_ko;
-        reversalMode = m.mode || 'before';
-        writePriceInputs(reversalMode);
-        presetLabel = '선택: ' + cat.name_ko + (detail.brand ? ' · ' + detail.brand : '');
-        var candName = currentCandidate(a, reversalMode).name || '';
-        if (m.mode === 'after') {
-          setHandoffNote('선택한 항목: ' + selLabel + (m.exact ? '' : ' (브랜드 매칭)') + ' → AFTER 후보 「' + candName + '」 기준으로 전환 · 가격 직접 입력', 'match');
-        } else if (m.mode === 'before') {
-          setHandoffNote('선택한 항목: ' + selLabel + (m.exact ? '' : ' (브랜드 매칭 · 다른 SKU일 수 있음)') + ' → BEFORE 후보 「' + candName + '」 기준으로 전환 · 가격 직접 입력', 'match');
-        } else {
-          var altName = jaOnlyUsable(a) ? (' / ' + ((a.jaOnly || {}).name || '')) : '';
-          setHandoffNote('선택한 항목: ' + selLabel + ' → 아래는 해당 카테고리 대표 비교(' + ((a && a.ko1 && a.ko1.name) || cat.name_ko) + altName + ', 다른 상품일 수 있음) · 가격 직접 입력', 'compare');
-        }
-        calc();
-      }
-    } else if (key) {
-      pendingCalc = detail;
-    }
-  }
-  try {
-    window.addEventListener('yj:open-calc', function (ev) {
-      var d = (ev && ev.detail) || {};
-      if (d && (d.key || typeof d === 'string')) applyOpenCalc(d);
-    });
-  } catch (e0) {}
-
   function ensureCalculator() {
     if (calcInited) return;
     calcInited = true;
     initPriceState();
-    initCalculator();
     initCategorySelect();
     initQuickPick();
+    $('saveRetry').addEventListener('click', retryStorage);
+    $('dataRetry').addEventListener('click', retryData);
     initCartUI();
     initChecklist();
     initIcsUI();
     initTour();
     if ($('quickPick') && getCat(selectedCatKey)) $('quickPick').value = getCat(selectedCatKey).name_ko;
     STATUS_UI.bind();
-    STATUS_UI.onRetry(function () { location.reload(); });
+    STATUS_UI.onRetry(retryData);
     STATUS_UI.onReset(resetAllFilters);
   }
 
+  function retryData() {
+    if (pending.size && !window.confirm('저장되지 않은 변경이 사라집니다. 그래도 다시 불러올까요?')) return;
+    var url = new URL(location.href);
+    url.searchParams.delete('debug_state');
+    
+    if ($('fxFallbackNote') && !$('fxFallbackNote').hidden) url.searchParams.delete('fx');
+    location.replace(url.href);
+  }
+  function warnData(message) {
+    $('dataWarning').hidden = false;
+    $('dataWarning').querySelector('span').textContent = message;
+  }
+  function validRate(fx) {
+    return fx && [fx.jpy_to_krw, fx.usd_to_krw].every(function (x) {
+      return Number.isFinite(x) && x > 0;
+    });
+  }
   function onFetchError(err) {
+    warnData('상품 데이터를 불러오지 못했습니다. 가격은 직접 계산할 수 있습니다.');
     var msg = (err && err.name === 'AbortError') ? '15초 타임아웃 — 응답이 없어 요청을 중단했습니다' : (err && err.message ? err.message : String(err));
     if (String(msg).toLowerCase().indexOf('abort') !== -1) msg = '15초 타임아웃 — 응답이 없어 요청을 중단했습니다';
     STATUS_UI.showError(msg + ' · 요청: ./data/catalog.json');
@@ -1899,6 +2173,10 @@ var STATUS_UI = (function () {
   }
 
   function boot() {
+    // Calculate immediately during a slow request, preserving edits through URL restore.
+    initPriceState();
+    restoreFromUrl();
+    initCalculator();
     STATUS_UI.setState('loading');
     var sp = null;
     try { sp = new URLSearchParams(location.search); } catch (e) { sp = null; }
@@ -1924,11 +2202,20 @@ var STATUS_UI = (function () {
         if (timer) clearTimeout(timer);
         if (slow) clearTimeout(slow);
         var data = arr[0], ins = arr[1], fxRes = arr[2];
-        if (!data || !data.categories) throw new Error('catalog.json 형식 오류');
+        if (!data || !data.meta || !data.meta.counts || !Array.isArray(data.groups) ||
+            !Array.isArray(data.categories) || !data.categories.length ||
+            !data.categories.every(function (c) { return c && c.key && c.name_ko && c.ko && c.ja; }))
+          throw new Error('카테고리가 비었거나 데이터 형식이 올바르지 않습니다');
+        if (!validRate(data.fx)) data.fx = null;
         CATALOG = data;
-        try { window.YJ_CATALOG = data; } catch (e0) {}
-        INSIGHTS = (ins && ins.categories) ? ins : null;
-        try { window.YJ_INSIGHTS = INSIGHTS; } catch (e0b) {}
+        INSIGHTS = ins && ins.meta && ins.meta.ko && ins.meta.ja && ins.categories &&
+          data.categories.every(function (c) {
+            var a = ins.categories[c.key]; return a && a.ko1 && a.ja1;
+          }) ? ins : null;
+        var warnings = [];
+        if (!INSIGHTS) warnings.push('추천 근거를 불러올 수 없어 상품별 비교와 구매처 링크를 잠시 숨겼습니다.');
+        if (!validRate(fxRes.fx)) { fxRes.fx = null; warnings.push('환율 파일 오류로 내장 환율을 사용합니다.'); }
+        if (warnings.length) warnData(warnings.join(' '));
         if (fxRes && fxRes.fx) {
           applyFxValues(fxRes.fx, null);
         } else {
@@ -1942,7 +2229,6 @@ var STATUS_UI = (function () {
         ensureCalculator();
         initCatalog();
         calc();
-        if (pendingCalc) applyOpenCalc(pendingCalc);
         var ed = data.meta.editions || {};
         STATUS_UI.setState('ready', '157개 카테고리 로드 완료 · ko ' + (ed.ko && ed.ko.week_start) + ' 주간 v' + (ed.ko && ed.ko.methodology_version) + ' / ja ' + (ed.ja && ed.ja.week_start) + ' 월간 v' + (ed.ja && ed.ja.methodology_version) + (INSIGHTS ? '' : ' · insights.json 없음 — 첫 HTML 값 유지'));
         if (DEBUG_EMPTY) {
@@ -1962,583 +2248,4 @@ var STATUS_UI = (function () {
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
-})();
-
-/* ============================================================================
- * v5 controller — 발견 / 변화·관심 / 계산기·환급 탭, 한국 브랜드 스포트라이트 필터,
- * localStorage 관심 목록(계정·서버 저장 없음), KO 4주 변동·타임라인.
- * - 모든 localStorage 접근은 try/catch: 저장소 차단·손상 JSON에도 화면은 계속 동작.
- * - 같은 회차 재방문(lastSeenKoWeek === 현재 KO 회차)이면 신규 배지 0.
- * - 4주 관측: null(미관측)을 11위/0점으로 치환하지 않음. 순위 차는 양쪽 회차 모두 있을 때만.
- * ========================================================================== */
-(function () {
-  'use strict';
-  var WATCH_KEY = 'yj_watch_v5';
-  var SEEN_KEY = 'yj_seen_ko_week_v5';
-  var TABS = ['discover', 'changes', 'calc'];
-  var SPOT_FILTERS = ['all', 'unobserved', 'top1'];
-  var GENRANK = 'https://www.genrank.com';
-
-  var KR = null, HIST = null;
-  var MOVES = [];
-  var WEEKS = [];
-  var koWeek = null, koVer = null, koWeekCode = null;
-  var BRAND_KO = {};
-  var spotFilter = 'all';
-  var chgFilter = 'all';
-  var chgShown = 24;
-  var storageOk = true;
-  var watchCache = null;
-  var lastSeenBefore = null;
-  var tlKey = null;
-  var exampleBest = null;
-
-  function $(id) { return document.getElementById(id); }
-  function esc(s) {
-    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
-      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
-    });
-  }
-  function lsGet(k) {
-    try { return window.localStorage.getItem(k); } catch (e) { storageOk = false; return null; }
-  }
-  function lsSet(k, v) {
-    try { window.localStorage.setItem(k, v); return true; } catch (e) { storageOk = false; return false; }
-  }
-  function readWatch() {
-    var raw = lsGet(WATCH_KEY);
-    var arr = [];
-    if (raw) {
-      try { arr = JSON.parse(raw); } catch (e) { arr = []; lsSet(WATCH_KEY, '[]'); }
-    } else if (watchCache) {
-      arr = watchCache.slice();
-    }
-    if (!Array.isArray(arr)) arr = [];
-    arr = arr.filter(function (x) { return x && typeof x.id === 'string' && x.id && x.kind; });
-    watchCache = arr.slice();
-    return arr;
-  }
-  function writeWatch(list) {
-    watchCache = list.slice();
-    return lsSet(WATCH_KEY, JSON.stringify(list));
-  }
-  function findWatchIdx(list, id) {
-    for (var i = 0; i < list.length; i++) if (list[i].id === id) return i;
-    return -1;
-  }
-
-  /* ---------------- URL / tabs ---------------- */
-  function queryParams() {
-    try { return new URLSearchParams(location.search || ''); } catch (e) { return null; }
-  }
-  function tabFromUrl() {
-    var h = String(location.hash || '').replace(/^#/, '');
-    var p = queryParams();
-    var qtab = p && p.get ? p.get('tab') : null;
-    if (TABS.indexOf(h) !== -1) return h;
-    if (h === 'receiptCard' || h === 'stampBox' || h === 'cartSection' || h === 'icsBox' || h === 'shareFold' || h === 'detailsResearch' || h === 'detailsData' || h === 'detailsInsights' || h === 'detailsCatalog' || h === 'detailsDirectory' || h === 'quickPick' || h === 'revisitBar') return 'calc';
-    if (qtab && TABS.indexOf(qtab) !== -1) return qtab;
-    return 'discover';
-  }
-  function spotFromUrl() {
-    var p = queryParams();
-    var s = p && p.get ? p.get('spot') : null;
-    return SPOT_FILTERS.indexOf(s) === -1 ? 'all' : s;
-  }
-  function setUrl(opts) {
-    opts = opts || {};
-    try {
-      var p = new URLSearchParams(location.search || '');
-      if (opts.spot !== undefined) {
-        if (opts.spot === 'all') p.delete('spot'); else p.set('spot', opts.spot);
-      }
-      var q = p.toString();
-      var h = opts.hash !== undefined ? (opts.hash ? '#' + opts.hash : '') : (location.hash || '');
-      var target = location.pathname + (q ? '?' + q : '') + h;
-      if (opts.push) history.pushState({ yj: 1 }, '', target);
-      else history.replaceState({ yj: 1 }, '', target);
-    } catch (e) { /* history unavailable */ }
-  }
-  function showTab(name, opts) {
-    opts = opts || {};
-    if (TABS.indexOf(name) === -1) name = 'discover';
-    for (var i = 0; i < TABS.length; i++) {
-      var t = TABS[i], on = t === name;
-      var btn = $('tab-' + t), panel = $('panel-' + t);
-      if (btn) { btn.setAttribute('aria-selected', on ? 'true' : 'false'); btn.tabIndex = on ? 0 : -1; }
-      if (panel) panel.hidden = !on;
-    }
-    if (opts.push || opts.replace) {
-      setUrl({ hash: name === 'discover' ? '' : name, push: !!opts.push });
-    }
-    if (name === 'changes') renderChgList();
-    if (opts.scroll) {
-      try { window.scrollTo({ top: 0, behavior: 'auto' }); } catch (e2) { window.scrollTo(0, 0); }
-    }
-  }
-  function syncFromUrl() {
-    showTab(tabFromUrl());
-    applySpotFilter(spotFromUrl(), { url: false });
-  }
-
-  /* ---------------- spotlight filters ---------------- */
-  function applySpotFilter(name, opts) {
-    opts = opts || {};
-    if (SPOT_FILTERS.indexOf(name) === -1) name = 'all';
-    spotFilter = name;
-    var cards = document.querySelectorAll('#spotGrid .spot-card');
-    var shown = 0;
-    for (var i = 0; i < cards.length; i++) {
-      var c = cards[i];
-      var ok = name === 'all'
-        || (name === 'unobserved' && c.getAttribute('data-unobserved') === '1')
-        || (name === 'top1' && c.getAttribute('data-top1') === '1');
-      c.hidden = !ok;
-      if (ok) shown++;
-    }
-    var btns = document.querySelectorAll('[data-spot-filter]');
-    for (var j = 0; j < btns.length; j++) {
-      var on = btns[j].getAttribute('data-spot-filter') === name;
-      btns[j].classList.toggle('is-active', on);
-      btns[j].setAttribute('aria-pressed', on ? 'true' : 'false');
-    }
-    var cnt = $('spotCount'); if (cnt) cnt.textContent = shown + '행 표시';
-    var empty = $('spotEmpty'); if (empty) empty.hidden = shown !== 0;
-    if (opts.url !== false) setUrl({ spot: name });
-  }
-
-  /* ---------------- watchlist ---------------- */
-  function brandKoOf(brand) { return BRAND_KO[brand] || ''; }
-  function nameMatchesBrand(name, w) {
-    var n = String(name || '').toLowerCase();
-    var cands = [w.brand, w.brandKo || brandKoOf(w.brand)];
-    for (var i = 0; i < cands.length; i++) {
-      var t = String(cands[i] || '').toLowerCase().trim();
-      if (t && n.indexOf(t) !== -1) return true;
-    }
-    return false;
-  }
-  function hasChange(w) {
-    var i;
-    if (w.kind === 'cat') {
-      for (i = 0; i < MOVES.length; i++) if (MOVES[i].key === w.key) return true;
-      return false;
-    }
-    if (w.kind === 'brand') {
-      for (i = 0; i < MOVES.length; i++) if (MOVES[i].key === w.key && nameMatchesBrand(MOVES[i].name, w)) return true;
-      return false;
-    }
-    if (w.kind === 'entity') {
-      for (i = 0; i < MOVES.length; i++) if (MOVES[i].key === w.key && MOVES[i].name === w.name) return true;
-      return false;
-    }
-    return false;
-  }
-  function watchMatchMove(wl, m) {
-    for (var i = 0; i < wl.length; i++) {
-      var w = wl[i];
-      if (w.kind === 'cat' && w.key === m.key) return true;
-      if (w.kind === 'brand' && w.key === m.key && nameMatchesBrand(m.name, w)) return true;
-      if (w.kind === 'entity' && w.key === m.key && w.name === m.name) return true;
-    }
-    return false;
-  }
-  function refreshWatchUI() {
-    var list = readWatch();
-    var ids = {};
-    for (var i = 0; i < list.length; i++) ids[list[i].id] = 1;
-    var btns = document.querySelectorAll('.watch-btn');
-    for (var b = 0; b < btns.length; b++) {
-      var btn = btns[b];
-      var id = btn.getAttribute('data-watch-id');
-      if (!id) continue;
-      var on = !!ids[id];
-      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
-      var base = btn.getAttribute('data-label-base') || btn.textContent.replace(/^[★☆]\s*/, '');
-      btn.setAttribute('data-label-base', base);
-      btn.textContent = (on ? '★ ' : '☆ ') + base;
-    }
-    var catSet = {};
-    var changeCount = 0;
-    for (var k = 0; k < list.length; k++) {
-      if (list[k].key) catSet[list[k].key] = 1;
-      if (hasChange(list[k])) changeCount++;
-    }
-    var totalCats = (HIST && HIST.meta && HIST.meta.categories) || 157;
-    var newBadge = (koWeek && lastSeenBefore === koWeek) ? 0 : changeCount;
-    var ws = $('watchSummary');
-    if (ws) {
-      ws.textContent = '관심 항목 ' + list.length + '건 · 추적 카테고리 ' + Object.keys(catSet).length + ' / ' + totalCats + '개 카테고리 · '
-        + '이번 회차 변동 ' + changeCount + '건 · 신규 배지 ' + newBadge + '건'
-        + (storageOk ? '' : ' · 저장소 사용 불가로 이번 방문에만 유지');
-    }
-    var badge = $('tabWatchBadge');
-    if (badge) {
-      if (newBadge > 0) { badge.textContent = String(newBadge); badge.hidden = false; }
-      else { badge.hidden = true; badge.textContent = '0'; }
-    }
-    window.YJ_V5_STATE = {
-      watchCount: list.length, watchedCategories: Object.keys(catSet).length, totalCategories: totalCats,
-      roundChanges: changeCount, newBadge: newBadge, lastSeenBefore: lastSeenBefore, koWeek: koWeek, storageOk: storageOk
-    };
-  }
-  function toggleWatch(item) {
-    var list = readWatch();
-    var i = findWatchIdx(list, item.id);
-    if (i >= 0) list.splice(i, 1); else list.push(item);
-    writeWatch(list);
-    refreshWatchUI();
-    if (chgFilter === 'watch') renderChgList();
-  }
-  function watchItemFromBtn(btn) {
-    var kind = btn.getAttribute('data-watch-kind');
-    var id = btn.getAttribute('data-watch-id');
-    var key = btn.getAttribute('data-watch-key');
-    if (kind === 'brand') {
-      var brand = btn.getAttribute('data-watch-brand');
-      return { id: id, kind: 'brand', key: key, brand: brand, brandKo: brandKoOf(brand), label: btn.getAttribute('data-watch-label') || brand };
-    }
-    if (kind === 'cat') {
-      return { id: id || ('cat|' + key), kind: 'cat', key: key, label: btn.getAttribute('data-watch-label') || key };
-    }
-    return { id: id, kind: 'entity', key: key, name: btn.getAttribute('data-watch-name'), label: btn.getAttribute('data-watch-label') || btn.getAttribute('data-watch-name') };
-  }
-
-  /* ---------------- KO 4-week movements ---------------- */
-  function buildMovements(hist) {
-    var out = [];
-    var cats = (hist && hist.categories) || {};
-    var weeks = (hist && hist.meta && hist.meta.weeks) || [];
-    var nW = weeks.length;
-    Object.keys(cats).forEach(function (k) {
-      var c = cats[k];
-      (c.e || []).forEach(function (e) {
-        var r = e.r || [];
-        if (nW < 2) return;
-        var pr = r[nW - 2], nr = r[nW - 1];
-        var obs = 0;
-        for (var i = 0; i < r.length; i++) if (r[i] != null && r[i] <= 10) obs++;
-        var type = null;
-        if (nr != null && nr <= 10 && (pr == null || pr > 10)) type = 'new';
-        else if (pr != null && pr <= 10 && (nr == null || nr > 10)) type = 'exit';
-        else if (pr != null && nr != null && pr <= 10 && nr <= 10 && nr < pr) type = 'up';
-        else if (pr != null && nr != null && pr <= 10 && nr <= 10 && nr > pr) type = 'down';
-        if (!type) return;
-        // 순위 차이는 양쪽 회차 모두 관측됐을 때만 계산한다 (미관측을 0·11위로 치환하지 않음)
-        var delta = (pr != null && nr != null) ? (pr - nr) : null;
-        out.push({
-          key: k, category: c.name_ko || k, name: e.n, slug: e.s,
-          r: r, sc: e.sc || [], prev: pr, now: nr, obs: obs, type: type, delta: delta
-        });
-      });
-    });
-    var typeOrder = { 'new': 0, 'exit': 1, 'up': 2, 'down': 3 };
-    out.sort(function (a, b) {
-      if (typeOrder[a.type] !== typeOrder[b.type]) return typeOrder[a.type] - typeOrder[b.type];
-      if (a.type === 'new') return ((b.delta == null ? -1 : b.delta) - (a.delta == null ? -1 : a.delta)) || (a.now - b.now) || a.key.localeCompare(b.key) || String(a.name).localeCompare(String(b.name));
-      if (a.type === 'exit') return (a.prev - b.prev) || a.key.localeCompare(b.key) || String(a.name).localeCompare(String(b.name));
-      if (a.type === 'up') return (b.delta - a.delta) || (a.now - b.now) || a.key.localeCompare(b.key);
-      return (a.delta - b.delta) || (a.now - b.now) || a.key.localeCompare(b.key);
-    });
-    return out;
-  }
-  function fmtRank(v) { return v == null ? '미관측' : (v <= 10 ? '#' + v : 'TOP10 밖 ' + v + '위'); }
-  function entityUrl(slug) {
-    return slug ? (GENRANK + '/ko-kr/e/' + encodeURIComponent(slug)) : null;
-  }
-  function weekUrl(code, key) { return GENRANK + '/ko-kr/w/' + code + '/c/' + key; }
-  function moveRowHtml(m, watchedIds) {
-    var typeLabel = { 'new': '신규 진입', 'exit': 'TOP10 이탈', 'up': '순위 상승', 'down': '순위 하락' }[m.type];
-    var tagCls = { 'new': 'tag-new', 'exit': 'tag-exit', 'up': 'tag-up', 'down': 'tag-down' }[m.type];
-    var d = m.delta;
-    var deltaTxt = (d != null && d !== 0) ? (d > 0 ? ' <b class="delta up">▲' + d + '</b>' : ' <b class="delta down">▼' + (-d) + '</b>') : '';
-    var moveTxt = fmtRank(m.prev) + ' → ' + fmtRank(m.now) + deltaTxt;
-    var scoreTxt = (m.sc && m.sc[m.sc.length - 1] != null) ? ('점수 ' + Number(m.sc[m.sc.length - 1]).toFixed(1)) : '';
-    var cells = WEEKS.map(function (w, i) {
-      var v = m.r[i]; var cls = 'w-none', txt = '미관측';
-      if (v != null && v <= 10) { cls = 'w-in'; txt = '#' + v; }
-      else if (v != null) { cls = 'w-out'; txt = '밖 ' + v + '위'; }
-      return '<span class="w-cell" title="' + esc(String(w.week_start) + ' v' + w.methodology_version) + '">' + esc(String(w.week_start).slice(5)) + ' <span class="' + cls + '">' + esc(txt) + '</span></span>';
-    }).join('');
-    var wid = 'ent|' + m.key + '|' + m.name;
-    var watched = watchedIds && watchedIds[wid];
-    var eu = entityUrl(m.slug);
-    var links = [
-      '<a class="deep-link" href="' + esc(weekUrl(koWeekCode, m.key)) + '" target="_blank" rel="noopener noreferrer">KO w/' + esc(koWeekCode) + ' 원본 ↗</a>'
-    ];
-    if (eu) links.push('<a class="deep-link" href="' + esc(eu) + '" target="_blank" rel="noopener noreferrer">GenRank 항목 페이지 ↗</a>');
-    links.push('<a class="deep-link" href="c/' + esc(m.key) + '.html">카테고리 시트 →</a>');
-    return '<article class="chg-row' + (watched ? ' is-watched' : '') + '" data-type="' + esc(m.type) + '" data-key="' + esc(m.key) + '">'
-      + '<div class="cr-top"><span class="cr-tag ' + tagCls + '">' + esc(typeLabel) + '</span>'
-      + '<span class="cr-cat">' + esc(m.category) + '</span>'
-      + '<span class="cr-obs" title="4회 중 TOP10 안에 든 회차 수 (TOP10 밖 관측은 따로 셈)">4회 중 TOP10 ' + m.obs + '회</span></div>'
-      + '<div class="cr-main"><strong class="cr-name">' + esc(m.name) + '</strong>'
-      + '<span class="cr-move">' + moveTxt.replace(/<b/g, '<b').replace(/class="delta/g, 'class="delta') + '</span>'
-      + '<span class="cr-score">' + esc(scoreTxt) + '</span></div>'
-      + '<div class="cr-weeks">' + cells + '</div>'
-      + '<div class="cr-actions">'
-      + '<button type="button" class="watch-btn" data-watch-id="' + esc(wid) + '" data-watch-kind="entity" data-watch-key="' + esc(m.key) + '" data-watch-name="' + esc(m.name) + '" data-watch-label="' + esc(m.name) + '" aria-pressed="' + (watched ? 'true' : 'false') + '">' + (watched ? '★ ' : '☆ ') + '관심</button>'
-      + '<a class="calc-link" href="#calc" data-calc-key="' + esc(m.key) + '" data-calc-label="' + esc(m.category) + '" data-calc-name="' + esc(m.name) + '">카테고리 비교 계산기 →</a>'
-      + links.join('')
-      + '</div></article>';
-  }
-  function filteredMoves() {
-    if (chgFilter === 'new') return MOVES.filter(function (m) { return m.type === 'new'; });
-    if (chgFilter === 'exit') return MOVES.filter(function (m) { return m.type === 'exit'; });
-    if (chgFilter === 'move') return MOVES.filter(function (m) { return m.type === 'up' || m.type === 'down'; });
-    if (chgFilter === 'watch') {
-      var wl = readWatch();
-      return MOVES.filter(function (m) { return watchMatchMove(wl, m); });
-    }
-    return MOVES;
-  }
-  function renderChgList() {
-    var listEl = $('chgList'), cntEl = $('chgCount'), moreBtn = $('chgMore');
-    if (!listEl) return;
-    if (!HIST) { listEl.innerHTML = '<p class="block-note">변화 데이터를 불러오지 못했습니다. 발견 탭의 정적 예시는 계속 볼 수 있습니다.</p>'; return; }
-    var list = filteredMoves();
-    var wl = readWatch(); var ids = {};
-    for (var i = 0; i < wl.length; i++) ids[wl[i].id] = 1;
-    var shown = Math.min(chgShown, list.length);
-    if (!list.length) {
-      listEl.innerHTML = (chgFilter === 'watch')
-        ? '<p class="block-note">아직 관심 항목이 없거나, 관심 항목 중 이번 회차 변동이 없습니다. 위 예시 변동을 보거나 발견 탭에서 한국 브랜드를 ☆ 관심으로 추가해 보세요.</p>'
-        : '<p class="block-note">조건에 맞는 변동이 없습니다.</p>';
-    } else {
-      var html = [];
-      for (var j = 0; j < shown; j++) html.push(moveRowHtml(list[j], ids));
-      listEl.innerHTML = html.join('');
-    }
-    if (cntEl) cntEl.textContent = '표시 ' + shown + ' / ' + list.length + '건 · 전체 변동 ' + MOVES.length + '건 (신규 ' + MOVES.filter(function (m) { return m.type === 'new'; }).length + ' · 이탈 ' + MOVES.filter(function (m) { return m.type === 'exit'; }).length + ' · 순위변동 ' + MOVES.filter(function (m) { return m.type === 'up' || m.type === 'down'; }).length + ')';
-    if (moreBtn) moreBtn.hidden = !(list.length > shown);
-    refreshWatchUI();
-  }
-  function buildExampleHtml() {
-    if (!exampleBest || !WEEKS.length) return '';
-    var ex = exampleBest;
-    var last = ex.r[ex.r.length - 1];
-    var sc = ex.sc[ex.sc.length - 1];
-    var prevTxt = ex.prev != null ? (ex.prev + '위') : '미관측';
-    var deltaTxt = (ex.delta != null && ex.delta > 0) ? ' <b class="delta up">▲' + ex.delta + '</b>' : '';
-    var w = WEEKS[WEEKS.length - 1];
-    var list = readWatch();
-    var label = list.length ? '이번 회차 예시 변동' : '첫 방문 예시 변동';
-    return '<span class="ex-k">' + label + '</span> <strong>' + esc(ex.name) + '</strong> · ' + esc(ex.category)
-      + ' — ' + esc(String(WEEKS[WEEKS.length - 2].week_start)) + ' v' + esc(WEEKS[WEEKS.length - 2].methodology_version) + ' ' + esc(prevTxt)
-      + ' → ' + esc(String(w.week_start)) + ' v' + esc(w.methodology_version) + ' <strong>#' + esc(last) + '</strong>' + deltaTxt
-      + ' · 점수 ' + esc(sc != null ? Number(sc).toFixed(1) : '') + ' · 4회 중 TOP10 ' + ex.obs + '회 '
-      + '<a class="src-chip" href="' + esc(weekUrl(w.week_code, ex.key)) + '" target="_blank" rel="noopener noreferrer">KO w/' + esc(w.week_code) + ' 원본 ↗</a> '
-      + '<a class="src-chip" href="c/' + esc(ex.key) + '.html">카테고리 시트 →</a>';
-  }
-
-  /* ---------------- 4-week timeline ---------------- */
-  function sparkSvg(ranks) {
-    var W = 108, H = 26, pad = 4, n = Math.max(1, ranks.length);
-    var pts = [];
-    for (var i = 0; i < ranks.length; i++) {
-      var v = ranks[i];
-      var x = n > 1 ? pad + (W - 2 * pad) * (i / (n - 1)) : W / 2;
-      if (v == null) pts.push([x, null, 'none']);
-      else if (v <= 10) pts.push([x, pad + (H - 2 * pad) * ((v - 1) / 9), 'in']);
-      else pts.push([x, H - 4, 'out']);
-    }
-    var segs = [], cur = [];
-    for (var p = 0; p < pts.length; p++) {
-      if (pts[p][2] === 'in') cur.push(pts[p][0].toFixed(1) + ',' + pts[p][1].toFixed(1));
-      else { if (cur.length >= 2) segs.push(cur); cur = []; }
-    }
-    if (cur.length >= 2) segs.push(cur);
-    var s = [];
-    for (var q = 0; q < segs.length; q++) s.push('<polyline points="' + segs[q].join(' ') + '" fill="none" stroke="#0E6944" stroke-width="1.6"/>');
-    for (var r = 0; r < pts.length; r++) {
-      var k = pts[r][2], cx = pts[r][0].toFixed(1);
-      if (k === 'in') s.push('<circle cx="' + cx + '" cy="' + pts[r][1].toFixed(1) + '" r="2.4" fill="#0E6944"/>');
-      else if (k === 'out') s.push('<circle cx="' + cx + '" cy="' + (H - 4) + '" r="2.1" fill="#FFFDF7" stroke="#B42329" stroke-width="1.2"/>');
-      else s.push('<circle cx="' + cx + '" cy="' + (H - 4) + '" r="1.1" fill="#9A9384"/>');
-    }
-    var title = ranks.map(function (v) { return v == null ? '미관측' : (v > 10 ? 'TOP10 밖 ' + v + '위' : '#' + v); }).join(' · ');
-    return '<svg class="spark" viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" role="img" aria-label="4회 순위: ' + esc(title) + '"><title>' + esc(title) + '</title>' + s.join('') + '</svg>';
-  }
-  function weekCellsJs(r, e) {
-    var out = '';
-    for (var i = 0; i < WEEKS.length; i++) {
-      var v = r[i]; var cls = 'rk-none', txt = '미관측';
-      if (v != null && v <= 10) { cls = 'rk-in'; txt = '#' + v; }
-      else if (v != null) { cls = 'rk-out'; txt = '밖 ' + v + '위'; }
-      var sc = (e.sc || [])[i];
-      out += '<td class="' + cls + '"><span' + '>' + esc(txt) + '</span><small>' + esc(sc != null ? Number(sc).toFixed(1) : '') + '</small></td>';
-    }
-    return out;
-  }
-  function renderTimeline(key) {
-    key = key || tlKey;
-    var body = $('timelineBody');
-    if (!body || !HIST) return;
-    var cats = HIST.categories || {};
-    var c = cats[key];
-    if (!c) { body.innerHTML = '<p class="block-note">이 카테고리의 4주 히스토리가 없습니다.</p>'; return; }
-    tlKey = key;
-    var sel = $('chgCatSelect'); if (sel && sel.value !== key) sel.value = key;
-    var wks = WEEKS.map(function (w) {
-      return '<a class="wk-chip" href="' + esc(weekUrl(w.week_code, key)) + '" target="_blank" rel="noopener noreferrer">' + esc(String(w.week_start).slice(5)) + ' v' + esc(w.methodology_version) + ' · w/' + esc(w.week_code) + ' ↗</a>';
-    }).join('');
-    var rows = '';
-    var list = (c.e || []).slice(0, 12);
-    for (var i = 0; i < list.length; i++) {
-      var e = list[i], r = e.r || [];
-      var obs = 0; for (var j = 0; j < r.length; j++) if (r[j] != null && r[j] <= 10) obs++;
-      var eu = entityUrl(e.s);
-      var nm = eu ? '<a href="' + esc(eu) + '" target="_blank" rel="noopener noreferrer">' + esc(e.n) + '</a>' : esc(e.n);
-      rows += '<tr><td class="tl-name">' + nm + '</td>' + weekCellsJs(r, e)
-        + '<td class="tl-obs" title="4회 중 TOP10 안에 든 회차 수"><strong>4회 중 TOP10 ' + obs + '회</strong></td><td class="tl-spark">' + sparkSvg(r) + '</td></tr>';
-    }
-    var head = WEEKS.map(function (w) { return '<th>' + esc(String(w.week_start).slice(5)) + '<small>v' + esc(w.methodology_version) + '</small></th>'; }).join('');
-    body.innerHTML = '<div class="tl-head"><strong>' + esc(c.name_ko || key) + '</strong> <span class="tl-links">' + wks + '</span></div>'
-      + '<div class="tl-scroll"><table class="tl-table"><thead><tr><th>항목</th>' + head + '<th>관측</th><th>4주 흐름</th></tr></thead><tbody>' + rows + '</tbody></table></div>'
-      + '<p class="tl-note">· <span class="rk-in">#N</span> = 해당 회차 TOP10 안 순위 · <span class="rk-out">밖 N위</span> = TOP10 밖 실제 순위 · <span class="rk-none">미관측</span> = 그 회차 데이터에 없음(순위 0·11위로 치환하지 않음) · 점수는 같은 카테고리 안에서만 비교. 도트가 없는 주는 그 회차에 관측되지 않았다는 뜻입니다.</p>';
-    var catBtn = $('watchCatBtn');
-    if (catBtn) {
-      catBtn.setAttribute('data-watch-id', 'cat|' + key);
-      catBtn.setAttribute('data-watch-key', key);
-      catBtn.setAttribute('data-watch-label', c.name_ko || key);
-      catBtn.setAttribute('data-label-base', '이 카테고리 관심');
-    }
-    var tlCalc = $('tlCalcLink'); if (tlCalc) tlCalc.setAttribute('data-calc-key', key);
-    refreshWatchUI();
-  }
-  function populateTimelineSelect() {
-    var sel = $('chgCatSelect');
-    if (!sel || !HIST) return;
-    var cats = HIST.categories || {};
-    var keys = Object.keys(cats).sort(function (a, b) { return String(cats[a].name_ko || a).localeCompare(String(cats[b].name_ko || b), 'ko'); });
-    var html = [];
-    for (var i = 0; i < keys.length; i++) html.push('<option value="' + esc(keys[i]) + '">' + esc(cats[keys[i]].name_ko || keys[i]) + '</option>');
-    sel.innerHTML = html.join('');
-    tlKey = (exampleBest && exampleBest.key && cats[exampleBest.key]) ? exampleBest.key : keys[0];
-    sel.value = tlKey;
-  }
-
-  /* ---------------- events ---------------- */
-  function bindEvents() {
-    var tabbar = $('tabbar');
-    if (tabbar) {
-      tabbar.addEventListener('click', function (ev) {
-        var b = ev.target && ev.target.closest ? ev.target.closest('[data-tab]') : null;
-        if (!b) return;
-        showTab(b.getAttribute('data-tab'), { push: tabFromUrl() !== b.getAttribute('data-tab'), scroll: true });
-      });
-      tabbar.addEventListener('keydown', function (ev) {
-        if (ev.key !== 'ArrowRight' && ev.key !== 'ArrowLeft') return;
-        var cur = tabFromUrl();
-        var idx = TABS.indexOf(cur);
-        var next = TABS[(idx + (ev.key === 'ArrowRight' ? 1 : TABS.length - 1)) % TABS.length];
-        showTab(next, { push: false });
-        var btn = $('tab-' + next); if (btn) btn.focus();
-      });
-    }
-    document.addEventListener('click', function (ev) {
-      var t = ev.target;
-      if (!t || !t.closest) return;
-      var sf = t.closest('[data-spot-filter]');
-      if (sf) { applySpotFilter(sf.getAttribute('data-spot-filter'), { url: true }); return; }
-      if (t.closest('#spotReset')) { applySpotFilter('all', { url: true }); return; }
-      var wb = t.closest('.watch-btn');
-      if (wb) { toggleWatch(watchItemFromBtn(wb)); return; }
-      var cf = t.closest('[data-chgf]');
-      if (cf) {
-        chgFilter = cf.getAttribute('data-chgf'); chgShown = 24;
-        var all = document.querySelectorAll('[data-chgf]');
-        for (var i = 0; i < all.length; i++) {
-          var on = all[i] === cf;
-          all[i].classList.toggle('is-active', on);
-          all[i].setAttribute('aria-pressed', on ? 'true' : 'false');
-        }
-        renderChgList();
-        return;
-      }
-      if (t.closest('#chgMore')) { chgShown += 24; renderChgList(); return; }
-      if (t.closest('#goChanges')) { showTab('changes', { push: true, scroll: true }); return; }
-      var cl = t.closest('[data-calc-key]');
-      if (cl) {
-        ev.preventDefault();
-        var key = cl.getAttribute('data-calc-key');
-        showTab('calc', { push: true, scroll: true });
-        try {
-          window.dispatchEvent(new CustomEvent('yj:open-calc', { detail: {
-            key: key,
-            label: cl.getAttribute('data-calc-label') || '',
-            brand: cl.getAttribute('data-calc-brand') || '',
-            brandKo: cl.getAttribute('data-calc-brand-ko') || '',
-            name: cl.getAttribute('data-calc-name') || '',
-            mode: cl.getAttribute('data-calc-mode') || '',
-            exact: cl.getAttribute('data-calc-exact') === '1'
-          } }));
-        } catch (e1) {}
-        setTimeout(function () {
-          var rc = $('receiptCard');
-          if (rc && rc.scrollIntoView) { try { rc.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e2) { rc.scrollIntoView(); } }
-        }, 60);
-        return;
-      }
-    });
-    var sel = $('chgCatSelect');
-    if (sel) sel.addEventListener('change', function () { renderTimeline(sel.value); });
-    window.addEventListener('popstate', syncFromUrl);
-    window.addEventListener('hashchange', function () {
-      if (/^#(discover|changes|calc)$/.test(location.hash || '')) showTab(tabFromUrl());
-    });
-  }
-
-  function initV5() {
-    bindEvents();
-    showTab(tabFromUrl());
-    applySpotFilter(spotFromUrl(), { url: false });
-    var get = function (url) {
-      return fetch(url, { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
-    };
-    Promise.all([get('./data/kr_brands_ja.json'), get('./data/ko_history.json')]).then(function (arr) {
-      KR = arr[0]; HIST = arr[1];
-      if (KR && KR.rows) {
-        for (var i = 0; i < KR.rows.length; i++) {
-          if (KR.rows[i].brand && KR.rows[i].brand_ko) BRAND_KO[KR.rows[i].brand] = KR.rows[i].brand_ko;
-        }
-      }
-      if (HIST && HIST.meta && HIST.meta.weeks) {
-        WEEKS = HIST.meta.weeks || [];
-        var sum = HIST.meta.summary || {};
-        koWeek = sum.now_week || (WEEKS[WEEKS.length - 1] || {}).week_start || null;
-        koVer = sum.now_version || (WEEKS[WEEKS.length - 1] || {}).methodology_version || null;
-        koWeekCode = sum.now_week_code || (WEEKS[WEEKS.length - 1] || {}).week_code || null;
-        MOVES = buildMovements(HIST);
-        exampleBest = null;
-        for (var m = 0; m < MOVES.length; m++) {
-          var mv = MOVES[m];
-          if (mv.type !== 'new' || mv.delta == null) continue;
-          // v5.1: 4회 중 TOP10 관측 2회 이상인 변동만 예시로 쓴다(1회 급등은 'TOP10 1회'로 낡아 보임).
-          if (mv.obs < 2) continue;
-          if (!exampleBest || mv.delta > (exampleBest.delta == null ? -1 : exampleBest.delta)) exampleBest = mv;
-        }
-        lastSeenBefore = lsGet(SEEN_KEY);
-        populateTimelineSelect();
-        if (tlKey) renderTimeline(tlKey);
-        var exEl = $('exampleChange');
-        if (exEl && exampleBest) exEl.innerHTML = buildExampleHtml();
-        renderChgList();
-        refreshWatchUI();
-        if (koWeek && lastSeenBefore !== koWeek) lsSet(SEEN_KEY, koWeek);
-      } else {
-        var exEl2 = $('exampleChange'); if (exEl2) exEl2.textContent = '변화 데이터를 불러오지 못했습니다. 발견 탭의 정적 예시는 계속 볼 수 있습니다.';
-        var listEl = $('chgList'); if (listEl) listEl.innerHTML = '<p class="block-note">변화 데이터(ko_history.json)를 불러오지 못했습니다.</p>';
-      }
-    });
-  }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initV5);
-  else initV5();
-  try {
-    window.YJ_V5 = {
-      showTab: showTab, applySpotFilter: applySpotFilter, refreshWatchUI: refreshWatchUI,
-      readWatch: readWatch, toggleWatch: toggleWatch, getMoves: function () { return MOVES; },
-      getState: function () { return window.YJ_V5_STATE || null; }
-    };
-  } catch (e) {}
 })();
